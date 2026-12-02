@@ -4,8 +4,9 @@ How native crates read `author` and `author_name` after fill-and-parse, and
 when they set the author-archive flag. Implemented by `crates/cms-query`
 (`contracts/entries/query-author.toml`). Provenance:
 `wp-includes/class-wp-query.php` (`fill_query_vars`, `parse_query`) in the
-pinned reference (inventory names only). User lookup, `author__in`,
-`author__not_in`, SQL, hooks and PHP-visible names are not bound yet.
+pinned reference (inventory names only). User lookup, SQL, hooks and
+PHP-visible names are not bound yet. Author id lists are
+`contracts/query/author-ids.md`.
 
 Each raw value is a string of bytes, or absent.
 
@@ -40,5 +41,5 @@ The request is an author archive (`is_author`) when:
 
 ## Not bound yet
 
-`author__in`, `author__not_in`, resolving a nicename
-to a user id, author SQL, and combining these keys with a singular query.
+Resolving a nicename to a user id, author SQL, and combining these keys
+with a singular query.

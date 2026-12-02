@@ -21,7 +21,7 @@
 //! `contracts/query/page-limit.md`, `contracts/query/feed-limit.md`,
 //! `contracts/query/fields.md`, `contracts/query/found-rows.md`,
 //! `contracts/query/post-ids.md`, `contracts/query/post-names.md`,
-//! `contracts/query/parent-ids.md`. Filters,
+//! `contracts/query/parent-ids.md`, `contracts/query/author-ids.md`. Filters,
 //! hooks and PHP-visible names are
 //! not here.
 //!
@@ -70,6 +70,10 @@
 //! assert!(!cms_query::SearchVar::parse(None).is_search());
 //! assert!(cms_query::AuthorVar::parse(Some(b"1"), None).is_author());
 //! assert!(!cms_query::AuthorVar::parse(Some(b"0"), None).is_author());
+//! assert_eq!(
+//!     cms_query::AuthorVar::parse(Some(b"1,-2"), None).not_in(),
+//!     b"2"
+//! );
 //! let view = cms_query::ViewVar::parse(Some(b"rss2"), None, None, Some(b"2"), None);
 //! assert!(view.is_feed());
 //! assert!(view.is_paged());
@@ -281,7 +285,7 @@ mod view_var;
 pub use admin::Admin;
 pub use archive::Archive;
 pub use attachment_var::{AttachmentInput, AttachmentVar};
-pub use author_var::AuthorVar;
+pub use author_var::{AuthorLists, AuthorVar};
 pub use category_var::{CategoryLists, CategoryVar};
 pub use cms_content::Post;
 pub use date_var::{DateArchive, DateFlags, DateParts, StampVar, TimeParts, WeekVar};

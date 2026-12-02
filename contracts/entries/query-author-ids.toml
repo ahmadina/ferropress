@@ -1,0 +1,23 @@
+schema = 1
+id = "query-author-ids"
+title = "Parse author__in and author__not_in"
+summary = """
+A nonempty author string is split on commas and whitespace into (int) ids.
+Positive ids go to author__in, non-positive abs to author__not_in. Both
+lists are then absint, unique and sorted. WHERE SQL is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+]
+evidence = [
+    "contracts/query/author-ids.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/author_ids.rs::empty_lists_stay_empty",
+    "crates/cms-query/tests/author_ids.rs::author_string_splits_into_lists",
+    "crates/cms-query/tests/author_ids.rs::explicit_lists_are_absint_unique_sorted",
+]
+
+[covers]
+functions = ["get_query_var"]

@@ -198,7 +198,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: parse post__in and post__not_in
   - [x] `cms-query`: parse post_name__in
   - [x] `cms-query`: parse post_parent, post_parent__in and post_parent__not_in
-  - [ ] `cms-query`: parse author__in and author__not_in
+  - [x] `cms-query`: parse author__in and author__not_in
   - [ ] `cms-query`: parse sentence, exact and search_columns
   - [ ] `cms-query`: parse the date_query bag
   - [ ] `cms-content`: get and write postmeta rows

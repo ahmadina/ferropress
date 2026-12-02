@@ -46,6 +46,7 @@ Each inventory item has four independent states:
 | `query-admin` | Set admin from an injected admin request | 2 | yes | yes | no |
 | `query-archive` | Resolve archive from date, author, category, tag, tax and type flags | 1 | yes | yes | no |
 | `query-attachment` | Parse the attachment query vars | 1 | yes | yes | no |
+| `query-author-ids` | Parse author__in and author__not_in | 1 | yes | yes | no |
 | `query-author` | Parse author and author_name into an author flag | 1 | yes | yes | no |
 | `query-category` | Parse cat, category_name and category id lists into a category flag | 1 | yes | yes | no |
 | `query-comment-feed` | Rewrite comments- feed prefixes into a comment-feed flag | 1 | yes | yes | no |

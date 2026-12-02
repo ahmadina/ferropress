@@ -1,11 +1,11 @@
 # Query var `error` and the 404 flag
 
-How native crates read `error` after fill-and-parse, and when they set the
-404 flag. Implemented by `crates/cms-query`
-(`contracts/entries/query-not-found.toml`). Provenance:
+How native crates read `error` after fill-and-parse, when they set the 404
+flag, and how the 404 reset keeps only 404 and feed. Implemented by
+`crates/cms-query` (`contracts/entries/query-not-found.toml`). Provenance:
 `wp-includes/class-wp-query.php` (`fill_query_vars`, `parse_query`,
-`set_404`) in the pinned reference (inventory names only). The `set_404`
-action, clearing other flags, SQL, hooks and PHP-visible names are not
+`set_404`, `init_query_flags`) in the pinned reference (inventory names
+only). The `set_404` action, SQL, hooks and PHP-visible names are not
 bound yet.
 
 `error` is a string of bytes, or absent.
@@ -33,11 +33,17 @@ The request is a 404 (`is_404`) when any of these is true:
 3. Date parse set the 404 mark (invalid day or monthnum greater than 12
    when that step ran).
 
-This is the `'404' == error` test that calls `set_404`. Clearing other
-query flags and keeping `is_feed` is not bound here.
+## 404 reset
+
+When that flag is true, every other bound request flag is cleared, then
+`is_404` is set, then the previous `is_feed` value is restored. Home,
+singular, archive, search, paged, preview, embed, category, tag, tax and
+author are therefore false. Feed stays as it was.
+
+The `set_404` action is not dispatched here.
 
 ## Not bound yet
 
-Non-scalar `error`, `set_404` flag reset, the `set_404` action, and
-treating 404 as blocking `is_home` at this step (`is_404` is still false
-when home is decided).
+Non-scalar `error`, the `set_404` action, and treating 404 as blocking
+`is_home` at the earlier home step (`is_404` is still false when home is
+decided).

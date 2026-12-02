@@ -45,8 +45,6 @@ pub struct NotFound {
 
 impl NotFound {
     /// Combine already-bound 404 marks.
-    ///
-    /// `set_404` clearing of other flags is not applied here.
     #[must_use]
     pub fn resolve(error: &ErrorVar, post: PostVar, date: DateFlags) -> Self {
         Self {
@@ -58,6 +56,35 @@ impl NotFound {
     #[must_use]
     pub const fn is_404(self) -> bool {
         self.not_found
+    }
+}
+
+/// Query flags after the 404 reset (`contracts/query/not-found.md`).
+///
+/// Only 404 and feed remain; every other bound flag is dropped.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NotFoundFlags {
+    feed: bool,
+}
+
+impl NotFoundFlags {
+    /// Keep feed, set 404, and drop every other bound flag.
+    #[must_use]
+    pub const fn apply(is_feed: bool) -> Self {
+        Self { feed: is_feed }
+    }
+
+    /// Whether this is a 404 request.
+    #[must_use]
+    #[expect(clippy::unused_self, reason = "404 is always set after the reset")]
+    pub const fn is_404(self) -> bool {
+        true
+    }
+
+    /// Whether the saved feed flag was restored.
+    #[must_use]
+    pub const fn is_feed(self) -> bool {
+        self.feed
     }
 }
 
@@ -114,5 +141,15 @@ mod tests {
             )
             .is_404()
         );
+    }
+
+    #[test]
+    fn reset_keeps_feed() {
+        let feed = super::NotFoundFlags::apply(true);
+        assert!(feed.is_404());
+        assert!(feed.is_feed());
+        let quiet = super::NotFoundFlags::apply(false);
+        assert!(quiet.is_404());
+        assert!(!quiet.is_feed());
     }
 }

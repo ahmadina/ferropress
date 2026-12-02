@@ -1,9 +1,10 @@
 schema = 1
 id = "query-not-found"
-title = "Resolve 404 from error, negative p and invalid dates"
+title = "Resolve 404 and keep only 404 and feed"
 summary = """
 error is stored as-is. is_404 is true when error loosely equals 404, p was
-negative, or date parse set the 404 mark. set_404 flag reset is not bound.
+negative, or date parse set the 404 mark. The 404 reset then clears other
+bound flags and restores is_feed. The set_404 action is not dispatched.
 """
 upstream = [
     "wp-includes/class-wp-query.php",
@@ -18,6 +19,7 @@ tests = [
     "crates/cms-query/tests/not_found.rs::error_404_is_not_found",
     "crates/cms-query/tests/not_found.rs::negative_p_is_not_found",
     "crates/cms-query/tests/not_found.rs::invalid_date_is_not_found",
+    "crates/cms-query/tests/not_found.rs::reset_keeps_feed_and_drops_other_flags",
 ]
 
 [covers]

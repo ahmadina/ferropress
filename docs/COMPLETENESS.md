@@ -57,7 +57,7 @@ Each inventory item has four independent states:
 | `query-load-path` | Load the post row for a pagename path | 2 | yes | yes | no |
 | `query-menu` | Parse the menu_order query var | 1 | yes | yes | no |
 | `query-name` | Parse the name query var | 1 | yes | yes | no |
-| `query-not-found` | Resolve 404 from error, negative p and invalid dates | 1 | yes | yes | no |
+| `query-not-found` | Resolve 404 and keep only 404 and feed | 1 | yes | yes | no |
 | `query-p` | Parse the p query var | 1 | yes | yes | no |
 | `query-page-id` | Parse the page_id query var | 1 | yes | yes | no |
 | `query-pagename` | Parse the pagename query var | 1 | yes | yes | no |

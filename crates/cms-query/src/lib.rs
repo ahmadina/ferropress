@@ -164,6 +164,9 @@
 //!     &[],
 //! );
 //! assert!(front.is_front_page());
+//! let reset = cms_query::NotFoundFlags::apply(true);
+//! assert!(reset.is_404());
+//! assert!(reset.is_feed());
 //! ```
 
 mod archive;
@@ -205,7 +208,7 @@ pub use home::Home;
 pub use load::Query;
 pub use menu_var::MenuVar;
 pub use name_var::NameVar;
-pub use not_found::{ErrorVar, NotFound};
+pub use not_found::{ErrorVar, NotFound, NotFoundFlags};
 pub use page_name_var::PageNameVar;
 pub use page_var::PageVar;
 pub use post_var::PostVar;

@@ -174,6 +174,7 @@ Status legend: `[x]` done · `[ ]` not started
 - [x] `cms-query`: parse the post_type query var
 - [x] `cms-query`: parse tax_query clauses into flags
 - [x] `cms-query`: correct home from injected front-page options
+- [x] `cms-query`: keep only 404 and feed after a 404 reset
 
 ## Phase 6 — Rendering
 

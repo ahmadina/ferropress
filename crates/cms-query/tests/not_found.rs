@@ -1,6 +1,6 @@
 //! Resolve `is_404` (`contracts/query/not-found.md`).
 
-use cms_query::{DateFlags, DateParts, ErrorVar, NotFound, PostVar};
+use cms_query::{DateFlags, DateParts, ErrorVar, NotFound, NotFoundFlags, PostVar};
 
 fn resolve(error: Option<&[u8]>, p: Option<&[u8]>, monthnum: Option<&[u8]>) -> NotFound {
     NotFound::resolve(
@@ -38,4 +38,14 @@ fn negative_p_is_not_found() {
 fn invalid_date_is_not_found() {
     assert!(resolve(None, None, Some(b"13")).is_404());
     assert!(!resolve(None, None, Some(b"5")).is_404());
+}
+
+#[test]
+fn reset_keeps_feed_and_drops_other_flags() {
+    let feed = NotFoundFlags::apply(true);
+    assert!(feed.is_404());
+    assert!(feed.is_feed());
+    let quiet = NotFoundFlags::apply(false);
+    assert!(quiet.is_404());
+    assert!(!quiet.is_feed());
 }

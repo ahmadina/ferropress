@@ -10,8 +10,9 @@
 //! `contracts/query/author.md`, `contracts/query/view.md`,
 //! `contracts/query/preview.md`, `contracts/query/comment-feed.md`,
 //! `contracts/query/probe.md`, `contracts/query/category.md`,
-//! `contracts/query/tag.md`, `contracts/query/archive.md`. Status filters,
-//! hooks and PHP-visible names are not here.
+//! `contracts/query/tag.md`, `contracts/query/archive.md`,
+//! `contracts/query/home.md`. Status filters, hooks and PHP-visible names
+//! are not here.
 //!
 //! # Examples
 //!
@@ -84,6 +85,19 @@
 //!     &cms_query::TagVar::parse(None, None),
 //! );
 //! assert!(archive.is_archive());
+//! let home = cms_query::Home::resolve(
+//!     cms_query::Singular::None,
+//!     cms_query::Archive::resolve(
+//!         cms_query::DateFlags::resolve(cms_query::DateParts::parse(None, None, None)),
+//!         &cms_query::AuthorVar::parse(None, None),
+//!         &cms_query::CategoryVar::parse(None),
+//!         &cms_query::TagVar::parse(None, None),
+//!     ),
+//!     &cms_query::SearchVar::parse(None),
+//!     &cms_query::ViewVar::parse(None, None, None, None, None),
+//!     &cms_query::ProbeVar::parse(None, None, None),
+//! );
+//! assert!(home.is_home());
 //! ```
 
 mod archive;
@@ -93,6 +107,7 @@ mod basename;
 mod category_var;
 mod date_var;
 mod error;
+mod home;
 mod load;
 mod name_var;
 mod page_name_var;
@@ -112,6 +127,7 @@ pub use category_var::CategoryVar;
 pub use cms_content::Post;
 pub use date_var::{DateArchive, DateFlags, DateParts, StampVar, TimeParts, WeekVar};
 pub use error::Error;
+pub use home::Home;
 pub use load::Query;
 pub use name_var::NameVar;
 pub use page_name_var::PageNameVar;

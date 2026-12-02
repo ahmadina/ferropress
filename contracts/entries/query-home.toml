@@ -1,0 +1,25 @@
+schema = 1
+id = "query-home"
+title = "Resolve home from bound singular archive search and view flags"
+summary = """
+is_home is true when the query is not singular, archive, search, feed,
+trackback, robots, favicon or sitemap. REST, admin and 404 stay unbound.
+page_on_front is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/home.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/home.rs::empty_query_is_home",
+    "crates/cms-query/tests/home.rs::singular_is_not_home",
+    "crates/cms-query/tests/home.rs::archive_search_and_feed_are_not_home",
+    "crates/cms-query/tests/home.rs::trackback_and_probes_are_not_home",
+]
+
+[covers]
+functions = ["is_home"]

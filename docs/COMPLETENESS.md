@@ -13,7 +13,7 @@ Each inventory item has four independent states:
 
 | Section | Items | Documented | Implemented | Tested | Certified | Unknown |
 |---|---:|---:|---:|---:|---:|---:|
-| functions | 4353 | 62 (1.4%) | 61 (1.4%) | 61 (1.4%) | 3 (0.1%) | 4291 (98.6%) |
+| functions | 4353 | 63 (1.4%) | 62 (1.4%) | 62 (1.4%) | 3 (0.1%) | 4290 (98.6%) |
 | classes | 824 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 824 (100.0%) |
 | hooks | 2720 | 14 (0.5%) | 3 (0.1%) | 3 (0.1%) | 3 (0.1%) | 2706 (99.5%) |
 | constants | 694 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 694 (100.0%) |
@@ -21,7 +21,7 @@ Each inventory item has four independent states:
 | rest-routes | 133 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 133 (100.0%) |
 | options | 121 | 4 (3.3%) | 4 (3.3%) | 4 (3.3%) | 2 (1.7%) | 117 (96.7%) |
 | tables | 18 | 8 (44.4%) | 8 (44.4%) | 8 (44.4%) | 0 (0.0%) | 10 (55.6%) |
-| **total** | 9147 | 88 (1.0%) | 76 (0.8%) | 76 (0.8%) | 8 (0.1%) | 9059 (99.0%) |
+| **total** | 9147 | 89 (1.0%) | 77 (0.8%) | 77 (0.8%) | 8 (0.1%) | 9058 (99.0%) |
 
 ## Contract entries
 
@@ -49,6 +49,7 @@ Each inventory item has four independent states:
 | `query-category` | Parse cat into a category-archive flag | 1 | yes | yes | no |
 | `query-comment-feed` | Rewrite comments- feed prefixes into a comment-feed flag | 1 | yes | yes | no |
 | `query-date` | Parse year, monthnum and day into archive-date flags | 4 | yes | yes | no |
+| `query-home` | Resolve home from bound singular archive search and view flags | 1 | yes | yes | no |
 | `query-load-id` | Load the post row for a singular id | 1 | yes | yes | no |
 | `query-load-name` | Load the post row for a name slug | 2 | yes | yes | no |
 | `query-load-path` | Load the post row for a pagename path | 2 | yes | yes | no |

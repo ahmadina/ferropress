@@ -1,0 +1,153 @@
+//! Combined home flag after `parse_query`.
+
+use crate::{Archive, ProbeVar, SearchVar, Singular, ViewVar};
+
+/// The blog-index request after bound flags (`contracts/query/home.md`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Home {
+    home: bool,
+}
+
+impl Home {
+    /// Combine already-bound singular, archive, search, view and probe flags.
+    ///
+    /// REST, admin and 404 are treated as unset. Paged, preview and embed do
+    /// not suppress home.
+    #[must_use]
+    pub fn resolve(
+        singular: Singular,
+        archive: Archive,
+        search: &SearchVar,
+        view: &ViewVar,
+        probe: &ProbeVar,
+    ) -> Self {
+        let blocked = singular.is_singular()
+            || archive.is_archive()
+            || search.is_search()
+            || view.is_feed()
+            || view.is_trackback()
+            || probe.is_robots()
+            || probe.is_favicon()
+            || probe.is_sitemap();
+        Self { home: !blocked }
+    }
+
+    /// Whether this is the blog index (`is_home`).
+    #[must_use]
+    pub const fn is_home(self) -> bool {
+        self.home
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Home;
+    use crate::{
+        Archive, AuthorVar, CategoryVar, DateFlags, DateParts, ProbeVar, SearchVar, Singular,
+        TagVar, ViewVar,
+    };
+
+    fn empty_archive() -> Archive {
+        Archive::resolve(
+            DateFlags::resolve(DateParts::parse(None, None, None)),
+            &AuthorVar::parse(None, None),
+            &CategoryVar::parse(None),
+            &TagVar::parse(None, None),
+        )
+    }
+
+    fn empty_home() -> Home {
+        Home::resolve(
+            Singular::None,
+            empty_archive(),
+            &SearchVar::parse(None),
+            &ViewVar::parse(None, None, None, None, None),
+            &ProbeVar::parse(None, None, None),
+        )
+    }
+
+    #[test]
+    fn empty_is_home() {
+        assert!(empty_home().is_home());
+        assert!(
+            Home::resolve(
+                Singular::None,
+                empty_archive(),
+                &SearchVar::parse(None),
+                &ViewVar::parse(None, None, None, Some(b"2"), None),
+                &ProbeVar::parse(None, None, None),
+            )
+            .is_home()
+        );
+    }
+
+    #[test]
+    fn bound_flags_block_home() {
+        assert!(
+            !Home::resolve(
+                Singular::Single,
+                empty_archive(),
+                &SearchVar::parse(None),
+                &ViewVar::parse(None, None, None, None, None),
+                &ProbeVar::parse(None, None, None),
+            )
+            .is_home()
+        );
+        let date = Archive::resolve(
+            DateFlags::resolve(DateParts::parse(Some(b"2026"), None, None)),
+            &AuthorVar::parse(None, None),
+            &CategoryVar::parse(None),
+            &TagVar::parse(None, None),
+        );
+        assert!(
+            !Home::resolve(
+                Singular::None,
+                date,
+                &SearchVar::parse(None),
+                &ViewVar::parse(None, None, None, None, None),
+                &ProbeVar::parse(None, None, None),
+            )
+            .is_home()
+        );
+        assert!(
+            !Home::resolve(
+                Singular::None,
+                empty_archive(),
+                &SearchVar::parse(Some(b"")),
+                &ViewVar::parse(None, None, None, None, None),
+                &ProbeVar::parse(None, None, None),
+            )
+            .is_home()
+        );
+        assert!(
+            !Home::resolve(
+                Singular::None,
+                empty_archive(),
+                &SearchVar::parse(None),
+                &ViewVar::parse(Some(b"rss2"), None, None, None, None),
+                &ProbeVar::parse(None, None, None),
+            )
+            .is_home()
+        );
+        assert!(
+            !Home::resolve(
+                Singular::None,
+                empty_archive(),
+                &SearchVar::parse(None),
+                &ViewVar::parse(None, None, Some(b"1"), None, None),
+                &ProbeVar::parse(None, None, None),
+            )
+            .is_home()
+        );
+        assert!(
+            !Home::resolve(
+                Singular::None,
+                empty_archive(),
+                &SearchVar::parse(None),
+                &ViewVar::parse(None, None, None, None, None),
+                &ProbeVar::parse(Some(b"1"), None, None),
+            )
+            .is_home()
+        );
+    }
+}

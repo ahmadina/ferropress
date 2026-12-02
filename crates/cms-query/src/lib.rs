@@ -20,7 +20,8 @@
 //! `contracts/query/privacy.md`, `contracts/query/non-scalar.md`,
 //! `contracts/query/page-limit.md`, `contracts/query/feed-limit.md`,
 //! `contracts/query/fields.md`, `contracts/query/found-rows.md`,
-//! `contracts/query/post-ids.md`, `contracts/query/post-names.md`. Filters,
+//! `contracts/query/post-ids.md`, `contracts/query/post-names.md`,
+//! `contracts/query/parent-ids.md`. Filters,
 //! hooks and PHP-visible names are
 //! not here.
 //!
@@ -236,6 +237,10 @@
 //!     cms_query::PostNames::parse(&[b"zeta", b"alpha"]).as_bytes(),
 //!     b"alpha,zeta"
 //! );
+//! assert_eq!(
+//!     cms_query::ParentIds::parse(Some(b"4"), &[], &[]).parent(),
+//!     Some(4)
+//! );
 //! ```
 
 mod admin;
@@ -257,6 +262,7 @@ mod not_found;
 mod page_limit;
 mod page_name_var;
 mod page_var;
+mod parent_ids;
 mod post_ids;
 mod post_names;
 mod post_var;
@@ -291,6 +297,7 @@ pub use not_found::{ErrorVar, NotFound, NotFoundFlags};
 pub use page_limit::PageLimit;
 pub use page_name_var::PageNameVar;
 pub use page_var::PageVar;
+pub use parent_ids::ParentIds;
 pub use post_ids::PostIds;
 pub use post_names::PostNames;
 pub use post_var::PostVar;

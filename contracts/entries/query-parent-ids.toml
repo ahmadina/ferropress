@@ -1,0 +1,23 @@
+schema = 1
+id = "query-parent-ids"
+title = "Parse post_parent and parent id lists"
+summary = """
+A numeric post_parent is stored as (int), including 0. post_parent__in is
+absint unique sorted. post_parent__not_in is raw-sorted then absint.
+WHERE SQL is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+]
+evidence = [
+    "contracts/query/parent-ids.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/parent_ids.rs::numeric_parent_is_int",
+    "crates/cms-query/tests/parent_ids.rs::non_numeric_has_no_scalar",
+    "crates/cms-query/tests/parent_ids.rs::in_and_not_in_match_post_ids",
+]
+
+[covers]
+functions = ["get_query_var"]

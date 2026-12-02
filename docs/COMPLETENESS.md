@@ -67,6 +67,7 @@ Each inventory item has four independent states:
 | `query-page-id` | Parse the page_id query var | 1 | yes | yes | no |
 | `query-page-limit` | Fill posts_per_page, showposts and nopaging | 2 | yes | yes | no |
 | `query-pagename` | Parse the pagename query var | 1 | yes | yes | no |
+| `query-parent-ids` | Parse post_parent and parent id lists | 1 | yes | yes | no |
 | `query-post-ids` | Parse post__in and post__not_in | 1 | yes | yes | no |
 | `query-post-names` | Parse post_name__in | 1 | yes | yes | no |
 | `query-preview` | Parse the preview query var into a preview flag | 1 | yes | yes | no |

@@ -70,8 +70,10 @@
 //! let probe = cms_query::ProbeVar::parse(Some(b"1"), Some(b"1"), None);
 //! assert!(probe.is_robots());
 //! assert!(!probe.is_favicon());
-//! assert!(cms_query::CategoryVar::parse(Some(b"1,-2")).is_category());
-//! assert!(!cms_query::CategoryVar::parse(Some(b"-1")).is_category());
+//! assert!(cms_query::CategoryVar::parse(Some(b"1,-2"), None).is_category());
+//! assert!(!cms_query::CategoryVar::parse(Some(b"-1"), None).is_category());
+//! assert!(cms_query::CategoryVar::parse(None, Some(b"news")).is_category());
+//! assert!(!cms_query::CategoryVar::parse(None, Some(b"0")).is_category());
 //! assert!(cms_query::TagVar::parse(Some(b"0"), None).is_tag());
 //! assert!(!cms_query::TagVar::parse(None, Some(b"0")).is_tag());
 //! let archive = cms_query::Archive::resolve(
@@ -81,7 +83,7 @@
 //!         None,
 //!     )),
 //!     &cms_query::AuthorVar::parse(None, None),
-//!     &cms_query::CategoryVar::parse(None),
+//!     &cms_query::CategoryVar::parse(None, None),
 //!     &cms_query::TagVar::parse(None, None),
 //! );
 //! assert!(archive.is_archive());
@@ -90,7 +92,7 @@
 //!     cms_query::Archive::resolve(
 //!         cms_query::DateFlags::resolve(cms_query::DateParts::parse(None, None, None)),
 //!         &cms_query::AuthorVar::parse(None, None),
-//!         &cms_query::CategoryVar::parse(None),
+//!         &cms_query::CategoryVar::parse(None, None),
 //!         &cms_query::TagVar::parse(None, None),
 //!     ),
 //!     &cms_query::SearchVar::parse(None),

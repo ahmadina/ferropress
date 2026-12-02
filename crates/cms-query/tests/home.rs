@@ -36,7 +36,7 @@ fn empty_archive() -> Archive {
     Archive::resolve(
         DateFlags::resolve(DateParts::parse(None, None, None)),
         &AuthorVar::parse(None, None),
-        &CategoryVar::parse(None),
+        &CategoryVar::parse(None, None),
         &TagVar::parse(None, None),
     )
 }
@@ -79,7 +79,7 @@ fn archive_search_and_feed_are_not_home() {
     let date = Archive::resolve(
         DateFlags::resolve(DateParts::parse(Some(b"2026"), None, None)),
         &AuthorVar::parse(None, None),
-        &CategoryVar::parse(None),
+        &CategoryVar::parse(None, None),
         &TagVar::parse(None, None),
     );
     assert!(

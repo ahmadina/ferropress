@@ -40,7 +40,7 @@ mod tests {
         Archive::resolve(
             DateFlags::resolve(DateParts::parse(None, None, None)),
             &AuthorVar::parse(None, None),
-            &CategoryVar::parse(None),
+            &CategoryVar::parse(None, None),
             &TagVar::parse(None, None),
         )
     }
@@ -52,7 +52,7 @@ mod tests {
             !Archive::resolve(
                 DateFlags::resolve(DateParts::parse(None, None, None)),
                 &AuthorVar::parse(Some(b"0"), None),
-                &CategoryVar::parse(Some(b"-1")),
+                &CategoryVar::parse(Some(b"-1"), None),
                 &TagVar::parse(None, Some(b"0")),
             )
             .is_archive()
@@ -61,7 +61,7 @@ mod tests {
             !Archive::resolve(
                 DateFlags::resolve(DateParts::parse(None, Some(b"13"), None)),
                 &AuthorVar::parse(None, None),
-                &CategoryVar::parse(None),
+                &CategoryVar::parse(None, None),
                 &TagVar::parse(None, None),
             )
             .is_archive()
@@ -73,28 +73,28 @@ mod tests {
         let date = Archive::resolve(
             DateFlags::resolve(DateParts::parse(Some(b"2026"), None, None)),
             &AuthorVar::parse(None, None),
-            &CategoryVar::parse(None),
+            &CategoryVar::parse(None, None),
             &TagVar::parse(None, None),
         );
         assert!(date.is_archive());
         let author = Archive::resolve(
             DateFlags::resolve(DateParts::parse(None, None, None)),
             &AuthorVar::parse(Some(b"1"), None),
-            &CategoryVar::parse(None),
+            &CategoryVar::parse(None, None),
             &TagVar::parse(None, None),
         );
         assert!(author.is_archive());
         let category = Archive::resolve(
             DateFlags::resolve(DateParts::parse(None, None, None)),
             &AuthorVar::parse(None, None),
-            &CategoryVar::parse(Some(b"1")),
+            &CategoryVar::parse(Some(b"1"), None),
             &TagVar::parse(None, None),
         );
         assert!(category.is_archive());
         let tag = Archive::resolve(
             DateFlags::resolve(DateParts::parse(None, None, None)),
             &AuthorVar::parse(None, None),
-            &CategoryVar::parse(None),
+            &CategoryVar::parse(None, None),
             &TagVar::parse(Some(b"news"), None),
         );
         assert!(tag.is_archive());

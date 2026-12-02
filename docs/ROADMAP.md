@@ -160,6 +160,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: parse tag and tag_id into a tag flag
   - [x] `cms-query`: resolve archive from date author tax flags
   - [x] `cms-query`: resolve home from bound request flags
+  - [x] `cms-query`: parse category_name into a category flag
 
 ## Phase 6 — Rendering
 

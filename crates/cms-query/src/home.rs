@@ -51,7 +51,7 @@ mod tests {
         Archive::resolve(
             DateFlags::resolve(DateParts::parse(None, None, None)),
             &AuthorVar::parse(None, None),
-            &CategoryVar::parse(None),
+            &CategoryVar::parse(None, None),
             &TagVar::parse(None, None),
         )
     }
@@ -96,7 +96,7 @@ mod tests {
         let date = Archive::resolve(
             DateFlags::resolve(DateParts::parse(Some(b"2026"), None, None)),
             &AuthorVar::parse(None, None),
-            &CategoryVar::parse(None),
+            &CategoryVar::parse(None, None),
             &TagVar::parse(None, None),
         );
         assert!(

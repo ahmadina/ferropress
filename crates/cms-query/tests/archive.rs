@@ -12,7 +12,7 @@ fn resolve(
     Archive::resolve(
         DateFlags::resolve(DateParts::parse(year, None, None)),
         &AuthorVar::parse(author, None),
-        &CategoryVar::parse(cat),
+        &CategoryVar::parse(cat, None),
         &TagVar::parse(tag, tag_id),
     )
 }

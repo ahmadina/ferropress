@@ -1,10 +1,10 @@
 schema = 1
 id = "query-archive"
-title = "Resolve archive from date, author, category, tag and tax flags"
+title = "Resolve archive from date, author, category, tag, tax and type flags"
 summary = """
-is_archive is true when is_date, is_author, is_category, is_tag or is_tax
-is true. Category and tag also follow from taxonomy=category / post_tag.
-Post-type archives stay unbound. The caller applies this only when the
+is_archive is true when is_date, is_author, is_category, is_tag, is_tax
+or is_post_type_archive is true. Category and tag also follow from
+taxonomy=category / post_tag. The caller applies this only when the
 query is not singular.
 """
 upstream = [
@@ -22,6 +22,7 @@ tests = [
     "crates/cms-query/tests/archive.rs::category_is_archive",
     "crates/cms-query/tests/archive.rs::tag_is_archive",
     "crates/cms-query/tests/archive.rs::tax_is_archive",
+    "crates/cms-query/tests/archive.rs::type_archive_is_archive",
 ]
 
 [covers]

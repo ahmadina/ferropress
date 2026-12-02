@@ -25,7 +25,7 @@ Then `has_archive` is:
 
 Boolean true is mapped to nonempty bytes by the caller.
 
-`is_archive` from this flag is bound in `contracts/query/archive.md`.
+This flag is an input to `is_archive` (`contracts/query/archive.md`).
 
 ## Not bound yet
 

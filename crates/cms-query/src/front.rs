@@ -168,7 +168,7 @@ mod tests {
     use super::{Front, FrontOptions};
     use crate::{
         Archive, AuthorVar, CategoryVar, DateFlags, DateParts, Home, PageVar, ProbeVar, SearchVar,
-        Singular, TagVar, TaxVar, ViewVar,
+        Singular, TagVar, TaxVar, TypeArchive, ViewVar,
     };
 
     fn home(singular: Singular) -> Home {
@@ -180,6 +180,7 @@ mod tests {
                 &CategoryVar::parse(None, None),
                 &TagVar::parse(None, None),
                 &TaxVar::parse(None, None),
+                TypeArchive::none(),
             ),
             &SearchVar::parse(None),
             &ViewVar::parse(None, None, None, None, None),

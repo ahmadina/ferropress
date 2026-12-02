@@ -44,7 +44,7 @@ mod tests {
     use super::Home;
     use crate::{
         Archive, AuthorVar, CategoryVar, DateFlags, DateParts, ProbeVar, SearchVar, Singular,
-        TagVar, TaxVar, ViewVar,
+        TagVar, TaxVar, TypeArchive, ViewVar,
     };
 
     fn empty_archive() -> Archive {
@@ -54,6 +54,7 @@ mod tests {
             &CategoryVar::parse(None, None),
             &TagVar::parse(None, None),
             &TaxVar::parse(None, None),
+            TypeArchive::none(),
         )
     }
 
@@ -100,6 +101,7 @@ mod tests {
             &CategoryVar::parse(None, None),
             &TagVar::parse(None, None),
             &TaxVar::parse(None, None),
+            TypeArchive::none(),
         );
         assert!(
             !Home::resolve(

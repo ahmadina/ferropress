@@ -43,7 +43,7 @@ Each inventory item has four independent states:
 | `option-load` | Autoloaded options and get-by-name | 1 | yes | yes | no |
 | `option-write` | Add, update and delete option rows | 1 | yes | yes | no |
 | `plugin-load-order` | Which plugins load, and in what order | 8 | yes | yes | yes |
-| `query-archive` | Resolve archive from date, author, category, tag and tax flags | 1 | yes | yes | no |
+| `query-archive` | Resolve archive from date, author, category, tag, tax and type flags | 1 | yes | yes | no |
 | `query-attachment` | Parse the attachment query vars | 1 | yes | yes | no |
 | `query-author` | Parse author and author_name into an author flag | 1 | yes | yes | no |
 | `query-category` | Parse cat, category_name and category id lists into a category flag | 1 | yes | yes | no |

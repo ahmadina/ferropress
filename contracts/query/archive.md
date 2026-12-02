@@ -1,11 +1,11 @@
 # Archive request flag
 
 How native crates set `is_archive` after the bound date, author, category,
-tag and taxonomy flags. Implemented by `crates/cms-query`
+tag, taxonomy and post-type archive flags. Implemented by `crates/cms-query`
 (`contracts/entries/query-archive.toml`). Provenance:
 `wp-includes/class-wp-query.php` (`parse_query`) in the pinned reference
-(inventory names only). Post-type archives, SQL, hooks and PHP-visible
-names are not bound yet.
+(inventory names only). SQL, hooks and PHP-visible names are not bound
+yet.
 
 The caller applies this flag only when no singular key claimed the query
 (`contracts/query/singular.md`).
@@ -24,10 +24,11 @@ flags is true:
 4. Tag (`is_tag`) from `tag` / `tag_id` (`contracts/query/tag.md`) or from
    `taxonomy`=`post_tag` (`contracts/query/tax.md`).
 5. Custom taxonomy (`is_tax`) (`contracts/query/tax.md`).
+6. Post-type archive (`is_post_type_archive`)
+   (`contracts/query/type-archive.md`).
 
 A 404 from an invalid calendar does not by itself make an archive.
 
 ## Not bound yet
 
-`is_post_type_archive` (`get_post_type_object` / `has_archive`) and
-combining archive with a singular query.
+Combining archive with a singular query.

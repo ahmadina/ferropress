@@ -116,6 +116,7 @@
 //!     &cms_query::CategoryVar::parse(None, None),
 //!     &cms_query::TagVar::parse(None, None),
 //!     &cms_query::TaxVar::parse(None, None),
+//!     cms_query::TypeArchive::none(),
 //! );
 //! assert!(archive.is_archive());
 //! let home = cms_query::Home::resolve(
@@ -126,6 +127,7 @@
 //!         &cms_query::CategoryVar::parse(None, None),
 //!         &cms_query::TagVar::parse(None, None),
 //!         &cms_query::TaxVar::parse(None, None),
+//!         cms_query::TypeArchive::none(),
 //!     ),
 //!     &cms_query::SearchVar::parse(None),
 //!     &cms_query::ViewVar::parse(None, None, None, None, None),

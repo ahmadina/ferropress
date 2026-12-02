@@ -1,6 +1,8 @@
 //! Resolve `is_archive` (`contracts/query/archive.md`).
 
-use cms_query::{Archive, AuthorVar, CategoryVar, DateFlags, DateParts, TagVar, TaxVar};
+use cms_query::{
+    Archive, AuthorVar, CategoryVar, DateFlags, DateParts, TagVar, TaxVar, TypeArchive, TypeVar,
+};
 
 fn resolve(
     year: Option<&[u8]>,
@@ -17,6 +19,7 @@ fn resolve(
         &CategoryVar::parse(cat, None),
         &TagVar::parse(tag, tag_id),
         &TaxVar::parse(taxonomy, term),
+        TypeArchive::none(),
     )
 }
 
@@ -82,6 +85,32 @@ fn tax_is_archive() {
             None,
             Some(b"post_tag"),
             Some(b"news")
+        )
+        .is_archive()
+    );
+}
+
+#[test]
+fn type_archive_is_archive() {
+    assert!(
+        Archive::resolve(
+            DateFlags::resolve(DateParts::parse(None, None, None)),
+            &AuthorVar::parse(None, None),
+            &CategoryVar::parse(None, None),
+            &TagVar::parse(None, None),
+            &TaxVar::parse(None, None),
+            TypeArchive::resolve(&TypeVar::parse(Some(b"book")), Some(b"1")),
+        )
+        .is_archive()
+    );
+    assert!(
+        !Archive::resolve(
+            DateFlags::resolve(DateParts::parse(None, None, None)),
+            &AuthorVar::parse(None, None),
+            &CategoryVar::parse(None, None),
+            &TagVar::parse(None, None),
+            &TaxVar::parse(None, None),
+            TypeArchive::resolve(&TypeVar::parse_list(&[b"book"]), Some(b"1")),
         )
         .is_archive()
     );

@@ -1,6 +1,6 @@
 //! Combined archive flag after `parse_query`.
 
-use crate::{AuthorVar, CategoryVar, DateFlags, TagVar, TaxVar};
+use crate::{AuthorVar, CategoryVar, DateFlags, TagVar, TaxVar, TypeArchive};
 
 /// The archive request after bound flags (`contracts/query/archive.md`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -9,9 +9,8 @@ pub struct Archive {
 }
 
 impl Archive {
-    /// Combine already-bound date, author, category, tag and taxonomy flags.
-    ///
-    /// Post-type archives are treated as unset.
+    /// Combine already-bound date, author, category, tag, taxonomy and
+    /// post-type archive flags.
     #[must_use]
     pub fn resolve(
         date: DateFlags,
@@ -19,6 +18,7 @@ impl Archive {
         category: &CategoryVar,
         tag: &TagVar,
         tax: &TaxVar,
+        type_archive: TypeArchive,
     ) -> Self {
         Self {
             archive: date.is_date()
@@ -27,7 +27,8 @@ impl Archive {
                 || tag.is_tag()
                 || tax.is_category()
                 || tax.is_tag()
-                || tax.is_tax(),
+                || tax.is_tax()
+                || type_archive.is_type_archive(),
         }
     }
 
@@ -41,7 +42,9 @@ impl Archive {
 #[cfg(test)]
 mod tests {
     use super::Archive;
-    use crate::{AuthorVar, CategoryVar, DateFlags, DateParts, TagVar, TaxVar};
+    use crate::{
+        AuthorVar, CategoryVar, DateFlags, DateParts, TagVar, TaxVar, TypeArchive, TypeVar,
+    };
 
     fn empty() -> Archive {
         Archive::resolve(
@@ -50,6 +53,7 @@ mod tests {
             &CategoryVar::parse(None, None),
             &TagVar::parse(None, None),
             &TaxVar::parse(None, None),
+            TypeArchive::none(),
         )
     }
 
@@ -63,6 +67,7 @@ mod tests {
                 &CategoryVar::parse(Some(b"-1"), None),
                 &TagVar::parse(None, Some(b"0")),
                 &TaxVar::parse(Some(b"genre"), Some(b"0")),
+                TypeArchive::none(),
             )
             .is_archive()
         );
@@ -73,6 +78,7 @@ mod tests {
                 &CategoryVar::parse(None, None),
                 &TagVar::parse(None, None),
                 &TaxVar::parse(None, None),
+                TypeArchive::none(),
             )
             .is_archive()
         );
@@ -86,6 +92,7 @@ mod tests {
             &CategoryVar::parse(None, None),
             &TagVar::parse(None, None),
             &TaxVar::parse(None, None),
+            TypeArchive::none(),
         );
         assert!(date.is_archive());
         let author = Archive::resolve(
@@ -94,6 +101,7 @@ mod tests {
             &CategoryVar::parse(None, None),
             &TagVar::parse(None, None),
             &TaxVar::parse(None, None),
+            TypeArchive::none(),
         );
         assert!(author.is_archive());
         let category = Archive::resolve(
@@ -102,6 +110,7 @@ mod tests {
             &CategoryVar::parse(Some(b"1"), None),
             &TagVar::parse(None, None),
             &TaxVar::parse(None, None),
+            TypeArchive::none(),
         );
         assert!(category.is_archive());
         let tag = Archive::resolve(
@@ -110,6 +119,7 @@ mod tests {
             &CategoryVar::parse(None, None),
             &TagVar::parse(Some(b"news"), None),
             &TaxVar::parse(None, None),
+            TypeArchive::none(),
         );
         assert!(tag.is_archive());
         let tax = Archive::resolve(
@@ -118,7 +128,28 @@ mod tests {
             &CategoryVar::parse(None, None),
             &TagVar::parse(None, None),
             &TaxVar::parse(Some(b"genre"), Some(b"jazz")),
+            TypeArchive::none(),
         );
         assert!(tax.is_archive());
+        let type_archive = Archive::resolve(
+            DateFlags::resolve(DateParts::parse(None, None, None)),
+            &AuthorVar::parse(None, None),
+            &CategoryVar::parse(None, None),
+            &TagVar::parse(None, None),
+            &TaxVar::parse(None, None),
+            TypeArchive::resolve(&TypeVar::parse(Some(b"book")), Some(b"1")),
+        );
+        assert!(type_archive.is_archive());
+        assert!(
+            !Archive::resolve(
+                DateFlags::resolve(DateParts::parse(None, None, None)),
+                &AuthorVar::parse(None, None),
+                &CategoryVar::parse(None, None),
+                &TagVar::parse(None, None),
+                &TaxVar::parse(None, None),
+                TypeArchive::resolve(&TypeVar::parse_list(&[b"book"]), Some(b"1")),
+            )
+            .is_archive()
+        );
     }
 }

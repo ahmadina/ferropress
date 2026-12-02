@@ -39,6 +39,7 @@ fn empty_archive() -> Archive {
         &CategoryVar::parse(None, None),
         &TagVar::parse(None, None),
         &TaxVar::parse(None, None),
+        cms_query::TypeArchive::none(),
     )
 }
 
@@ -83,6 +84,7 @@ fn archive_search_and_feed_are_not_home() {
         &CategoryVar::parse(None, None),
         &TagVar::parse(None, None),
         &TaxVar::parse(None, None),
+        cms_query::TypeArchive::none(),
     );
     assert!(
         !resolve(Keys {

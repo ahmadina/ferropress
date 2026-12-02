@@ -153,6 +153,22 @@ fn registered_post_tag_and_empty_are_skipped() {
 }
 
 #[test]
+fn hierarchical_registered_uses_last_segment() {
+    let path = RegisteredTax::new(b"genre", b"genre")
+        .value(b"jazz/bebop")
+        .hierarchical(true);
+    assert_eq!(&*path.rewritten(), b"bebop");
+    assert!(TaxVar::parse_registered(None, None, &[], &[path]).is_tax());
+    let zero_leaf = RegisteredTax::new(b"genre", b"genre")
+        .value(b"jazz/0")
+        .hierarchical(true);
+    assert_eq!(&*zero_leaf.rewritten(), b"0");
+    assert!(TaxVar::parse_registered(None, None, &[], &[zero_leaf]).is_tax());
+    let flat = RegisteredTax::new(b"genre", b"genre").value(b"jazz/bebop");
+    assert_eq!(&*flat.rewritten(), b"jazz/bebop");
+}
+
+#[test]
 fn nested_groups_do_not_set_flags() {
     let inner = [TaxNode::Clause(TaxClause::new(b"post_tag"))];
     let skipped = TaxVar::parse_nodes(None, None, &[TaxNode::Group(&inner)]);

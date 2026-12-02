@@ -25,6 +25,7 @@ tests = [
     "crates/cms-query/tests/category.rs::in_and_and_are_category",
     "crates/cms-query/tests/category.rs::not_in_is_not_category",
     "crates/cms-query/tests/category.rs::single_and_moves_onto_in",
+    "crates/cms-query/tests/category.rs::hierarchical_name_uses_last_segment",
 ]
 
 [covers]

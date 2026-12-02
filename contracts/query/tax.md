@@ -52,10 +52,11 @@ Registered taxonomy rows are injected. This crate does not look up type
 objects. Each row has a taxonomy name, a `query_var` name, and an optional
 looked-up value. Exact taxonomy bytes `post_tag` are skipped (the `tag`
 keys own that archive). PHP-empty `query_var` bytes or PHP-empty values
-do not set a flag. A nonempty value is treated as an `IN` clause for that
-taxonomy name, so `category` sets `is_category` and any other name sets
-`is_tax`. Term explode, hierarchical basename and slug sanitizing are not
-bound.
+do not set a flag. A nonempty original value is treated as an `IN` clause
+for that taxonomy name, so `category` sets `is_category` and any other
+name sets `is_tax`. When the taxonomy rewrite is hierarchical, the stored
+query-var bytes are the last path segment; the flag still follows the
+original nonempty check. Term explode and slug sanitizing are not bound.
 
 ## Not bound yet
 

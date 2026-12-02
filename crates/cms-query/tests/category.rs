@@ -69,6 +69,18 @@ fn nonempty_name_is_category() {
 }
 
 #[test]
+fn hierarchical_name_uses_last_segment() {
+    let parsed = CategoryVar::parse(None, Some(b"news/child"));
+    assert_eq!(parsed.name(), b"child");
+    assert!(parsed.is_category());
+    let zero_leaf = CategoryVar::parse(None, Some(b"news/0"));
+    assert_eq!(zero_leaf.name(), b"0");
+    assert!(zero_leaf.is_category());
+    assert_eq!(CategoryVar::parse(None, Some(b"0")).name(), b"0");
+    assert!(!CategoryVar::parse(None, Some(b"0")).is_category());
+}
+
+#[test]
 fn in_and_and_are_category() {
     let inn =
         CategoryVar::parse_lists(None, None, CategoryLists::new().in_ids(&[b"3", b"1", b"1"]));

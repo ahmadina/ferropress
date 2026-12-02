@@ -83,6 +83,10 @@
 //! assert!(!cms_query::CategoryVar::parse(Some(b"-1"), None).is_category());
 //! assert!(cms_query::CategoryVar::parse(None, Some(b"news")).is_category());
 //! assert!(!cms_query::CategoryVar::parse(None, Some(b"0")).is_category());
+//! assert_eq!(
+//!     cms_query::CategoryVar::parse(None, Some(b"news/child")).name(),
+//!     b"child"
+//! );
 //! assert!(
 //!     cms_query::CategoryVar::parse_lists(
 //!         None,

@@ -65,15 +65,21 @@ impl CategoryVar {
 
     /// Parse optional raw bytes the way `parse_tax_query` reads the keys.
     ///
-    /// Digits, comma and minus are kept on `cat`. `category_name` is stored
-    /// as-is. List ids are `absint`, unique and sorted. A one-element
-    /// `category__and` moves onto `category__in`. Any positive `cat` id, a
-    /// PHP-nonempty name, or a nonempty `__in` / `__and` list is a category
-    /// archive. `__not_in` is not.
+    /// Digits, comma and minus are kept on `cat`. A PHP-nonempty
+    /// `category_name` is stored as its last path segment. List ids are
+    /// `absint`, unique and sorted. A one-element `category__and` moves onto
+    /// `category__in`. Any positive `cat` id, a PHP-nonempty original name, or
+    /// a nonempty `__in` / `__and` list is a category archive. `__not_in` is
+    /// not.
     #[must_use]
     pub fn parse_lists(cat: Option<&[u8]>, name: Option<&[u8]>, lists: CategoryLists<'_>) -> Self {
-        let name = name.map(Box::from).unwrap_or_default();
-        let from_name = !php_empty(&name);
+        let raw_name = name.map(Box::from).unwrap_or_default();
+        let from_name = !php_empty(&raw_name);
+        let name = if from_name {
+            crate::basename::wp_basename(&raw_name)
+        } else {
+            raw_name
+        };
         let (in_ids, not_in, and_ids) = normalize_lists(lists);
         let from_lists = !in_ids.is_empty() || !and_ids.is_empty();
         let filtered = cat.map(keep_id_list).unwrap_or_default();
@@ -110,7 +116,7 @@ impl CategoryVar {
         &self.value
     }
 
-    /// The stored `category_name` bytes (not trimmed).
+    /// The stored `category_name` bytes after taking the last path segment.
     #[must_use]
     pub fn name(&self) -> &[u8] {
         &self.name
@@ -231,5 +237,17 @@ mod tests {
         assert_eq!(and_one.in_ids(), b"5");
         assert_eq!(and_one.and_ids(), b"");
         assert!(and_one.is_category());
+    }
+
+    #[test]
+    fn hierarchical_name_uses_last_segment() {
+        let path = CategoryVar::parse(None, Some(b"news/child"));
+        assert_eq!(path.name(), b"child");
+        assert!(path.is_category());
+        let zero_leaf = CategoryVar::parse(None, Some(b"news/0"));
+        assert_eq!(zero_leaf.name(), b"0");
+        assert!(zero_leaf.is_category());
+        assert_eq!(CategoryVar::parse(None, Some(b"0")).name(), b"0");
+        assert!(!CategoryVar::parse(None, Some(b"0")).is_category());
     }
 }

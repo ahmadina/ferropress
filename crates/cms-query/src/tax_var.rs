@@ -60,6 +60,7 @@ pub struct RegisteredTax<'a> {
     taxonomy: &'a [u8],
     query_var: &'a [u8],
     value: Option<&'a [u8]>,
+    hierarchical: bool,
 }
 
 impl<'a> RegisteredTax<'a> {
@@ -70,6 +71,7 @@ impl<'a> RegisteredTax<'a> {
             taxonomy,
             query_var,
             value: None,
+            hierarchical: false,
         }
     }
 
@@ -78,6 +80,28 @@ impl<'a> RegisteredTax<'a> {
     pub const fn value(mut self, value: &'a [u8]) -> Self {
         self.value = Some(value);
         self
+    }
+
+    /// Whether this taxonomy's rewrite is hierarchical (last path segment).
+    #[must_use]
+    pub const fn hierarchical(mut self, hierarchical: bool) -> Self {
+        self.hierarchical = hierarchical;
+        self
+    }
+
+    /// The query-var bytes after an optional hierarchical last-segment rewrite.
+    ///
+    /// PHP-empty original bytes are stored as-is. A nonempty hierarchical
+    /// value keeps only the last path segment.
+    #[must_use]
+    pub fn rewritten(self) -> Box<[u8]> {
+        let Some(value) = self.value else {
+            return Box::default();
+        };
+        if php_empty(value) || !self.hierarchical {
+            return Box::from(value);
+        }
+        crate::basename::wp_basename(value)
     }
 }
 
@@ -409,5 +433,17 @@ mod tests {
         );
         assert!(both.is_category());
         assert!(both.is_tax());
+        let path = RegisteredTax::new(b"genre", b"genre")
+            .value(b"jazz/bebop")
+            .hierarchical(true);
+        assert_eq!(&*path.rewritten(), b"bebop");
+        assert!(TaxVar::parse_registered(None, None, &[], &[path]).is_tax());
+        let zero_leaf = RegisteredTax::new(b"genre", b"genre")
+            .value(b"jazz/0")
+            .hierarchical(true);
+        assert_eq!(&*zero_leaf.rewritten(), b"0");
+        assert!(TaxVar::parse_registered(None, None, &[], &[zero_leaf]).is_tax());
+        let flat = RegisteredTax::new(b"genre", b"genre").value(b"jazz/bebop");
+        assert_eq!(&*flat.rewritten(), b"jazz/bebop");
     }
 }

@@ -187,7 +187,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: copy paged onto page for a static front page
   - [x] `cms-query`: clear comment-feed on the posts page unless withcomments
   - [x] `cms-query`: walk nested tax_query groups for flags
-  - [ ] `cms-query`: hierarchical basename on category_name and registered query vars
+  - [x] `cms-query`: hierarchical basename on category_name and registered query vars
   - [ ] `cms-query`: non-scalar values for already-bound query keys
 
 ## Phase 6 — Rendering

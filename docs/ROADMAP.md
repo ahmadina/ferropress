@@ -192,7 +192,7 @@ Status legend: `[x]` done · `[ ]` not started
 - Posts bag (frozen list — this is all of remaining Phase 5; after these,
   Phase 5 is done. Step 19 and Phase 6 are not this list):
   - [x] `cms-query`: posts_per_page, showposts, archive override, nopaging, clamp
-  - [ ] `cms-query`: feed posts_per_rss override and comments_per_page
+  - [x] `cms-query`: feed posts_per_rss override and comments_per_page
   - [ ] `cms-query`: fields ids, id=>parent and all
   - [ ] `cms-query`: no_found_rows
   - [ ] `cms-query`: parse post__in and post__not_in

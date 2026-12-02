@@ -5,10 +5,12 @@ use php_value::Value;
 use php_value::ops::Collect;
 use php_value::ops::loose_equals;
 
-/// Resolved posts-per-page and nopaging (`contracts/query/page-limit.md`).
+/// Resolved posts-per-page and nopaging (`contracts/query/page-limit.md`,
+/// `contracts/query/feed-limit.md`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct PageLimit {
     per_page: i64,
+    comments: i64,
     nopaging: bool,
 }
 
@@ -48,7 +50,38 @@ impl PageLimit {
         };
         Self {
             per_page: clamp(php_int(raw)),
+            comments: 0,
             nopaging,
+        }
+    }
+
+    /// Replace `posts_per_page` with `posts_per_rss` and force paging on.
+    ///
+    /// Empty `posts_per_rss` uses the injected option. The count is clamped
+    /// the same way as [`Self::resolve`].
+    #[must_use]
+    pub fn for_feed(self, posts_per_rss: Option<&[u8]>, option: &[u8]) -> Self {
+        let raw = match posts_per_rss {
+            Some(bytes) if !php_empty(bytes) => bytes,
+            _ => option,
+        };
+        Self {
+            per_page: clamp(php_int(raw)),
+            nopaging: false,
+            comments: self.comments,
+        }
+    }
+
+    /// Fill `comments_per_page` from the injected option when missing or `0`.
+    #[must_use]
+    pub fn with_comments(self, comments: Option<&[u8]>, option: &[u8]) -> Self {
+        let raw = match comments {
+            Some(bytes) if !php_empty(bytes) && !loosely_int(bytes, 0) => bytes,
+            _ => option,
+        };
+        Self {
+            comments: php_int(raw),
+            ..self
         }
     }
 
@@ -56,6 +89,12 @@ impl PageLimit {
     #[must_use]
     pub const fn per_page(self) -> i64 {
         self.per_page
+    }
+
+    /// The stored `comments_per_page` after PHP `(int)`.
+    #[must_use]
+    pub const fn comments_per_page(self) -> i64 {
+        self.comments
     }
 
     /// Whether paging is off (`nopaging` is PHP-truthy, or derived from `-1`).
@@ -160,5 +199,21 @@ mod tests {
             PageLimit::resolve(Some(b"00"), None, None, None, b"10", false).per_page(),
             1
         );
+    }
+
+    #[test]
+    fn feed_overrides_and_comments_fill() {
+        let all = PageLimit::resolve(Some(b"-1"), None, None, None, b"10", false);
+        let feed = all.for_feed(Some(b"5"), b"7");
+        assert_eq!(feed.per_page(), 5);
+        assert!(!feed.is_nopaging());
+        assert_eq!(all.for_feed(None, b"7").per_page(), 7);
+        assert_eq!(all.with_comments(None, b"50").comments_per_page(), 50);
+        assert_eq!(
+            all.with_comments(Some(b"12"), b"50").comments_per_page(),
+            12
+        );
+        assert_eq!(all.with_comments(Some(b""), b"50").comments_per_page(), 50);
+        assert_eq!(all.comments_per_page(), 0);
     }
 }

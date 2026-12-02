@@ -18,7 +18,7 @@
 //! `contracts/query/type-archive.md`, `contracts/query/front.md`,
 //! `contracts/query/admin.md`, `contracts/query/rest.md`,
 //! `contracts/query/privacy.md`, `contracts/query/non-scalar.md`,
-//! `contracts/query/page-limit.md`. Filters,
+//! `contracts/query/page-limit.md`, `contracts/query/feed-limit.md`. Filters,
 //! hooks and PHP-visible names are
 //! not here.
 //!
@@ -217,6 +217,10 @@
 //!     cms_query::PageLimit::resolve(Some(b"-1"), None, None, None, b"10", false).per_page(),
 //!     -1
 //! );
+//! let feed = limit.for_feed(None, b"7").with_comments(None, b"50");
+//! assert_eq!(feed.per_page(), 7);
+//! assert!(!feed.is_nopaging());
+//! assert_eq!(feed.comments_per_page(), 50);
 //! ```
 
 mod admin;

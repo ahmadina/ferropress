@@ -19,9 +19,9 @@ Each inventory item has four independent states:
 | constants | 694 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 694 (100.0%) |
 | globals | 284 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 284 (100.0%) |
 | rest-routes | 133 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 133 (100.0%) |
-| options | 121 | 9 (7.4%) | 9 (7.4%) | 9 (7.4%) | 2 (1.7%) | 112 (92.6%) |
+| options | 121 | 11 (9.1%) | 11 (9.1%) | 11 (9.1%) | 2 (1.7%) | 110 (90.9%) |
 | tables | 18 | 8 (44.4%) | 8 (44.4%) | 8 (44.4%) | 0 (0.0%) | 10 (55.6%) |
-| **total** | 9147 | 101 (1.1%) | 89 (1.0%) | 89 (1.0%) | 8 (0.1%) | 9046 (98.9%) |
+| **total** | 9147 | 103 (1.1%) | 91 (1.0%) | 91 (1.0%) | 8 (0.1%) | 9044 (98.9%) |
 
 ## Contract entries
 
@@ -51,6 +51,7 @@ Each inventory item has four independent states:
 | `query-comment-feed` | Rewrite comments- feed prefixes into a comment-feed flag | 1 | yes | yes | no |
 | `query-date` | Parse year, monthnum and day into archive-date flags | 4 | yes | yes | no |
 | `query-embed` | Keep embed only when the request is singular or 404 | 1 | yes | yes | no |
+| `query-feed-limit` | Feed posts_per_rss override and comments_per_page | 3 | yes | yes | no |
 | `query-front` | Correct home and page from injected front-page options | 6 | yes | yes | no |
 | `query-home` | Resolve home from bound singular archive search and view flags | 1 | yes | yes | no |
 | `query-load-id` | Load the post row for a singular id | 1 | yes | yes | no |

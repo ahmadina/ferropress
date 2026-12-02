@@ -10,8 +10,8 @@
 //! `contracts/query/author.md`, `contracts/query/view.md`,
 //! `contracts/query/preview.md`, `contracts/query/comment-feed.md`,
 //! `contracts/query/probe.md`, `contracts/query/category.md`,
-//! `contracts/query/tag.md`. Status filters, hooks and PHP-visible names
-//! are not here.
+//! `contracts/query/tag.md`, `contracts/query/archive.md`. Status filters,
+//! hooks and PHP-visible names are not here.
 //!
 //! # Examples
 //!
@@ -73,8 +73,20 @@
 //! assert!(!cms_query::CategoryVar::parse(Some(b"-1")).is_category());
 //! assert!(cms_query::TagVar::parse(Some(b"0"), None).is_tag());
 //! assert!(!cms_query::TagVar::parse(None, Some(b"0")).is_tag());
+//! let archive = cms_query::Archive::resolve(
+//!     cms_query::DateFlags::resolve(cms_query::DateParts::parse(
+//!         Some(b"2026"),
+//!         None,
+//!         None,
+//!     )),
+//!     &cms_query::AuthorVar::parse(None, None),
+//!     &cms_query::CategoryVar::parse(None),
+//!     &cms_query::TagVar::parse(None, None),
+//! );
+//! assert!(archive.is_archive());
 //! ```
 
+mod archive;
 mod attachment_var;
 mod author_var;
 mod basename;
@@ -93,6 +105,7 @@ mod singular;
 mod tag_var;
 mod view_var;
 
+pub use archive::Archive;
 pub use attachment_var::{AttachmentInput, AttachmentVar};
 pub use author_var::AuthorVar;
 pub use category_var::CategoryVar;

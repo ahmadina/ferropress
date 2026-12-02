@@ -1,0 +1,26 @@
+schema = 1
+id = "query-archive"
+title = "Resolve archive from date, author, category and tag flags"
+summary = """
+is_archive is true when is_date, is_author, is_category or is_tag is true.
+Post-type archives and is_tax stay unbound. The caller applies this only
+when the query is not singular.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/archive.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/archive.rs::unset_flags_are_not_archive",
+    "crates/cms-query/tests/archive.rs::date_is_archive",
+    "crates/cms-query/tests/archive.rs::author_is_archive",
+    "crates/cms-query/tests/archive.rs::category_is_archive",
+    "crates/cms-query/tests/archive.rs::tag_is_archive",
+]
+
+[covers]
+functions = ["is_archive"]

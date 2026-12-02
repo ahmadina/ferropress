@@ -158,6 +158,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: parse robots, favicon and sitemap flags
   - [x] `cms-query`: parse cat into a category flag
   - [x] `cms-query`: parse tag and tag_id into a tag flag
+  - [x] `cms-query`: resolve archive from date author tax flags
 
 ## Phase 6 — Rendering
 

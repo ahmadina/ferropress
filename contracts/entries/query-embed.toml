@@ -1,0 +1,24 @@
+schema = 1
+id = "query-embed"
+title = "Keep embed only when the request is singular or 404"
+summary = """
+is_embed stays true only when embed is nonempty and the query is singular
+or a 404. An embed on home, archive or search is cleared.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/embed.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/embed.rs::empty_embed_is_not_embed",
+    "crates/cms-query/tests/embed.rs::singular_keeps_embed",
+    "crates/cms-query/tests/embed.rs::not_found_keeps_embed",
+    "crates/cms-query/tests/embed.rs::home_clears_embed",
+]
+
+[covers]
+functions = ["is_embed"]

@@ -12,8 +12,8 @@
 //! `contracts/query/probe.md`, `contracts/query/category.md`,
 //! `contracts/query/tag.md`, `contracts/query/archive.md`,
 //! `contracts/query/home.md`, `contracts/query/tax.md`,
-//! `contracts/query/not-found.md`. Status filters, hooks and PHP-visible
-//! names are not here.
+//! `contracts/query/not-found.md`, `contracts/query/embed.md`. Status
+//! filters, hooks and PHP-visible names are not here.
 //!
 //! # Examples
 //!
@@ -113,6 +113,10 @@
 //!     )
 //!     .is_404()
 //! );
+//! let embed = cms_query::ViewVar::parse(None, Some(b"true"), None, None, None);
+//! assert!(embed.is_embed());
+//! assert!(!embed.is_embed_for(false, false));
+//! assert!(embed.is_embed_for(true, false));
 //! ```
 
 mod archive;

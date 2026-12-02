@@ -49,6 +49,7 @@ Each inventory item has four independent states:
 | `query-category` | Parse cat and category_name into a category-archive flag | 1 | yes | yes | no |
 | `query-comment-feed` | Rewrite comments- feed prefixes into a comment-feed flag | 1 | yes | yes | no |
 | `query-date` | Parse year, monthnum and day into archive-date flags | 4 | yes | yes | no |
+| `query-embed` | Keep embed only when the request is singular or 404 | 1 | yes | yes | no |
 | `query-home` | Resolve home from bound singular archive search and view flags | 1 | yes | yes | no |
 | `query-load-id` | Load the post row for a singular id | 1 | yes | yes | no |
 | `query-load-name` | Load the post row for a name slug | 2 | yes | yes | no |

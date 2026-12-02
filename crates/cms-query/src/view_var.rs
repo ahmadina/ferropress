@@ -8,7 +8,7 @@ use php_value::ops::Collect;
 const COMMENTS_MARK: &[u8] = b"comments-";
 
 /// The parsed view query vars (`contracts/query/view.md`,
-/// `contracts/query/comment-feed.md`).
+/// `contracts/query/comment-feed.md`, `contracts/query/embed.md`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ViewVar {
     feed: Box<[u8]>,
@@ -81,10 +81,19 @@ impl ViewVar {
         self.feed_flag
     }
 
-    /// Whether this is an embed request (`embed` is not empty).
+    /// Whether the `embed` key was nonempty before the singular/404 correction.
     #[must_use]
     pub fn is_embed(&self) -> bool {
         !self.embed.is_empty()
+    }
+
+    /// Whether this is an embed request after the singular/404 correction.
+    ///
+    /// A nonempty `embed` is kept only when the query is singular or a 404
+    /// (`contracts/query/embed.md`).
+    #[must_use]
+    pub fn is_embed_for(&self, singular: bool, is_404: bool) -> bool {
+        self.is_embed() && (singular || is_404)
     }
 
     /// Whether this is a trackback request (`tb` is not empty).
@@ -186,6 +195,9 @@ mod tests {
         let embed = ViewVar::parse(None, Some(b" true "), None, None, None);
         assert_eq!(embed.embed(), b" true ");
         assert!(embed.is_embed());
+        assert!(!embed.is_embed_for(false, false));
+        assert!(embed.is_embed_for(true, false));
+        assert!(embed.is_embed_for(false, true));
         let tb = ViewVar::parse(None, None, Some(b"1"), None, None);
         assert_eq!(tb.trackback(), b"1");
         assert!(tb.is_trackback());

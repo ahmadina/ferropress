@@ -37,6 +37,10 @@ any `comments-` rewrite (`contracts/query/comment-feed.md`).
 `is_paged` is true when the stored `paged` integer is greater than 1. `0`
 and `1` are not paged.
 
+The first `is_embed` assignment is this nonempty check. After 404 is
+resolved it is kept only when the query is singular or a 404
+(`contracts/query/embed.md`).
+
 ## Not bound yet
 
 `is_admin`, feed SQL, and rewrite matching.

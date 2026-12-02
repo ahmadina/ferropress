@@ -1,6 +1,6 @@
 //! Parse `taxonomy`, `term` and `tax_query` clauses (`contracts/query/tax.md`).
 
-use cms_query::{Tax, TaxClause, TaxVar};
+use cms_query::{RegisteredTax, Tax, TaxClause, TaxVar};
 
 #[test]
 fn missing_empty_and_zero_are_not_tax() {
@@ -82,4 +82,72 @@ fn clauses_combine() {
     assert!(parsed.is_category());
     assert!(parsed.is_tag());
     assert!(!parsed.is_tax());
+}
+
+#[test]
+fn registered_query_var_is_tax() {
+    let parsed = TaxVar::parse_registered(
+        None,
+        None,
+        &[],
+        &[RegisteredTax::new(b"genre", b"genre").value(b"jazz")],
+    );
+    assert!(parsed.is_tax());
+    assert!(!parsed.is_category());
+    assert!(!parsed.is_tag());
+    let with_clause = TaxVar::parse_registered(
+        None,
+        None,
+        &[TaxClause::new(b"category")],
+        &[RegisteredTax::new(b"genre", b"genre").value(b"jazz")],
+    );
+    assert!(with_clause.is_category());
+    assert!(with_clause.is_tax());
+}
+
+#[test]
+fn registered_category_is_category() {
+    let parsed = TaxVar::parse_registered(
+        None,
+        None,
+        &[],
+        &[RegisteredTax::new(b"category", b"category_name").value(b"news")],
+    );
+    assert!(parsed.is_category());
+    assert!(!parsed.is_tax());
+}
+
+#[test]
+fn registered_post_tag_and_empty_are_skipped() {
+    assert!(
+        !TaxVar::parse_registered(
+            None,
+            None,
+            &[],
+            &[RegisteredTax::new(b"post_tag", b"tag").value(b"news")],
+        )
+        .is_tag()
+    );
+    assert!(
+        !TaxVar::parse_registered(
+            None,
+            None,
+            &[],
+            &[RegisteredTax::new(b"genre", b"genre").value(b"0")],
+        )
+        .is_tax()
+    );
+    assert!(
+        !TaxVar::parse_registered(
+            None,
+            None,
+            &[],
+            &[RegisteredTax::new(b"genre", b"").value(b"jazz")],
+        )
+        .is_tax()
+    );
+    assert!(
+        !TaxVar::parse_registered(None, None, &[], &[RegisteredTax::new(b"genre", b"genre")])
+            .is_tax()
+    );
 }

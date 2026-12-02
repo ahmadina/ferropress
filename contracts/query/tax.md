@@ -1,12 +1,13 @@
 # Query vars `taxonomy`, `term` and `tax_query` clauses
 
-How native crates read `taxonomy`, `term` and first-order `tax_query`
-clauses after fill-and-parse, and when they set taxonomy-archive flags.
-Implemented by `crates/cms-query` (`contracts/entries/query-tax.toml`).
-Provenance: `wp-includes/class-wp-query.php` (`parse_tax_query`,
-`parse_query`) and `wp-includes/class-wp-tax-query.php` in the pinned
-reference (inventory names only). Nested groups, SQL, hooks and
-PHP-visible names are not bound yet.
+How native crates read `taxonomy`, `term`, first-order `tax_query`
+clauses and injected registered taxonomy `query_var` keys after
+fill-and-parse, and when they set taxonomy-archive flags. Implemented by
+`crates/cms-query` (`contracts/entries/query-tax.toml`). Provenance:
+`wp-includes/class-wp-query.php` (`parse_tax_query`, `parse_query`) and
+`wp-includes/class-wp-tax-query.php` in the pinned reference (inventory
+names only). Nested groups, SQL, hooks and PHP-visible names are not
+bound yet.
 
 Each scalar is a string of bytes, or absent. These keys are not filled
 when missing; a missing key is treated as empty.
@@ -45,8 +46,16 @@ a flag. Any other operator, including a missing operator, then:
 
 These flags combine. A category clause and a tag clause can both be true.
 
+Registered taxonomy rows are injected. This crate does not look up type
+objects. Each row has a taxonomy name, a `query_var` name, and an optional
+looked-up value. Exact taxonomy bytes `post_tag` are skipped (the `tag`
+keys own that archive). PHP-empty `query_var` bytes or PHP-empty values
+do not set a flag. A nonempty value is treated as an `IN` clause for that
+taxonomy name, so `category` sets `is_category` and any other name sets
+`is_tax`. Term explode, hierarchical basename and slug sanitizing are not
+bound.
+
 ## Not bound yet
 
-Non-scalar `taxonomy` / `term`, nested `tax_query` groups, registered
-taxonomy query vars, slug sanitizing, taxonomy SQL, and combining these
-keys with a singular query.
+Non-scalar `taxonomy` / `term`, nested `tax_query` groups, slug
+sanitizing, taxonomy SQL, and combining these keys with a singular query.

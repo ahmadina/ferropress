@@ -67,7 +67,7 @@ Each inventory item has four independent states:
 | `query-singular` | Resolve singular query flags | 1 | yes | yes | no |
 | `query-status` | Parse the post_status query var | 1 | yes | yes | no |
 | `query-tag` | Parse tag, tag_id and tag lists into a tag-archive flag | 1 | yes | yes | no |
-| `query-tax` | Parse taxonomy, term and tax_query clauses into flags | 3 | yes | yes | no |
+| `query-tax` | Parse taxonomy, term, tax_query and registered query vars | 3 | yes | yes | no |
 | `query-time` | Parse m, w and time into archive-date flags | 1 | yes | yes | no |
 | `query-title` | Parse the title query var | 1 | yes | yes | no |
 | `query-type-archive` | Resolve is_post_type_archive from post_type and injected has_archive | 1 | yes | yes | no |

@@ -145,6 +145,15 @@
 //!     .is_category()
 //! );
 //! assert!(
+//!     cms_query::TaxVar::parse_registered(
+//!         None,
+//!         None,
+//!         &[],
+//!         &[cms_query::RegisteredTax::new(b"genre", b"genre").value(b"jazz")],
+//!     )
+//!     .is_tax()
+//! );
+//! assert!(
 //!     cms_query::NotFound::resolve(
 //!         &cms_query::ErrorVar::parse(Some(b"404")),
 //!         cms_query::PostVar::parse(None),
@@ -228,7 +237,7 @@ pub use search_var::SearchVar;
 pub use singular::Singular;
 pub use status_var::StatusVar;
 pub use tag_var::{TagLists, TagSlugLists, TagVar};
-pub use tax_var::{Tax, TaxClause, TaxVar};
+pub use tax_var::{RegisteredTax, Tax, TaxClause, TaxVar};
 pub use title_var::TitleVar;
 pub use type_var::{TypeArchive, TypeVar};
 pub use view_var::ViewVar;

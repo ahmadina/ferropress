@@ -39,6 +39,36 @@ impl<'a> TaxClause<'a> {
     }
 }
 
+/// An injected taxonomy `query_var` (`contracts/query/tax.md`).
+///
+/// The type-object registry is not in this crate. The caller supplies the
+/// taxonomy name, its `query_var` bytes, and the looked-up query value.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct RegisteredTax<'a> {
+    taxonomy: &'a [u8],
+    query_var: &'a [u8],
+    value: Option<&'a [u8]>,
+}
+
+impl<'a> RegisteredTax<'a> {
+    /// A registered taxonomy with no query value.
+    #[must_use]
+    pub const fn new(taxonomy: &'a [u8], query_var: &'a [u8]) -> Self {
+        Self {
+            taxonomy,
+            query_var,
+            value: None,
+        }
+    }
+
+    /// The raw bytes for this taxonomy's query var.
+    #[must_use]
+    pub const fn value(mut self, value: &'a [u8]) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
+
 const FROM_CATEGORY: u8 = 1;
 const FROM_TAG: u8 = 1 << 1;
 const FROM_TAX: u8 = 1 << 2;
@@ -91,6 +121,24 @@ impl TaxVar {
         }
     }
 
+    /// Parse pair bytes, first-order clauses, and injected registered query vars.
+    ///
+    /// A registered row whose taxonomy is exact `post_tag` is skipped. PHP-empty
+    /// `query_var` or value bytes do not set a flag. A nonempty value is treated
+    /// as an `IN` clause for that taxonomy name. Term explode and slug
+    /// sanitizing are not bound.
+    #[must_use]
+    pub fn parse_registered(
+        taxonomy: Option<&[u8]>,
+        term: Option<&[u8]>,
+        clauses: &[TaxClause<'_>],
+        registered: &[RegisteredTax<'_>],
+    ) -> Self {
+        let mut parsed = Self::parse_query(taxonomy, term, clauses);
+        parsed.from_query |= registered_flags(registered);
+        parsed
+    }
+
     /// The stored `taxonomy` bytes.
     #[must_use]
     pub fn taxonomy(&self) -> &[u8] {
@@ -134,13 +182,37 @@ fn clause_flags(clauses: &[TaxClause<'_>]) -> u8 {
         if !sets_flag(clause.operator) {
             continue;
         }
-        flags |= match clause.taxonomy {
-            b"category" => FROM_CATEGORY,
-            b"post_tag" => FROM_TAG,
-            _ => FROM_TAX,
-        };
+        flags |= taxonomy_flag(clause.taxonomy);
     }
     flags
+}
+
+fn registered_flags(registered: &[RegisteredTax<'_>]) -> u8 {
+    let mut flags = 0;
+    for item in registered {
+        if item.taxonomy == b"post_tag" {
+            continue;
+        }
+        if php_empty(item.query_var) {
+            continue;
+        }
+        let Some(value) = item.value else {
+            continue;
+        };
+        if php_empty(value) {
+            continue;
+        }
+        flags |= taxonomy_flag(item.taxonomy);
+    }
+    flags
+}
+
+fn taxonomy_flag(taxonomy: &[u8]) -> u8 {
+    match taxonomy {
+        b"category" => FROM_CATEGORY,
+        b"post_tag" => FROM_TAG,
+        _ => FROM_TAX,
+    }
 }
 
 fn sets_flag(operator: Option<&[u8]>) -> bool {
@@ -153,7 +225,7 @@ fn php_empty(bytes: &[u8]) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{Tax, TaxClause, TaxVar};
+    use super::{RegisteredTax, Tax, TaxClause, TaxVar};
 
     #[test]
     fn missing_empty_and_one_key() {
@@ -215,5 +287,64 @@ mod tests {
         let not_in_spelling =
             TaxVar::parse_query(None, None, &[TaxClause::new(b"genre").operator(b"not in")]);
         assert!(not_in_spelling.is_tax());
+    }
+
+    #[test]
+    fn registered_query_vars() {
+        let genre = TaxVar::parse_registered(
+            None,
+            None,
+            &[],
+            &[RegisteredTax::new(b"genre", b"genre").value(b"jazz")],
+        );
+        assert!(genre.is_tax());
+        assert!(!genre.is_category());
+        let category = TaxVar::parse_registered(
+            None,
+            None,
+            &[],
+            &[RegisteredTax::new(b"category", b"category_name").value(b"news")],
+        );
+        assert!(category.is_category());
+        assert!(!category.is_tax());
+        assert!(
+            !TaxVar::parse_registered(
+                None,
+                None,
+                &[],
+                &[RegisteredTax::new(b"post_tag", b"tag").value(b"news")],
+            )
+            .is_tag()
+        );
+        assert!(
+            !TaxVar::parse_registered(
+                None,
+                None,
+                &[],
+                &[RegisteredTax::new(b"genre", b"genre").value(b"0")],
+            )
+            .is_tax()
+        );
+        assert!(
+            !TaxVar::parse_registered(
+                None,
+                None,
+                &[],
+                &[RegisteredTax::new(b"genre", b"0").value(b"jazz")],
+            )
+            .is_tax()
+        );
+        assert!(
+            !TaxVar::parse_registered(None, None, &[], &[RegisteredTax::new(b"genre", b"genre")])
+                .is_tax()
+        );
+        let both = TaxVar::parse_registered(
+            None,
+            None,
+            &[TaxClause::new(b"category")],
+            &[RegisteredTax::new(b"genre", b"genre").value(b"jazz")],
+        );
+        assert!(both.is_category());
+        assert!(both.is_tax());
     }
 }

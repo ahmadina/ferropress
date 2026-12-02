@@ -1,0 +1,27 @@
+schema = 1
+id = "query-comment-feed"
+title = "Rewrite comments- feed prefixes into a comment-feed flag"
+summary = """
+is_feed is set from the raw feed. A comments- needle is then stripped from
+the stored feed and withcomments becomes 1. is_comment_feed is true for a
+feed with nonempty withcomments, or a singular feed with empty
+withoutcomments. Feed SQL is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/comment-feed.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/comment_feed.rs::prefix_is_stripped_and_is_feed",
+    "crates/cms-query/tests/comment_feed.rs::prefix_overrides_withcomments",
+    "crates/cms-query/tests/comment_feed.rs::explicit_withcomments_is_comment_feed",
+    "crates/cms-query/tests/comment_feed.rs::singular_feed_defaults_to_comment_feed",
+    "crates/cms-query/tests/comment_feed.rs::withoutcomments_blocks_singular_default",
+]
+
+[covers]
+functions = ["is_comment_feed"]

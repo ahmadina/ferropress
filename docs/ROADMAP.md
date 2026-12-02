@@ -154,6 +154,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: parse author and author_name into an author flag
   - [x] `cms-query`: parse feed, embed, tb and paged flags
   - [x] `cms-query`: parse the preview query var into a preview flag
+  - [x] `cms-query`: rewrite comments- feeds into a comment-feed flag
 
 ## Phase 6 — Rendering
 

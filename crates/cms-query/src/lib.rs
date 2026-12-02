@@ -9,8 +9,8 @@
 //! `contracts/query/time.md`, `contracts/query/search.md`,
 //! `contracts/query/author.md`, `contracts/query/view.md`,
 //! `contracts/query/preview.md`, `contracts/query/comment-feed.md`,
-//! `contracts/query/probe.md`. Status filters, hooks and PHP-visible names
-//! are not here.
+//! `contracts/query/probe.md`, `contracts/query/category.md`. Status filters,
+//! hooks and PHP-visible names are not here.
 //!
 //! # Examples
 //!
@@ -68,11 +68,14 @@
 //! let probe = cms_query::ProbeVar::parse(Some(b"1"), Some(b"1"), None);
 //! assert!(probe.is_robots());
 //! assert!(!probe.is_favicon());
+//! assert!(cms_query::CategoryVar::parse(Some(b"1,-2")).is_category());
+//! assert!(!cms_query::CategoryVar::parse(Some(b"-1")).is_category());
 //! ```
 
 mod attachment_var;
 mod author_var;
 mod basename;
+mod category_var;
 mod date_var;
 mod error;
 mod load;
@@ -88,6 +91,7 @@ mod view_var;
 
 pub use attachment_var::{AttachmentInput, AttachmentVar};
 pub use author_var::AuthorVar;
+pub use category_var::CategoryVar;
 pub use cms_content::Post;
 pub use date_var::{DateArchive, DateFlags, DateParts, StampVar, TimeParts, WeekVar};
 pub use error::Error;

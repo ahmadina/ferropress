@@ -13,7 +13,7 @@ Each inventory item has four independent states:
 
 | Section | Items | Documented | Implemented | Tested | Certified | Unknown |
 |---|---:|---:|---:|---:|---:|---:|
-| functions | 4353 | 59 (1.4%) | 58 (1.3%) | 58 (1.3%) | 3 (0.1%) | 4294 (98.6%) |
+| functions | 4353 | 60 (1.4%) | 59 (1.4%) | 59 (1.4%) | 3 (0.1%) | 4293 (98.6%) |
 | classes | 824 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 824 (100.0%) |
 | hooks | 2720 | 14 (0.5%) | 3 (0.1%) | 3 (0.1%) | 3 (0.1%) | 2706 (99.5%) |
 | constants | 694 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 694 (100.0%) |
@@ -21,7 +21,7 @@ Each inventory item has four independent states:
 | rest-routes | 133 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 133 (100.0%) |
 | options | 121 | 4 (3.3%) | 4 (3.3%) | 4 (3.3%) | 2 (1.7%) | 117 (96.7%) |
 | tables | 18 | 8 (44.4%) | 8 (44.4%) | 8 (44.4%) | 0 (0.0%) | 10 (55.6%) |
-| **total** | 9147 | 85 (0.9%) | 73 (0.8%) | 73 (0.8%) | 8 (0.1%) | 9062 (99.1%) |
+| **total** | 9147 | 86 (0.9%) | 74 (0.8%) | 74 (0.8%) | 8 (0.1%) | 9061 (99.1%) |
 
 ## Contract entries
 
@@ -45,6 +45,7 @@ Each inventory item has four independent states:
 | `plugin-load-order` | Which plugins load, and in what order | 8 | yes | yes | yes |
 | `query-attachment` | Parse the attachment query vars | 1 | yes | yes | no |
 | `query-author` | Parse author and author_name into an author flag | 1 | yes | yes | no |
+| `query-category` | Parse cat into a category-archive flag | 1 | yes | yes | no |
 | `query-comment-feed` | Rewrite comments- feed prefixes into a comment-feed flag | 1 | yes | yes | no |
 | `query-date` | Parse year, monthnum and day into archive-date flags | 4 | yes | yes | no |
 | `query-load-id` | Load the post row for a singular id | 1 | yes | yes | no |

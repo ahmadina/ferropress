@@ -1,0 +1,25 @@
+schema = 1
+id = "query-tax"
+title = "Parse taxonomy and term into a tax-archive flag"
+summary = """
+taxonomy and term must both be PHP-nonempty. Exact bytes category set
+is_category, post_tag set is_tag, anything else sets is_tax. tax_query
+arrays and slug sanitizing are not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/tax.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/tax.rs::missing_empty_and_zero_are_not_tax",
+    "crates/cms-query/tests/tax.rs::one_key_is_not_tax",
+    "crates/cms-query/tests/tax.rs::custom_pair_is_tax",
+    "crates/cms-query/tests/tax.rs::category_and_tag_are_not_tax",
+]
+
+[covers]
+functions = ["is_tax"]

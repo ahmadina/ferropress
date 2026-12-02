@@ -11,8 +11,8 @@
 //! `contracts/query/preview.md`, `contracts/query/comment-feed.md`,
 //! `contracts/query/probe.md`, `contracts/query/category.md`,
 //! `contracts/query/tag.md`, `contracts/query/archive.md`,
-//! `contracts/query/home.md`. Status filters, hooks and PHP-visible names
-//! are not here.
+//! `contracts/query/home.md`, `contracts/query/tax.md`. Status filters, hooks
+//! and PHP-visible names are not here.
 //!
 //! # Examples
 //!
@@ -100,6 +100,8 @@
 //!     &cms_query::ProbeVar::parse(None, None, None),
 //! );
 //! assert!(home.is_home());
+//! assert!(cms_query::TaxVar::parse(Some(b"genre"), Some(b"jazz")).is_tax());
+//! assert!(!cms_query::TaxVar::parse(Some(b"category"), Some(b"news")).is_tax());
 //! ```
 
 mod archive;
@@ -120,6 +122,7 @@ mod probe_var;
 mod search_var;
 mod singular;
 mod tag_var;
+mod tax_var;
 mod view_var;
 
 pub use archive::Archive;
@@ -140,4 +143,5 @@ pub use probe_var::{Probe, ProbeVar};
 pub use search_var::SearchVar;
 pub use singular::Singular;
 pub use tag_var::TagVar;
+pub use tax_var::{Tax, TaxVar};
 pub use view_var::ViewVar;

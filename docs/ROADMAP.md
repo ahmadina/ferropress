@@ -178,6 +178,17 @@ Status legend: `[x]` done · `[ ]` not started
 - [x] `cms-query`: parse tax_query clauses into flags
 - [x] `cms-query`: correct home from injected front-page options
 - [x] `cms-query`: keep only 404 and feed after a 404 reset
+- Remaining fill-and-parse (frozen list — this is all of it; after these, query
+  parse is done. Object-id lists, meta/date bags, order, paging limits and SQL
+  are the posts bag, not parse):
+  - [ ] `cms-query`: set admin from an injected admin request
+  - [ ] `cms-query`: suppress home on an injected REST main query
+  - [ ] `cms-query`: privacy-policy from page_id and injected option
+  - [ ] `cms-query`: copy paged onto page for a static front page
+  - [ ] `cms-query`: clear comment-feed on the posts page unless withcomments
+  - [ ] `cms-query`: walk nested tax_query groups for flags
+  - [ ] `cms-query`: hierarchical basename on category_name and registered query vars
+  - [ ] `cms-query`: non-scalar values for already-bound query keys
 
 ## Phase 6 — Rendering
 

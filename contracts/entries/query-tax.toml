@@ -5,8 +5,9 @@ summary = """
 taxonomy and term must both be PHP-nonempty. Exact bytes category set
 is_category, post_tag set is_tag, anything else sets is_tax. First-order
 tax_query clauses with operator other than NOT IN set the same flags and
-may combine. Injected registered query vars skip post_tag and PHP-empty
-values, then behave as IN clauses. Nested groups are not bound.
+may combine. First-order nested groups are skipped and do not set flags.
+Injected registered query vars skip post_tag and PHP-empty values, then
+behave as IN clauses.
 """
 upstream = [
     "wp-includes/class-wp-query.php",
@@ -27,6 +28,7 @@ tests = [
     "crates/cms-query/tests/tax.rs::registered_query_var_is_tax",
     "crates/cms-query/tests/tax.rs::registered_category_is_category",
     "crates/cms-query/tests/tax.rs::registered_post_tag_and_empty_are_skipped",
+    "crates/cms-query/tests/tax.rs::nested_groups_do_not_set_flags",
 ]
 
 [covers]

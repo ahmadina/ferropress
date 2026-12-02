@@ -1,6 +1,6 @@
 //! Parse `taxonomy`, `term` and `tax_query` clauses (`contracts/query/tax.md`).
 
-use cms_query::{RegisteredTax, Tax, TaxClause, TaxVar};
+use cms_query::{RegisteredTax, Tax, TaxClause, TaxNode, TaxVar};
 
 #[test]
 fn missing_empty_and_zero_are_not_tax() {
@@ -150,4 +150,21 @@ fn registered_post_tag_and_empty_are_skipped() {
         !TaxVar::parse_registered(None, None, &[], &[RegisteredTax::new(b"genre", b"genre")])
             .is_tax()
     );
+}
+
+#[test]
+fn nested_groups_do_not_set_flags() {
+    let inner = [TaxNode::Clause(TaxClause::new(b"post_tag"))];
+    let skipped = TaxVar::parse_nodes(None, None, &[TaxNode::Group(&inner)]);
+    assert!(!skipped.is_tag());
+    let mixed = TaxVar::parse_nodes(
+        None,
+        None,
+        &[
+            TaxNode::Clause(TaxClause::new(b"category")),
+            TaxNode::Group(&inner),
+        ],
+    );
+    assert!(mixed.is_category());
+    assert!(!mixed.is_tag());
 }

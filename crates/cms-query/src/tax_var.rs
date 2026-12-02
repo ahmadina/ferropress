@@ -14,6 +14,18 @@ pub enum Tax {
     Custom,
 }
 
+/// A first-order `tax_query` node (`contracts/query/tax.md`).
+///
+/// Groups are present in the first-order list but do not set flags.
+/// Nested children are not walked.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TaxNode<'a> {
+    /// A clause with a taxonomy and optional operator.
+    Clause(TaxClause<'a>),
+    /// A nested group. First-order groups are skipped for flags.
+    Group(&'a [TaxNode<'a>]),
+}
+
 /// A first-order `tax_query` clause (`contracts/query/tax.md`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct TaxClause<'a> {
@@ -121,6 +133,21 @@ impl TaxVar {
         }
     }
 
+    /// Parse pair bytes and a first-order mix of clauses and groups.
+    ///
+    /// First-order clauses set flags the same way as [`Self::parse_query`].
+    /// First-order groups are skipped; nested children are not applied.
+    #[must_use]
+    pub fn parse_nodes(
+        taxonomy: Option<&[u8]>,
+        term: Option<&[u8]>,
+        nodes: &[TaxNode<'_>],
+    ) -> Self {
+        let mut parsed = Self::parse(taxonomy, term);
+        parsed.from_query = node_flags(nodes);
+        parsed
+    }
+
     /// Parse pair bytes, first-order clauses, and injected registered query vars.
     ///
     /// A registered row whose taxonomy is exact `post_tag` is skipped. PHP-empty
@@ -187,6 +214,21 @@ fn clause_flags(clauses: &[TaxClause<'_>]) -> u8 {
     flags
 }
 
+fn node_flags(nodes: &[TaxNode<'_>]) -> u8 {
+    let mut flags = 0;
+    for node in nodes {
+        match node {
+            TaxNode::Clause(clause) => {
+                if sets_flag(clause.operator) {
+                    flags |= taxonomy_flag(clause.taxonomy);
+                }
+            }
+            TaxNode::Group(_) => {}
+        }
+    }
+    flags
+}
+
 fn registered_flags(registered: &[RegisteredTax<'_>]) -> u8 {
     let mut flags = 0;
     for item in registered {
@@ -225,7 +267,7 @@ fn php_empty(bytes: &[u8]) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{RegisteredTax, Tax, TaxClause, TaxVar};
+    use super::{RegisteredTax, Tax, TaxClause, TaxNode, TaxVar};
 
     #[test]
     fn missing_empty_and_one_key() {
@@ -287,6 +329,27 @@ mod tests {
         let not_in_spelling =
             TaxVar::parse_query(None, None, &[TaxClause::new(b"genre").operator(b"not in")]);
         assert!(not_in_spelling.is_tax());
+    }
+
+    #[test]
+    fn nested_groups_are_skipped() {
+        let inner = [TaxNode::Clause(TaxClause::new(b"post_tag"))];
+        let skipped = TaxVar::parse_nodes(None, None, &[TaxNode::Group(&inner)]);
+        assert!(!skipped.is_tag());
+        assert!(!skipped.is_tax());
+        let mixed = TaxVar::parse_nodes(
+            None,
+            None,
+            &[
+                TaxNode::Clause(TaxClause::new(b"category")),
+                TaxNode::Group(&inner),
+            ],
+        );
+        assert!(mixed.is_category());
+        assert!(!mixed.is_tag());
+        let first_order =
+            TaxVar::parse_nodes(None, None, &[TaxNode::Clause(TaxClause::new(b"genre"))]);
+        assert!(first_order.is_tax());
     }
 
     #[test]

@@ -151,6 +151,16 @@
 //!     .is_category()
 //! );
 //! assert!(
+//!     !cms_query::TaxVar::parse_nodes(
+//!         None,
+//!         None,
+//!         &[cms_query::TaxNode::Group(&[cms_query::TaxNode::Clause(
+//!             cms_query::TaxClause::new(b"post_tag"),
+//!         )])],
+//!     )
+//!     .is_tag()
+//! );
+//! assert!(
 //!     cms_query::TaxVar::parse_registered(
 //!         None,
 //!         None,
@@ -249,7 +259,7 @@ pub use search_var::SearchVar;
 pub use singular::Singular;
 pub use status_var::StatusVar;
 pub use tag_var::{TagLists, TagSlugLists, TagVar};
-pub use tax_var::{RegisteredTax, Tax, TaxClause, TaxVar};
+pub use tax_var::{RegisteredTax, Tax, TaxClause, TaxNode, TaxVar};
 pub use title_var::TitleVar;
 pub use type_var::{TypeArchive, TypeVar};
 pub use view_var::ViewVar;

@@ -1,13 +1,13 @@
 # Query vars `taxonomy`, `term` and `tax_query` clauses
 
 How native crates read `taxonomy`, `term`, first-order `tax_query`
-clauses and injected registered taxonomy `query_var` keys after
-fill-and-parse, and when they set taxonomy-archive flags. Implemented by
-`crates/cms-query` (`contracts/entries/query-tax.toml`). Provenance:
-`wp-includes/class-wp-query.php` (`parse_tax_query`, `parse_query`) and
-`wp-includes/class-wp-tax-query.php` in the pinned reference (inventory
-names only). Nested groups, SQL, hooks and PHP-visible names are not
-bound yet.
+clauses, first-order nested groups and injected registered taxonomy
+`query_var` keys after fill-and-parse, and when they set taxonomy-archive
+flags. Implemented by `crates/cms-query` (`contracts/entries/query-tax.toml`).
+Provenance: `wp-includes/class-wp-query.php` (`parse_tax_query`,
+`parse_query`) and `wp-includes/class-wp-tax-query.php` in the pinned
+reference (inventory names only). SQL, hooks and PHP-visible names are
+not bound yet.
 
 Each scalar is a string of bytes, or absent. These keys are not filled
 when missing; a missing key is treated as empty.
@@ -24,7 +24,9 @@ bag and is not bound here.
 `get_query_var` after this parse returns those stored bytes.
 
 A first-order clause has a taxonomy and an optional operator. A missing
-operator is `IN`. Nested groups and `relation` keys are not walked.
+operator is `IN`. First-order nested groups are present in the list but
+do not set flags; their children are not applied. `relation` keys are
+not bound.
 
 ## Flags
 
@@ -57,5 +59,5 @@ bound.
 
 ## Not bound yet
 
-Non-scalar `taxonomy` / `term`, nested `tax_query` groups, slug
-sanitizing, taxonomy SQL, and combining these keys with a singular query.
+Non-scalar `taxonomy` / `term`, slug sanitizing, taxonomy SQL, and
+combining these keys with a singular query.

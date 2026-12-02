@@ -67,6 +67,7 @@ Each inventory item has four independent states:
 | `query-page-id` | Parse the page_id query var | 1 | yes | yes | no |
 | `query-page-limit` | Fill posts_per_page, showposts and nopaging | 2 | yes | yes | no |
 | `query-pagename` | Parse the pagename query var | 1 | yes | yes | no |
+| `query-post-ids` | Parse post__in and post__not_in | 1 | yes | yes | no |
 | `query-preview` | Parse the preview query var into a preview flag | 1 | yes | yes | no |
 | `query-privacy` | Privacy-policy from page_id and injected option | 2 | yes | yes | no |
 | `query-probe` | Parse robots, favicon and sitemap into exclusive flags | 3 | yes | yes | no |

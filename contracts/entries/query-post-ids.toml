@@ -1,0 +1,23 @@
+schema = 1
+id = "query-post-ids"
+title = "Parse post__in and post__not_in"
+summary = """
+post__in is absint, unique and numerically sorted. post__not_in is sorted
+as raw bytes then absint, keeping duplicates. Empty lists stay empty.
+WHERE SQL is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+]
+evidence = [
+    "contracts/query/post-ids.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/post_ids.rs::empty_lists_stay_empty",
+    "crates/cms-query/tests/post_ids.rs::in_ids_are_absint_unique_sorted",
+    "crates/cms-query/tests/post_ids.rs::not_in_sorts_raw_then_absint",
+]
+
+[covers]
+functions = ["get_query_var"]

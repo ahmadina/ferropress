@@ -19,7 +19,8 @@
 //! `contracts/query/admin.md`, `contracts/query/rest.md`,
 //! `contracts/query/privacy.md`, `contracts/query/non-scalar.md`,
 //! `contracts/query/page-limit.md`, `contracts/query/feed-limit.md`,
-//! `contracts/query/fields.md`, `contracts/query/found-rows.md`. Filters,
+//! `contracts/query/fields.md`, `contracts/query/found-rows.md`,
+//! `contracts/query/post-ids.md`. Filters,
 //! hooks and PHP-visible names are
 //! not here.
 //!
@@ -226,6 +227,11 @@
 //! assert!(cms_query::FieldVar::parse(Some(b"ids")).is_id());
 //! assert!(!cms_query::FoundRows::parse(None).is_skipped());
 //! assert!(cms_query::FoundRows::parse(Some(b"1")).is_skipped());
+//! assert_eq!(cms_query::PostIds::parse(&[b"3", b"1"], &[]).in_ids(), b"1,3");
+//! assert_eq!(
+//!     cms_query::PostIds::parse(&[], &[b"10", b"2"]).not_in(),
+//!     b"10,2"
+//! );
 //! ```
 
 mod admin;
@@ -247,6 +253,7 @@ mod not_found;
 mod page_limit;
 mod page_name_var;
 mod page_var;
+mod post_ids;
 mod post_var;
 mod preview_var;
 mod probe_var;
@@ -279,6 +286,7 @@ pub use not_found::{ErrorVar, NotFound, NotFoundFlags};
 pub use page_limit::PageLimit;
 pub use page_name_var::PageNameVar;
 pub use page_var::PageVar;
+pub use post_ids::PostIds;
 pub use post_var::PostVar;
 pub use preview_var::PreviewVar;
 pub use probe_var::{Probe, ProbeVar};

@@ -1,0 +1,24 @@
+schema = 1
+id = "query-fields"
+title = "Parse fields into ids, id=>parent or all"
+summary = """
+Empty fields is stored as all and selects the full row. Exact ids selects
+the id. Exact id=>parent selects id and parent. Any other value is stored
+as-is and still selects the full row. SELECT SQL is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+]
+evidence = [
+    "contracts/query/fields.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/fields.rs::empty_becomes_all_and_full_row",
+    "crates/cms-query/tests/fields.rs::ids_selects_the_id",
+    "crates/cms-query/tests/fields.rs::id_parent_selects_id_and_parent",
+    "crates/cms-query/tests/fields.rs::unknown_stays_and_selects_the_row",
+]
+
+[covers]
+functions = ["get_query_var"]

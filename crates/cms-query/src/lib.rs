@@ -18,7 +18,8 @@
 //! `contracts/query/type-archive.md`, `contracts/query/front.md`,
 //! `contracts/query/admin.md`, `contracts/query/rest.md`,
 //! `contracts/query/privacy.md`, `contracts/query/non-scalar.md`,
-//! `contracts/query/page-limit.md`, `contracts/query/feed-limit.md`. Filters,
+//! `contracts/query/page-limit.md`, `contracts/query/feed-limit.md`,
+//! `contracts/query/fields.md`. Filters,
 //! hooks and PHP-visible names are
 //! not here.
 //!
@@ -221,6 +222,8 @@
 //! assert_eq!(feed.per_page(), 7);
 //! assert!(!feed.is_nopaging());
 //! assert_eq!(feed.comments_per_page(), 50);
+//! assert!(cms_query::FieldVar::parse(None).is_row());
+//! assert!(cms_query::FieldVar::parse(Some(b"ids")).is_id());
 //! ```
 
 mod admin;
@@ -231,6 +234,7 @@ mod basename;
 mod category_var;
 mod date_var;
 mod error;
+mod field_var;
 mod front;
 mod home;
 mod load;
@@ -261,6 +265,7 @@ pub use category_var::{CategoryLists, CategoryVar};
 pub use cms_content::Post;
 pub use date_var::{DateArchive, DateFlags, DateParts, StampVar, TimeParts, WeekVar};
 pub use error::Error;
+pub use field_var::FieldVar;
 pub use front::{Front, FrontOptions, FrontPages};
 pub use home::Home;
 pub use load::Query;

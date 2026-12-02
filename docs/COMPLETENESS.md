@@ -52,6 +52,7 @@ Each inventory item has four independent states:
 | `query-date` | Parse year, monthnum and day into archive-date flags | 4 | yes | yes | no |
 | `query-embed` | Keep embed only when the request is singular or 404 | 1 | yes | yes | no |
 | `query-feed-limit` | Feed posts_per_rss override and comments_per_page | 3 | yes | yes | no |
+| `query-fields` | Parse fields into ids, id=>parent or all | 1 | yes | yes | no |
 | `query-front` | Correct home and page from injected front-page options | 6 | yes | yes | no |
 | `query-home` | Resolve home from bound singular archive search and view flags | 1 | yes | yes | no |
 | `query-load-id` | Load the post row for a singular id | 1 | yes | yes | no |

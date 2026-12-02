@@ -193,7 +193,7 @@ Status legend: `[x]` done · `[ ]` not started
   Phase 5 is done. Step 19 and Phase 6 are not this list):
   - [x] `cms-query`: posts_per_page, showposts, archive override, nopaging, clamp
   - [x] `cms-query`: feed posts_per_rss override and comments_per_page
-  - [ ] `cms-query`: fields ids, id=>parent and all
+  - [x] `cms-query`: fields ids, id=>parent and all
   - [ ] `cms-query`: no_found_rows
   - [ ] `cms-query`: parse post__in and post__not_in
   - [ ] `cms-query`: parse post_name__in

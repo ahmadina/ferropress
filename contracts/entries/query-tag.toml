@@ -1,10 +1,10 @@
 schema = 1
 id = "query-tag"
-title = "Parse tag and tag_id into a tag-archive flag"
+title = "Parse tag, tag_id and tag id lists into a tag-archive flag"
 summary = """
-tag is stored as-is; a nonempty string including 0 is is_tag. tag_id uses
-PHP empty then absint; 0 skips, 00 and abc still set is_tag. tag__not_in
-and slug sanitizing are not bound.
+tag and tag_id behave as before. tag__in and tag__and set is_tag when
+nonempty after absint unique sort. tag__not_in is NOT IN and does not set
+the flag. A one-element and list is not remapped onto in.
 """
 upstream = [
     "wp-includes/class-wp-query.php",
@@ -19,6 +19,9 @@ tests = [
     "crates/cms-query/tests/tag.rs::zero_slug_is_tag",
     "crates/cms-query/tests/tag.rs::empty_tag_id_is_not_tag",
     "crates/cms-query/tests/tag.rs::nonzero_tag_id_is_tag",
+    "crates/cms-query/tests/tag.rs::in_and_and_are_tag",
+    "crates/cms-query/tests/tag.rs::not_in_is_not_tag",
+    "crates/cms-query/tests/tag.rs::single_and_stays_on_and",
 ]
 
 [covers]

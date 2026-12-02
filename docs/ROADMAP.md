@@ -189,6 +189,41 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: walk nested tax_query groups for flags
   - [x] `cms-query`: hierarchical basename on category_name and registered query vars
   - [x] `cms-query`: non-scalar values for already-bound query keys
+- Posts bag (frozen list — this is all of remaining Phase 5; after these,
+  Phase 5 is done. Step 19 and Phase 6 are not this list):
+  - [x] `cms-query`: posts_per_page, showposts, archive override, nopaging, clamp
+  - [ ] `cms-query`: feed posts_per_rss override and comments_per_page
+  - [ ] `cms-query`: fields ids, id=>parent and all
+  - [ ] `cms-query`: no_found_rows
+  - [ ] `cms-query`: parse post__in and post__not_in
+  - [ ] `cms-query`: parse post_name__in
+  - [ ] `cms-query`: parse post_parent, post_parent__in and post_parent__not_in
+  - [ ] `cms-query`: parse author__in and author__not_in
+  - [ ] `cms-query`: parse sentence, exact and search_columns
+  - [ ] `cms-query`: parse the date_query bag
+  - [ ] `cms-content`: get and write postmeta rows
+  - [ ] `cms-query`: parse the meta_query bag
+  - [ ] `cms-query`: parse order and orderby
+  - [ ] `cms-query`: LIMIT from paged, offset and nopaging
+  - [ ] `cms-query`: default home/archive SELECT
+  - [ ] `cms-query`: menu_order, title, password, mime and comment_count WHERE
+  - [ ] `cms-query`: m and year/month/day/w/time WHERE
+  - [ ] `cms-query`: date_query WHERE
+  - [ ] `cms-query`: id-list WHERE
+  - [ ] `cms-query`: search WHERE
+  - [ ] `cms-query`: tax_query JOIN and WHERE
+  - [ ] `cms-query`: meta_query JOIN and WHERE
+  - [ ] `cms-query`: author WHERE
+  - [ ] `cms-query`: post_type WHERE
+  - [ ] `cms-query`: post_status WHERE
+  - [ ] `cms-query`: ORDER BY SQL
+  - [ ] `cms-query`: found_posts and max_num_pages
+  - [ ] `cms-query`: queried_object from term, post, user, type and posts-page
+  - [ ] `cms-query`: sticky posts on home
+  - [ ] `cms-query`: singular visibility after fetch
+  - [ ] `cms-query`: comment-feed comment ids then posts IN
+  - [ ] `cms-taxonomy`: get and write termmeta rows
+  - [ ] `cms-comments`: get and write commentmeta rows
 
 ## Phase 6 — Rendering
 

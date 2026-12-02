@@ -19,9 +19,9 @@ Each inventory item has four independent states:
 | constants | 694 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 694 (100.0%) |
 | globals | 284 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 284 (100.0%) |
 | rest-routes | 133 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 133 (100.0%) |
-| options | 121 | 8 (6.6%) | 8 (6.6%) | 8 (6.6%) | 2 (1.7%) | 113 (93.4%) |
+| options | 121 | 9 (7.4%) | 9 (7.4%) | 9 (7.4%) | 2 (1.7%) | 112 (92.6%) |
 | tables | 18 | 8 (44.4%) | 8 (44.4%) | 8 (44.4%) | 0 (0.0%) | 10 (55.6%) |
-| **total** | 9147 | 100 (1.1%) | 88 (1.0%) | 88 (1.0%) | 8 (0.1%) | 9047 (98.9%) |
+| **total** | 9147 | 101 (1.1%) | 89 (1.0%) | 89 (1.0%) | 8 (0.1%) | 9046 (98.9%) |
 
 ## Contract entries
 
@@ -62,6 +62,7 @@ Each inventory item has four independent states:
 | `query-not-found` | Resolve 404 and keep only 404 and feed | 1 | yes | yes | no |
 | `query-p` | Parse the p query var | 1 | yes | yes | no |
 | `query-page-id` | Parse the page_id query var | 1 | yes | yes | no |
+| `query-page-limit` | Fill posts_per_page, showposts and nopaging | 2 | yes | yes | no |
 | `query-pagename` | Parse the pagename query var | 1 | yes | yes | no |
 | `query-preview` | Parse the preview query var into a preview flag | 1 | yes | yes | no |
 | `query-privacy` | Privacy-policy from page_id and injected option | 2 | yes | yes | no |

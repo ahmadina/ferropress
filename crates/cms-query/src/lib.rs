@@ -17,7 +17,8 @@
 //! `contracts/query/status.md`, `contracts/query/type.md`,
 //! `contracts/query/type-archive.md`, `contracts/query/front.md`,
 //! `contracts/query/admin.md`, `contracts/query/rest.md`,
-//! `contracts/query/privacy.md`, `contracts/query/non-scalar.md`. Filters,
+//! `contracts/query/privacy.md`, `contracts/query/non-scalar.md`,
+//! `contracts/query/page-limit.md`. Filters,
 //! hooks and PHP-visible names are
 //! not here.
 //!
@@ -209,6 +210,13 @@
 //! let reset = cms_query::NotFoundFlags::apply(true);
 //! assert!(reset.is_404());
 //! assert!(reset.is_feed());
+//! let limit = cms_query::PageLimit::resolve(None, None, None, None, b"10", false);
+//! assert_eq!(limit.per_page(), 10);
+//! assert!(!limit.is_nopaging());
+//! assert_eq!(
+//!     cms_query::PageLimit::resolve(Some(b"-1"), None, None, None, b"10", false).per_page(),
+//!     -1
+//! );
 //! ```
 
 mod admin;
@@ -225,6 +233,7 @@ mod load;
 mod menu_var;
 mod name_var;
 mod not_found;
+mod page_limit;
 mod page_name_var;
 mod page_var;
 mod post_var;
@@ -254,6 +263,7 @@ pub use load::Query;
 pub use menu_var::MenuVar;
 pub use name_var::NameVar;
 pub use not_found::{ErrorVar, NotFound, NotFoundFlags};
+pub use page_limit::PageLimit;
 pub use page_name_var::PageNameVar;
 pub use page_var::PageVar;
 pub use post_var::PostVar;

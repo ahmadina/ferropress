@@ -1,0 +1,27 @@
+schema = 1
+id = "query-page-limit"
+title = "Fill posts_per_page, showposts and nopaging"
+summary = """
+An empty posts_per_page uses the injected option. A truthy showposts
+copies its (int) value. On archive or search, a nonzero
+posts_per_archive_page replaces the count. Missing nopaging follows
+a loose -1. The count is then (int), abs below -1, and 0 becomes 1.
+Feed posts_per_rss is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+]
+evidence = [
+    "contracts/query/page-limit.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/page_limit.rs::empty_uses_the_option",
+    "crates/cms-query/tests/page_limit.rs::showposts_overrides_when_truthy",
+    "crates/cms-query/tests/page_limit.rs::archive_page_overrides_on_listing",
+    "crates/cms-query/tests/page_limit.rs::minus_one_is_nopaging_then_clamp",
+]
+
+[covers]
+functions = ["get_query_var"]
+options = ["posts_per_page"]

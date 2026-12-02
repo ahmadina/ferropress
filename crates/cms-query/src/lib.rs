@@ -7,8 +7,8 @@
 //! `contracts/query/load-id.md`, `contracts/query/load-path.md`,
 //! `contracts/query/load-name.md`, `contracts/query/date.md`,
 //! `contracts/query/time.md`, `contracts/query/search.md`,
-//! `contracts/query/author.md`. Status filters, hooks and PHP-visible names
-//! are not here.
+//! `contracts/query/author.md`, `contracts/query/view.md`. Status filters,
+//! hooks and PHP-visible names are not here.
 //!
 //! # Examples
 //!
@@ -54,6 +54,9 @@
 //! assert!(!cms_query::SearchVar::parse(None).is_search());
 //! assert!(cms_query::AuthorVar::parse(Some(b"1"), None).is_author());
 //! assert!(!cms_query::AuthorVar::parse(Some(b"0"), None).is_author());
+//! let view = cms_query::ViewVar::parse(Some(b"rss2"), None, None, Some(b"2"));
+//! assert!(view.is_feed());
+//! assert!(view.is_paged());
 //! ```
 
 mod attachment_var;
@@ -68,6 +71,7 @@ mod page_var;
 mod post_var;
 mod search_var;
 mod singular;
+mod view_var;
 
 pub use attachment_var::{AttachmentInput, AttachmentVar};
 pub use author_var::AuthorVar;
@@ -81,3 +85,4 @@ pub use page_var::PageVar;
 pub use post_var::PostVar;
 pub use search_var::SearchVar;
 pub use singular::Singular;
+pub use view_var::ViewVar;

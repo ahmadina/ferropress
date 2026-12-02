@@ -1,0 +1,26 @@
+schema = 1
+id = "query-view"
+title = "Parse feed, embed, tb and paged into request flags"
+summary = """
+feed, embed and tb are stored as-is. A non-empty value, including 0, sets
+is_feed, is_embed or is_trackback. paged is absint; a value greater than 1
+is is_paged. These flags apply even when a singular key claimed the query.
+Comment-feed rewriting is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/view.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/view.rs::missing_empty_are_not_a_view",
+    "crates/cms-query/tests/view.rs::zero_bytes_are_a_feed",
+    "crates/cms-query/tests/view.rs::embed_and_trackback_are_not_trimmed",
+    "crates/cms-query/tests/view.rs::paged_greater_than_one_is_paged",
+]
+
+[covers]
+functions = ["is_feed", "is_embed", "is_trackback", "is_paged"]

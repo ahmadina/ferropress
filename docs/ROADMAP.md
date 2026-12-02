@@ -152,6 +152,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: parse m, w and time into date flags
   - [x] `cms-query`: parse the s query var into a search flag
   - [x] `cms-query`: parse author and author_name into an author flag
+  - [x] `cms-query`: parse feed, embed, tb and paged flags
 
 ## Phase 6 — Rendering
 

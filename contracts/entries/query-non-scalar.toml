@@ -1,0 +1,26 @@
+schema = 1
+id = "query-non-scalar"
+title = "Non-scalar values for already-bound query keys"
+summary = """
+Non-scalar p is 0 and a 404. page_id, dates, paged and attachment_id
+store 0. String keys wipe empty. Search stays a search. Subpost remap
+is skipped. Cat, feed, embed, preview and probe are not in this parse.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/non-scalar.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/non_scalar.rs::p_is_zero_and_not_found",
+    "crates/cms-query/tests/non_scalar.rs::absint_keys_store_zero",
+    "crates/cms-query/tests/non_scalar.rs::string_keys_store_empty",
+    "crates/cms-query/tests/non_scalar.rs::search_is_present_and_empty",
+    "crates/cms-query/tests/non_scalar.rs::attachment_skips_remap_and_zeros_id",
+]
+
+[covers]
+functions = ["is_single", "is_page", "is_search", "is_attachment"]

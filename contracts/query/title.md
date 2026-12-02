@@ -22,4 +22,4 @@ NUL). Missing bytes store empty.
 
 ## Not bound yet
 
-Non-scalar `title`, and using the stored title as a posts-bag `WHERE`.
+Using the stored title as a posts-bag `WHERE`.

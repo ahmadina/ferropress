@@ -24,6 +24,12 @@ impl AuthorVar {
         }
     }
 
+    /// A non-scalar `author` stores empty id bytes. `author_name` is still a scalar.
+    #[must_use]
+    pub fn parse_non_scalar(name: Option<&[u8]>) -> Self {
+        Self::parse(None, name)
+    }
+
     /// The stored `author` bytes after the id-list filter.
     #[must_use]
     pub fn as_bytes(&self) -> &[u8] {

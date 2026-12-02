@@ -24,6 +24,14 @@ impl MenuVar {
         }
     }
 
+    /// A non-scalar `menu_order` stores empty bytes.
+    #[must_use]
+    pub fn parse_non_scalar() -> Self {
+        Self {
+            value: Box::default(),
+        }
+    }
+
     /// The stored order after `absint`, or empty.
     #[must_use]
     pub fn value(&self) -> Option<i64> {

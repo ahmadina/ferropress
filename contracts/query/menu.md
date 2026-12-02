@@ -25,5 +25,5 @@ bytes.
 
 ## Not bound yet
 
-Non-scalar `menu_order`, and using the stored order as a posts-bag
+Using the stored order as a posts-bag
 `WHERE`.

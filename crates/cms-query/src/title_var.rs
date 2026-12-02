@@ -20,6 +20,14 @@ impl TitleVar {
         }
     }
 
+    /// A non-scalar `title` stores empty bytes.
+    #[must_use]
+    pub fn parse_non_scalar() -> Self {
+        Self {
+            value: Box::default(),
+        }
+    }
+
     /// The stored title bytes after trim.
     #[must_use]
     pub fn as_bytes(&self) -> &[u8] {

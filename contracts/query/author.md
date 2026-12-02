@@ -40,5 +40,5 @@ The request is an author archive (`is_author`) when:
 
 ## Not bound yet
 
-Non-scalar `author`, `author__in`, `author__not_in`, resolving a nicename
+`author__in`, `author__not_in`, resolving a nicename
 to a user id, author SQL, and combining these keys with a singular query.

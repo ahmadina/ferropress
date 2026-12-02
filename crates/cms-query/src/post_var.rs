@@ -32,6 +32,15 @@ impl PostVar {
         }
     }
 
+    /// A non-scalar `p` stores `0` and is a 404.
+    #[must_use]
+    pub const fn parse_non_scalar() -> Self {
+        Self {
+            value: 0,
+            not_found: true,
+        }
+    }
+
     /// The stored integer after parsing (0 when missing or a 404).
     #[must_use]
     pub const fn value(self) -> i64 {
@@ -75,6 +84,9 @@ mod tests {
         assert_eq!(zero.value(), 0);
         assert!(!zero.is_single());
         assert!(!zero.is_not_found());
+        let non_scalar = PostVar::parse_non_scalar();
+        assert_eq!(non_scalar.value(), 0);
+        assert!(non_scalar.is_not_found());
     }
 
     #[test]

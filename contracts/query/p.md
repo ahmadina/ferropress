@@ -24,7 +24,9 @@ A stored value greater than zero is a single-post request. Zero is not.
 
 `get_query_var( 'p' )` after this parse returns the stored integer.
 
+A non-scalar `p` is the same as a negative integer (`contracts/query/non-scalar.md`).
+
 ## Not bound yet
 
-Non-scalar `p` (arrays/objects), every other query var, `is_404` as a public
-flag beyond this 404 mark, SQL, and the rest of `WP_Query`.
+Every other query var, `is_404` as a public flag beyond this 404 mark, SQL,
+and the rest of `WP_Query`.

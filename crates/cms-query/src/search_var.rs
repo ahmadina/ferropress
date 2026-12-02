@@ -34,6 +34,15 @@ impl SearchVar {
         }
     }
 
+    /// A non-scalar `s` is wiped empty and is still a search.
+    #[must_use]
+    pub fn parse_non_scalar() -> Self {
+        Self {
+            value: Box::default(),
+            present: true,
+        }
+    }
+
     /// The stored search bytes after the length cap.
     #[must_use]
     pub fn as_bytes(&self) -> &[u8] {
@@ -69,6 +78,9 @@ mod tests {
         let empty = SearchVar::parse(Some(b""));
         assert_eq!(empty.as_bytes(), b"");
         assert!(empty.is_search());
+        let non_scalar = SearchVar::parse_non_scalar();
+        assert_eq!(non_scalar.as_bytes(), b"");
+        assert!(non_scalar.is_search());
         let zero = SearchVar::parse(Some(b"0"));
         assert_eq!(zero.as_bytes(), b"0");
         assert!(zero.is_search());

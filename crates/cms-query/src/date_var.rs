@@ -25,6 +25,16 @@ impl DateParts {
         }
     }
 
+    /// Non-scalar `year`, `monthnum` and `day` each store `0`.
+    #[must_use]
+    pub const fn parse_non_scalar() -> Self {
+        Self {
+            year: 0,
+            monthnum: 0,
+            day: 0,
+        }
+    }
+
     /// The stored `year` after `absint`.
     #[must_use]
     pub const fn year(self) -> i64 {
@@ -75,6 +85,14 @@ impl StampVar {
         }
     }
 
+    /// A non-scalar `m` stores empty bytes.
+    #[must_use]
+    pub fn parse_non_scalar() -> Self {
+        Self {
+            digits: Box::default(),
+        }
+    }
+
     /// The stored digit bytes.
     #[must_use]
     pub fn as_bytes(&self) -> &[u8] {
@@ -111,6 +129,12 @@ impl WeekVar {
         }
     }
 
+    /// A non-scalar `w` stores `0`.
+    #[must_use]
+    pub const fn parse_non_scalar() -> Self {
+        Self { value: 0 }
+    }
+
     /// The stored `w` after `absint`.
     #[must_use]
     pub const fn value(self) -> i64 {
@@ -136,6 +160,16 @@ impl TimeParts {
             hour: clock(hour),
             minute: clock(minute),
             second: clock(second),
+        }
+    }
+
+    /// Non-scalar clock keys store empty.
+    #[must_use]
+    pub const fn parse_non_scalar() -> Self {
+        Self {
+            hour: None,
+            minute: None,
+            second: None,
         }
     }
 

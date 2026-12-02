@@ -17,7 +17,7 @@
 //! `contracts/query/status.md`, `contracts/query/type.md`,
 //! `contracts/query/type-archive.md`, `contracts/query/front.md`,
 //! `contracts/query/admin.md`, `contracts/query/rest.md`,
-//! `contracts/query/privacy.md`. Filters,
+//! `contracts/query/privacy.md`, `contracts/query/non-scalar.md`. Filters,
 //! hooks and PHP-visible names are
 //! not here.
 //!
@@ -32,6 +32,7 @@
 //! assert!(parsed.is_single());
 //! assert_eq!(parsed.value(), 12);
 //! assert!(!parsed.is_not_found());
+//! assert!(PostVar::parse_non_scalar().is_not_found());
 //! assert!(PageVar::parse(Some(b"-4")).is_page());
 //! assert!(NameVar::parse(Some(b" hello ")).is_single());
 //! assert!(PageNameVar::parse(Some(b" about ")).is_page());

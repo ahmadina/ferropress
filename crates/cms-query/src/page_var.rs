@@ -22,6 +22,12 @@ impl PageVar {
         }
     }
 
+    /// A non-scalar `page_id` stores `0`.
+    #[must_use]
+    pub const fn parse_non_scalar() -> Self {
+        Self { value: 0 }
+    }
+
     /// The stored non-negative integer after parsing.
     #[must_use]
     pub const fn value(self) -> i64 {

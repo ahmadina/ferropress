@@ -33,5 +33,5 @@ the stored bytes are empty (explicit empty, or a value that was longer than
 
 ## Not bound yet
 
-Non-scalar `s` (arrays/objects), `sentence`, `search_columns`, search SQL,
+`sentence`, `search_columns`, search SQL,
 and combining `s` with a singular query.

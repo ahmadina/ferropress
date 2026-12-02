@@ -28,6 +28,6 @@ A stored value greater than zero is a page request when no earlier singular key
 
 ## Not bound yet
 
-Non-scalar `page_id` (arrays/objects), `pagename`, precedence against
+`pagename`, precedence against
 `attachment` / `name` / `p`, matching a specific page argument, SQL, and the
 rest of `WP_Query`.

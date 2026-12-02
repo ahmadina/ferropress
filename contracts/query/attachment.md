@@ -36,5 +36,5 @@ greater than zero.
 
 ## Not bound yet
 
-Non-scalar values (arrays/objects), matching a specific attachment argument,
+Matching a specific attachment argument,
 SQL, and the rest of `WP_Query`.

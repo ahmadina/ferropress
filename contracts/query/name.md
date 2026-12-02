@@ -28,6 +28,6 @@ bytes `0` are not empty.
 
 ## Not bound yet
 
-Non-scalar `name` (arrays/objects), `pagename`, precedence against
+`pagename`, precedence against
 `attachment`, matching a specific post argument, SQL, and the rest of
 `WP_Query`.

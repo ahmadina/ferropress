@@ -45,6 +45,17 @@ impl ViewVar {
         }
     }
 
+    /// A non-scalar `paged` stores `0`. Other view keys stay scalars.
+    #[must_use]
+    pub fn parse_non_scalar_paged(
+        feed: Option<&[u8]>,
+        embed: Option<&[u8]>,
+        trackback: Option<&[u8]>,
+        withcomments: Option<&[u8]>,
+    ) -> Self {
+        Self::parse(feed, embed, trackback, None, withcomments)
+    }
+
     /// The stored `feed` bytes after a `comments-` rewrite.
     #[must_use]
     pub fn feed(&self) -> &[u8] {

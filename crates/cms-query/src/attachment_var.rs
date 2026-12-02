@@ -95,6 +95,16 @@ impl AttachmentVar {
         }
     }
 
+    /// Non-scalar `subpost` / `subpost_id` skip remap. Non-scalar
+    /// `attachment_id` stores `0`. The `attachment` slug is still a scalar.
+    #[must_use]
+    pub fn parse_non_scalar(raw: AttachmentInput<'_>) -> Self {
+        Self {
+            slug: raw.attachment.map(Box::from).unwrap_or_default(),
+            id: 0,
+        }
+    }
+
     /// The stored slug bytes after remap (not trimmed).
     #[must_use]
     pub fn as_bytes(&self) -> &[u8] {

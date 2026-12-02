@@ -163,6 +163,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: parse category_name into a category flag
   - [x] `cms-query`: parse taxonomy and term into a tax flag
   - [x] `cms-query`: include tax flags in archive
+  - [x] `cms-query`: resolve 404 from error p and date marks
 
 ## Phase 6 — Rendering
 

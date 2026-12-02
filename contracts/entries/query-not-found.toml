@@ -1,0 +1,24 @@
+schema = 1
+id = "query-not-found"
+title = "Resolve 404 from error, negative p and invalid dates"
+summary = """
+error is stored as-is. is_404 is true when error loosely equals 404, p was
+negative, or date parse set the 404 mark. set_404 flag reset is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/not-found.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/not_found.rs::missing_empty_and_zero_are_not_404",
+    "crates/cms-query/tests/not_found.rs::error_404_is_not_found",
+    "crates/cms-query/tests/not_found.rs::negative_p_is_not_found",
+    "crates/cms-query/tests/not_found.rs::invalid_date_is_not_found",
+]
+
+[covers]
+functions = ["is_404"]

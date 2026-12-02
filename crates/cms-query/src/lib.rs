@@ -11,8 +11,9 @@
 //! `contracts/query/preview.md`, `contracts/query/comment-feed.md`,
 //! `contracts/query/probe.md`, `contracts/query/category.md`,
 //! `contracts/query/tag.md`, `contracts/query/archive.md`,
-//! `contracts/query/home.md`, `contracts/query/tax.md`. Status filters, hooks
-//! and PHP-visible names are not here.
+//! `contracts/query/home.md`, `contracts/query/tax.md`,
+//! `contracts/query/not-found.md`. Status filters, hooks and PHP-visible
+//! names are not here.
 //!
 //! # Examples
 //!
@@ -104,6 +105,14 @@
 //! assert!(home.is_home());
 //! assert!(cms_query::TaxVar::parse(Some(b"genre"), Some(b"jazz")).is_tax());
 //! assert!(!cms_query::TaxVar::parse(Some(b"category"), Some(b"news")).is_tax());
+//! assert!(
+//!     cms_query::NotFound::resolve(
+//!         &cms_query::ErrorVar::parse(Some(b"404")),
+//!         cms_query::PostVar::parse(None),
+//!         cms_query::DateFlags::resolve(cms_query::DateParts::parse(None, None, None)),
+//!     )
+//!     .is_404()
+//! );
 //! ```
 
 mod archive;
@@ -116,6 +125,7 @@ mod error;
 mod home;
 mod load;
 mod name_var;
+mod not_found;
 mod page_name_var;
 mod page_var;
 mod post_var;
@@ -137,6 +147,7 @@ pub use error::Error;
 pub use home::Home;
 pub use load::Query;
 pub use name_var::NameVar;
+pub use not_found::{ErrorVar, NotFound};
 pub use page_name_var::PageNameVar;
 pub use page_var::PageVar;
 pub use post_var::PostVar;

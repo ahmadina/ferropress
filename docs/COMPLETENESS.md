@@ -13,15 +13,15 @@ Each inventory item has four independent states:
 
 | Section | Items | Documented | Implemented | Tested | Certified | Unknown |
 |---|---:|---:|---:|---:|---:|---:|
-| functions | 4353 | 66 (1.5%) | 65 (1.5%) | 65 (1.5%) | 3 (0.1%) | 4287 (98.5%) |
+| functions | 4353 | 67 (1.5%) | 66 (1.5%) | 66 (1.5%) | 3 (0.1%) | 4286 (98.5%) |
 | classes | 824 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 824 (100.0%) |
 | hooks | 2720 | 14 (0.5%) | 3 (0.1%) | 3 (0.1%) | 3 (0.1%) | 2706 (99.5%) |
 | constants | 694 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 694 (100.0%) |
 | globals | 284 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 284 (100.0%) |
 | rest-routes | 133 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 133 (100.0%) |
-| options | 121 | 4 (3.3%) | 4 (3.3%) | 4 (3.3%) | 2 (1.7%) | 117 (96.7%) |
+| options | 121 | 7 (5.8%) | 7 (5.8%) | 7 (5.8%) | 2 (1.7%) | 114 (94.2%) |
 | tables | 18 | 8 (44.4%) | 8 (44.4%) | 8 (44.4%) | 0 (0.0%) | 10 (55.6%) |
-| **total** | 9147 | 92 (1.0%) | 80 (0.9%) | 80 (0.9%) | 8 (0.1%) | 9055 (99.0%) |
+| **total** | 9147 | 96 (1.0%) | 84 (0.9%) | 84 (0.9%) | 8 (0.1%) | 9051 (99.0%) |
 
 ## Contract entries
 
@@ -50,6 +50,7 @@ Each inventory item has four independent states:
 | `query-comment-feed` | Rewrite comments- feed prefixes into a comment-feed flag | 1 | yes | yes | no |
 | `query-date` | Parse year, monthnum and day into archive-date flags | 4 | yes | yes | no |
 | `query-embed` | Keep embed only when the request is singular or 404 | 1 | yes | yes | no |
+| `query-front` | Correct home and page from injected front-page options | 6 | yes | yes | no |
 | `query-home` | Resolve home from bound singular archive search and view flags | 1 | yes | yes | no |
 | `query-load-id` | Load the post row for a singular id | 1 | yes | yes | no |
 | `query-load-name` | Load the post row for a name slug | 2 | yes | yes | no |

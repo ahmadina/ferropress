@@ -14,8 +14,9 @@
 //! `contracts/query/home.md`, `contracts/query/tax.md`,
 //! `contracts/query/not-found.md`, `contracts/query/embed.md`,
 //! `contracts/query/title.md`, `contracts/query/menu.md`,
-//! `contracts/query/status.md`, `contracts/query/type.md`. Filters, hooks
-//! and PHP-visible names are not here.
+//! `contracts/query/status.md`, `contracts/query/type.md`,
+//! `contracts/query/front.md`. Filters, hooks and PHP-visible names are
+//! not here.
 //!
 //! # Examples
 //!
@@ -156,6 +157,13 @@
 //! assert_eq!(cms_query::MenuVar::parse(Some(b"0")).value(), Some(0));
 //! assert_eq!(cms_query::StatusVar::parse(Some(b"publish")).as_bytes(), b"publish");
 //! assert_eq!(cms_query::TypeVar::parse(Some(b"Post")).as_bytes(), b"post");
+//! let front = cms_query::Front::resolve(
+//!     home,
+//!     cms_query::PageVar::parse(None),
+//!     cms_query::FrontOptions::new().show_on_front(b"posts"),
+//!     &[],
+//! );
+//! assert!(front.is_front_page());
 //! ```
 
 mod archive;
@@ -165,6 +173,7 @@ mod basename;
 mod category_var;
 mod date_var;
 mod error;
+mod front;
 mod home;
 mod load;
 mod menu_var;
@@ -191,6 +200,7 @@ pub use category_var::{CategoryLists, CategoryVar};
 pub use cms_content::Post;
 pub use date_var::{DateArchive, DateFlags, DateParts, StampVar, TimeParts, WeekVar};
 pub use error::Error;
+pub use front::{Front, FrontOptions};
 pub use home::Home;
 pub use load::Query;
 pub use menu_var::MenuVar;

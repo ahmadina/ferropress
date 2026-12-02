@@ -1,0 +1,27 @@
+schema = 1
+id = "query-front"
+title = "Correct home and page from injected front-page options"
+summary = """
+Injected show_on_front, page_on_front and page_for_posts correct is_home
+and is_page when the original keys are only preview/page/paged/cpage.
+page_id matching page_for_posts is the posts page. is_front_page follows
+posts+home or page+page_on_front. Option I/O is not in this crate.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/front.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/front.rs::posts_home_is_front_page",
+    "crates/cms-query/tests/front.rs::static_front_page_from_empty_keys",
+    "crates/cms-query/tests/front.rs::extra_keys_keep_home",
+    "crates/cms-query/tests/front.rs::page_id_posts_page",
+]
+
+[covers]
+functions = ["is_front_page", "is_home", "is_page"]
+options = ["show_on_front", "page_on_front", "page_for_posts"]

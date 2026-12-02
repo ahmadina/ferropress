@@ -1,0 +1,24 @@
+schema = 1
+id = "query-preview"
+title = "Parse the preview query var into a preview flag"
+summary = """
+preview is stored as-is. A non-empty value, including 0, is is_preview.
+Missing or empty bytes are not. The flag applies even when a singular key
+claimed the query. Admin context is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/preview.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/preview.rs::missing_empty_are_not_preview",
+    "crates/cms-query/tests/preview.rs::zero_bytes_are_preview",
+    "crates/cms-query/tests/preview.rs::bytes_are_kept_without_trim",
+]
+
+[covers]
+functions = ["is_preview"]

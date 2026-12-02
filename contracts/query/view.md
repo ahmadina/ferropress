@@ -4,8 +4,9 @@ How native crates read `feed`, `embed`, `tb` and `paged` after fill-and-parse,
 and which request flags they set. Implemented by `crates/cms-query`
 (`contracts/entries/query-view.toml`). Provenance:
 `wp-includes/class-wp-query.php` (`fill_query_vars`, `parse_query`) in the
-pinned reference (inventory names only). Comment-feed rewriting, preview,
-admin, SQL, hooks and PHP-visible names are not bound yet.
+pinned reference (inventory names only). Comment-feed rewriting, admin,
+SQL, hooks and PHP-visible names are not bound yet. Preview is
+`contracts/query/preview.md`.
 
 Each raw value is a string of bytes, or absent.
 
@@ -38,4 +39,4 @@ and `1` are not paged.
 ## Not bound yet
 
 `comments-` prefixes on `feed`, `withcomments` / `withoutcomments`,
-`is_comment_feed`, `preview`, `is_admin`, feed SQL, and rewrite matching.
+`is_comment_feed`, `is_admin`, feed SQL, and rewrite matching.

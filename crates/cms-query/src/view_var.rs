@@ -109,11 +109,22 @@ impl ViewVar {
     }
 
     /// Whether this is a comment feed (`contracts/query/comment-feed.md`).
+    ///
+    /// A posts page clears the flag unless `withcomments` is PHP-nonempty.
     #[must_use]
-    pub fn is_comment_feed(&self, withoutcomments: Option<&[u8]>, singular: bool) -> bool {
-        self.feed_flag
-            && (php_nonempty(&self.withcomments)
-                || (php_empty(withoutcomments.unwrap_or(&[])) && singular))
+    pub fn is_comment_feed(
+        &self,
+        withoutcomments: Option<&[u8]>,
+        singular: bool,
+        posts_page: bool,
+    ) -> bool {
+        if !self.feed_flag {
+            return false;
+        }
+        if posts_page && !php_nonempty(&self.withcomments) {
+            return false;
+        }
+        php_nonempty(&self.withcomments) || (php_empty(withoutcomments.unwrap_or(&[])) && singular)
     }
 }
 
@@ -216,14 +227,14 @@ mod tests {
         assert_eq!(stripped.feed(), b"rss2");
         assert_eq!(stripped.withcomments(), b"1");
         assert!(stripped.is_feed());
-        assert!(stripped.is_comment_feed(None, false));
+        assert!(stripped.is_comment_feed(None, false, false));
         let only = ViewVar::parse(Some(b"comments-"), None, None, None, None);
         assert_eq!(only.feed(), b"");
         assert!(only.is_feed());
-        assert!(only.is_comment_feed(None, false));
+        assert!(only.is_comment_feed(None, false, false));
         let case = ViewVar::parse(Some(b"COMMENTS-rss2"), None, None, None, None);
         assert_eq!(case.feed(), b"COMMENTS-rss2");
-        assert!(!case.is_comment_feed(None, false));
+        assert!(!case.is_comment_feed(None, false, false));
         let twice = ViewVar::parse(
             Some(b"comments-comments-atom"),
             None,
@@ -233,6 +244,6 @@ mod tests {
         );
         assert_eq!(twice.feed(), b"atom");
         assert_eq!(twice.withcomments(), b"1");
-        assert!(twice.is_comment_feed(None, false));
+        assert!(twice.is_comment_feed(None, false, false));
     }
 }

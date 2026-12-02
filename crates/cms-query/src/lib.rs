@@ -71,7 +71,9 @@
 //! let comments =
 //!     cms_query::ViewVar::parse(Some(b"comments-rss2"), None, None, None, None);
 //! assert_eq!(comments.feed(), b"rss2");
-//! assert!(comments.is_comment_feed(None, false));
+//! assert!(comments.is_comment_feed(None, false, false));
+//! assert!(comments.is_comment_feed(None, false, true));
+//! assert!(!view.is_comment_feed(None, false, true));
 //! assert!(cms_query::PreviewVar::parse(Some(b"true")).is_preview());
 //! assert!(!cms_query::PreviewVar::parse(None).is_preview());
 //! let probe = cms_query::ProbeVar::parse(Some(b"1"), Some(b"1"), None);

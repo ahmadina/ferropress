@@ -5,7 +5,8 @@ summary = """
 is_feed is set from the raw feed. A comments- needle is then stripped from
 the stored feed and withcomments becomes 1. is_comment_feed is true for a
 feed with nonempty withcomments, or a singular feed with empty
-withoutcomments. Feed SQL is not bound.
+withoutcomments. A posts page clears the flag unless withcomments is
+set. Feed SQL is not bound.
 """
 upstream = [
     "wp-includes/class-wp-query.php",
@@ -21,6 +22,7 @@ tests = [
     "crates/cms-query/tests/comment_feed.rs::explicit_withcomments_is_comment_feed",
     "crates/cms-query/tests/comment_feed.rs::singular_feed_defaults_to_comment_feed",
     "crates/cms-query/tests/comment_feed.rs::withoutcomments_blocks_singular_default",
+    "crates/cms-query/tests/comment_feed.rs::posts_page_clears_comment_feed_unless_withcomments",
 ]
 
 [covers]

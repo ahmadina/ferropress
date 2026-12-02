@@ -38,6 +38,11 @@ set) even though the stored `feed` is then empty.
 A non-singular feed without `withcomments` is not a comment feed. An
 explicit `withoutcomments` that is PHP-nonempty blocks the singular default.
 
+After those rules, a posts page (`contracts/query/front.md`) clears
+`is_comment_feed` unless the stored `withcomments` is PHP-nonempty. A
+`comments-` rewrite stores `withcomments` as `1`, so those feeds stay
+comment feeds on the posts page.
+
 ## Not bound yet
 
 `is_admin`, feed SQL, and rewrite matching.

@@ -16,7 +16,8 @@
 //! `contracts/query/title.md`, `contracts/query/menu.md`,
 //! `contracts/query/status.md`, `contracts/query/type.md`,
 //! `contracts/query/type-archive.md`, `contracts/query/front.md`,
-//! `contracts/query/admin.md`, `contracts/query/rest.md`. Filters,
+//! `contracts/query/admin.md`, `contracts/query/rest.md`,
+//! `contracts/query/privacy.md`. Filters,
 //! hooks and PHP-visible names are
 //! not here.
 //!
@@ -186,6 +187,7 @@
 //!     &[],
 //! );
 //! assert!(front.is_front_page());
+//! assert!(!front.is_privacy_policy());
 //! let reset = cms_query::NotFoundFlags::apply(true);
 //! assert!(reset.is_404());
 //! assert!(reset.is_feed());

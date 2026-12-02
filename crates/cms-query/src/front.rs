@@ -11,6 +11,7 @@ const PAGE: u8 = 1;
 const HOME: u8 = 1 << 1;
 const POSTS: u8 = 1 << 2;
 const FRONT: u8 = 1 << 3;
+const PRIVACY: u8 = 1 << 4;
 
 /// Injected reading-settings bytes (`contracts/query/front.md`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -18,6 +19,7 @@ pub struct FrontOptions<'a> {
     show_on_front: &'a [u8],
     page_on_front: &'a [u8],
     page_for_posts: &'a [u8],
+    privacy_policy: &'a [u8],
 }
 
 impl<'a> FrontOptions<'a> {
@@ -28,6 +30,7 @@ impl<'a> FrontOptions<'a> {
             show_on_front: &[],
             page_on_front: &[],
             page_for_posts: &[],
+            privacy_policy: &[],
         }
     }
 
@@ -51,6 +54,13 @@ impl<'a> FrontOptions<'a> {
         self.page_for_posts = bytes;
         self
     }
+
+    /// The privacy-policy page option bytes.
+    #[must_use]
+    pub const fn privacy_policy(mut self, bytes: &'a [u8]) -> Self {
+        self.privacy_policy = bytes;
+        self
+    }
 }
 
 /// Home, page and posts-page flags after reading-settings corrections.
@@ -61,7 +71,8 @@ pub struct Front {
 }
 
 impl Front {
-    /// Correct bound home and `page_id` from injected option bytes.
+    /// Correct bound home, `page_id` and privacy-policy from injected option
+    /// bytes.
     ///
     /// `keys` are the original query keys after dropping empty `pagename` and
     /// `embed`. Allowed front-page keys are `preview`, `page`, `paged` and
@@ -89,6 +100,7 @@ impl Front {
             is_home = true;
             posts_page = true;
         }
+        let privacy = page_id != 0 && loosely_id(page_id, options.privacy_policy);
         let front_page = (options.show_on_front == b"posts" && is_home)
             || (options.show_on_front == b"page"
                 && !options.page_on_front.is_empty()
@@ -106,6 +118,9 @@ impl Front {
         }
         if front_page {
             flags |= FRONT;
+        }
+        if privacy {
+            flags |= PRIVACY;
         }
         Self { flags, page_id }
     }
@@ -132,6 +147,12 @@ impl Front {
     #[must_use]
     pub const fn is_front_page(self) -> bool {
         self.flags & FRONT != 0
+    }
+
+    /// Whether this is the privacy-policy page.
+    #[must_use]
+    pub const fn is_privacy_policy(self) -> bool {
+        self.flags & PRIVACY != 0
     }
 
     /// The stored `page_id` after corrections.
@@ -251,5 +272,46 @@ mod tests {
         assert!(posts_page.is_home());
         assert!(!posts_page.is_page());
         assert!(!posts_page.is_front_page());
+        assert!(!posts_page.is_privacy_policy());
+    }
+
+    #[test]
+    fn privacy_from_page_id() {
+        let matched = Front::resolve(
+            home(Singular::Page),
+            PageVar::parse(Some(b"9")),
+            FrontOptions::new().privacy_policy(b"9"),
+            &[b"page_id"],
+        );
+        assert!(matched.is_privacy_policy());
+        assert!(
+            !Front::resolve(
+                home(Singular::Page),
+                PageVar::parse(Some(b"9")),
+                FrontOptions::new().privacy_policy(b"8"),
+                &[b"page_id"],
+            )
+            .is_privacy_policy()
+        );
+        assert!(
+            !Front::resolve(
+                empty_home(),
+                PageVar::parse(None),
+                FrontOptions::new().privacy_policy(b"9"),
+                &[],
+            )
+            .is_privacy_policy()
+        );
+        let static_privacy = Front::resolve(
+            empty_home(),
+            PageVar::parse(None),
+            FrontOptions::new()
+                .show_on_front(b"page")
+                .page_on_front(b"9")
+                .privacy_policy(b"9"),
+            &[],
+        );
+        assert!(static_privacy.is_privacy_policy());
+        assert!(static_privacy.is_page());
     }
 }

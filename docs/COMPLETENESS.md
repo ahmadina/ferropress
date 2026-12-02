@@ -13,15 +13,15 @@ Each inventory item has four independent states:
 
 | Section | Items | Documented | Implemented | Tested | Certified | Unknown |
 |---|---:|---:|---:|---:|---:|---:|
-| functions | 4353 | 69 (1.6%) | 68 (1.6%) | 68 (1.6%) | 3 (0.1%) | 4284 (98.4%) |
+| functions | 4353 | 70 (1.6%) | 69 (1.6%) | 69 (1.6%) | 3 (0.1%) | 4283 (98.4%) |
 | classes | 824 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 824 (100.0%) |
 | hooks | 2720 | 14 (0.5%) | 3 (0.1%) | 3 (0.1%) | 3 (0.1%) | 2706 (99.5%) |
 | constants | 694 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 694 (100.0%) |
 | globals | 284 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 284 (100.0%) |
 | rest-routes | 133 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 133 (100.0%) |
-| options | 121 | 7 (5.8%) | 7 (5.8%) | 7 (5.8%) | 2 (1.7%) | 114 (94.2%) |
+| options | 121 | 8 (6.6%) | 8 (6.6%) | 8 (6.6%) | 2 (1.7%) | 113 (93.4%) |
 | tables | 18 | 8 (44.4%) | 8 (44.4%) | 8 (44.4%) | 0 (0.0%) | 10 (55.6%) |
-| **total** | 9147 | 98 (1.1%) | 86 (0.9%) | 86 (0.9%) | 8 (0.1%) | 9049 (98.9%) |
+| **total** | 9147 | 100 (1.1%) | 88 (1.0%) | 88 (1.0%) | 8 (0.1%) | 9047 (98.9%) |
 
 ## Contract entries
 
@@ -63,6 +63,7 @@ Each inventory item has four independent states:
 | `query-page-id` | Parse the page_id query var | 1 | yes | yes | no |
 | `query-pagename` | Parse the pagename query var | 1 | yes | yes | no |
 | `query-preview` | Parse the preview query var into a preview flag | 1 | yes | yes | no |
+| `query-privacy` | Privacy-policy from page_id and injected option | 2 | yes | yes | no |
 | `query-probe` | Parse robots, favicon and sitemap into exclusive flags | 3 | yes | yes | no |
 | `query-rest` | Suppress home on an injected REST main query | 1 | yes | yes | no |
 | `query-search` | Parse the s query var into a search flag | 1 | yes | yes | no |

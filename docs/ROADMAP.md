@@ -183,7 +183,7 @@ Status legend: `[x]` done · `[ ]` not started
   are the posts bag, not parse):
   - [x] `cms-query`: set admin from an injected admin request
   - [x] `cms-query`: suppress home on an injected REST main query
-  - [ ] `cms-query`: privacy-policy from page_id and injected option
+  - [x] `cms-query`: privacy-policy from page_id and injected option
   - [ ] `cms-query`: copy paged onto page for a static front page
   - [ ] `cms-query`: clear comment-feed on the posts page unless withcomments
   - [ ] `cms-query`: walk nested tax_query groups for flags

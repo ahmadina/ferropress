@@ -1,0 +1,24 @@
+schema = 1
+id = "query-privacy"
+title = "Privacy-policy from page_id and injected option"
+summary = """
+A nonzero page_id that loosely equals the injected privacy-policy option
+sets is_privacy_policy. Pagename lookup is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/privacy.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/privacy.rs::page_id_match_is_privacy",
+    "crates/cms-query/tests/privacy.rs::mismatch_and_zero_are_not_privacy",
+    "crates/cms-query/tests/privacy.rs::static_front_privacy_uses_corrected_id",
+]
+
+[covers]
+functions = ["is_privacy_policy"]
+options = ["wp_page_for_privacy_policy"]

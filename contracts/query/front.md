@@ -4,8 +4,8 @@ How native crates correct `is_home` / `is_page` from injected reading
 settings after the bound home flag. Implemented by `crates/cms-query`
 (`contracts/entries/query-front.toml`). Provenance:
 `wp-includes/class-wp-query.php` (`parse_query`, `is_front_page`) in the
-pinned reference (inventory names only). `queried_object` loads, privacy
-policy, SQL, hooks and PHP-visible names are not bound yet.
+pinned reference (inventory names only). `queried_object` loads, SQL,
+hooks and PHP-visible names are not bound yet.
 
 Option bytes are injected. This crate does not read the options store.
 
@@ -41,7 +41,9 @@ Pagename lookup of the posts page is not bound.
 
 Title, slug and path matching inside `is_page( $id )` are not bound.
 
+Privacy-policy uses the corrected `page_id` (`contracts/query/privacy.md`).
+
 ## Not bound yet
 
-`queried_object` from pagename, privacy-policy, `paged` copied onto
-`page`, and option-store I/O.
+`queried_object` from pagename, `paged` copied onto `page`, and
+option-store I/O.

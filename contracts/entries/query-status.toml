@@ -1,0 +1,24 @@
+schema = 1
+id = "query-status"
+title = "Parse the post_status query var"
+summary = """
+PHP-empty post_status is stored as-is. A nonempty scalar keeps a-z, digits,
+underscore, comma and minus without lowercasing. A nonempty list is
+sanitize_key, unique and sorted. Posts-bag SQL is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/status.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/status.rs::missing_empty_and_zero",
+    "crates/cms-query/tests/status.rs::scalar_keeps_status_bytes",
+    "crates/cms-query/tests/status.rs::list_is_sanitized_unique_sorted",
+]
+
+[covers]
+functions = ["get_query_var"]

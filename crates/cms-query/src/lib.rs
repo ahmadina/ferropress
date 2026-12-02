@@ -13,8 +13,9 @@
 //! `contracts/query/tag.md`, `contracts/query/archive.md`,
 //! `contracts/query/home.md`, `contracts/query/tax.md`,
 //! `contracts/query/not-found.md`, `contracts/query/embed.md`,
-//! `contracts/query/title.md`, `contracts/query/menu.md`. Status
-//! filters, hooks and PHP-visible names are not here.
+//! `contracts/query/title.md`, `contracts/query/menu.md`,
+//! `contracts/query/status.md`. Filters, hooks and PHP-visible names are
+//! not here.
 //!
 //! # Examples
 //!
@@ -145,6 +146,7 @@
 //! assert!(embed.is_embed_for(true, false));
 //! assert_eq!(cms_query::TitleVar::parse(Some(b" Hello ")).as_bytes(), b"Hello");
 //! assert_eq!(cms_query::MenuVar::parse(Some(b"0")).value(), Some(0));
+//! assert_eq!(cms_query::StatusVar::parse(Some(b"publish")).as_bytes(), b"publish");
 //! ```
 
 mod archive;
@@ -166,6 +168,7 @@ mod preview_var;
 mod probe_var;
 mod search_var;
 mod singular;
+mod status_var;
 mod tag_var;
 mod tax_var;
 mod title_var;
@@ -190,6 +193,7 @@ pub use preview_var::PreviewVar;
 pub use probe_var::{Probe, ProbeVar};
 pub use search_var::SearchVar;
 pub use singular::Singular;
+pub use status_var::StatusVar;
 pub use tag_var::{TagLists, TagSlugLists, TagVar};
 pub use tax_var::{Tax, TaxVar};
 pub use title_var::TitleVar;

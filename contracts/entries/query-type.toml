@@ -1,0 +1,25 @@
+schema = 1
+id = "query-type"
+title = "Parse the post_type query var"
+summary = """
+PHP-empty post_type is stored as-is. A nonempty scalar or list is
+sanitize_key (lists unique-sorted). This does not set a post-type archive
+flag. has_archive is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/formatting.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/type.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/type_name.rs::missing_empty_and_zero",
+    "crates/cms-query/tests/type_name.rs::scalar_is_sanitize_key",
+    "crates/cms-query/tests/type_name.rs::list_is_sanitized_unique_sorted",
+]
+
+[covers]
+functions = ["sanitize_key"]

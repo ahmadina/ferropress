@@ -171,6 +171,7 @@ Status legend: `[x]` done · `[ ]` not started
 - [x] `cms-query`: parse the title query var
 - [x] `cms-query`: parse the menu_order query var
 - [x] `cms-query`: parse the post_status query var
+- [x] `cms-query`: parse the post_type query var
 
 ## Phase 6 — Rendering
 

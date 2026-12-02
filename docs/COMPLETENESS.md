@@ -13,7 +13,7 @@ Each inventory item has four independent states:
 
 | Section | Items | Documented | Implemented | Tested | Certified | Unknown |
 |---|---:|---:|---:|---:|---:|---:|
-| functions | 4353 | 68 (1.6%) | 67 (1.5%) | 67 (1.5%) | 3 (0.1%) | 4285 (98.4%) |
+| functions | 4353 | 69 (1.6%) | 68 (1.6%) | 68 (1.6%) | 3 (0.1%) | 4284 (98.4%) |
 | classes | 824 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 824 (100.0%) |
 | hooks | 2720 | 14 (0.5%) | 3 (0.1%) | 3 (0.1%) | 3 (0.1%) | 2706 (99.5%) |
 | constants | 694 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 694 (100.0%) |
@@ -21,7 +21,7 @@ Each inventory item has four independent states:
 | rest-routes | 133 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 133 (100.0%) |
 | options | 121 | 7 (5.8%) | 7 (5.8%) | 7 (5.8%) | 2 (1.7%) | 114 (94.2%) |
 | tables | 18 | 8 (44.4%) | 8 (44.4%) | 8 (44.4%) | 0 (0.0%) | 10 (55.6%) |
-| **total** | 9147 | 97 (1.1%) | 85 (0.9%) | 85 (0.9%) | 8 (0.1%) | 9050 (98.9%) |
+| **total** | 9147 | 98 (1.1%) | 86 (0.9%) | 86 (0.9%) | 8 (0.1%) | 9049 (98.9%) |
 
 ## Contract entries
 
@@ -43,6 +43,7 @@ Each inventory item has four independent states:
 | `option-load` | Autoloaded options and get-by-name | 1 | yes | yes | no |
 | `option-write` | Add, update and delete option rows | 1 | yes | yes | no |
 | `plugin-load-order` | Which plugins load, and in what order | 8 | yes | yes | yes |
+| `query-admin` | Set admin from an injected admin request | 2 | yes | yes | no |
 | `query-archive` | Resolve archive from date, author, category, tag, tax and type flags | 1 | yes | yes | no |
 | `query-attachment` | Parse the attachment query vars | 1 | yes | yes | no |
 | `query-author` | Parse author and author_name into an author flag | 1 | yes | yes | no |

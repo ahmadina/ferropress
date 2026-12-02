@@ -15,7 +15,8 @@
 //! `contracts/query/not-found.md`, `contracts/query/embed.md`,
 //! `contracts/query/title.md`, `contracts/query/menu.md`,
 //! `contracts/query/status.md`, `contracts/query/type.md`,
-//! `contracts/query/type-archive.md`, `contracts/query/front.md`. Filters,
+//! `contracts/query/type-archive.md`, `contracts/query/front.md`,
+//! `contracts/query/admin.md`. Filters,
 //! hooks and PHP-visible names are
 //! not here.
 //!
@@ -132,6 +133,7 @@
 //!     &cms_query::SearchVar::parse(None),
 //!     &cms_query::ViewVar::parse(None, None, None, None, None),
 //!     &cms_query::ProbeVar::parse(None, None, None),
+//!     cms_query::Admin::none(),
 //! );
 //! assert!(home.is_home());
 //! assert!(cms_query::TaxVar::parse(Some(b"genre"), Some(b"jazz")).is_tax());
@@ -188,6 +190,7 @@
 //! assert!(reset.is_feed());
 //! ```
 
+mod admin;
 mod archive;
 mod attachment_var;
 mod author_var;
@@ -215,6 +218,7 @@ mod title_var;
 mod type_var;
 mod view_var;
 
+pub use admin::Admin;
 pub use archive::Archive;
 pub use attachment_var::{AttachmentInput, AttachmentVar};
 pub use author_var::AuthorVar;

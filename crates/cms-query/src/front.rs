@@ -185,6 +185,7 @@ mod tests {
             &SearchVar::parse(None),
             &ViewVar::parse(None, None, None, None, None),
             &ProbeVar::parse(None, None, None),
+            crate::Admin::none(),
         )
     }
 

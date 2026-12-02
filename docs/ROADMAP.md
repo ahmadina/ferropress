@@ -181,7 +181,7 @@ Status legend: `[x]` done · `[ ]` not started
 - Remaining fill-and-parse (frozen list — this is all of it; after these, query
   parse is done. Object-id lists, meta/date bags, order, paging limits and SQL
   are the posts bag, not parse):
-  - [ ] `cms-query`: set admin from an injected admin request
+  - [x] `cms-query`: set admin from an injected admin request
   - [ ] `cms-query`: suppress home on an injected REST main query
   - [ ] `cms-query`: privacy-policy from page_id and injected option
   - [ ] `cms-query`: copy paged onto page for a static front page

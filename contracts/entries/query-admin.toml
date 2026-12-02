@@ -1,0 +1,24 @@
+schema = 1
+id = "query-admin"
+title = "Set admin from an injected admin request"
+summary = """
+An injected admin-request mark sets is_admin. That flag blocks is_home.
+Path inspection is not in this crate.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/load.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/admin.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/admin.rs::injected_false_is_not_admin",
+    "crates/cms-query/tests/admin.rs::injected_true_is_admin",
+    "crates/cms-query/tests/admin.rs::admin_blocks_home",
+]
+
+[covers]
+functions = ["is_admin", "is_home"]

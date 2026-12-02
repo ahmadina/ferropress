@@ -19,6 +19,7 @@ fn home(singular: Singular) -> Home {
         &SearchVar::parse(None),
         &ViewVar::parse(None, None, None, None, None),
         &ProbeVar::parse(None, None, None),
+        cms_query::Admin::none(),
     )
 }
 

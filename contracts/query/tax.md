@@ -1,28 +1,34 @@
-# Query vars `taxonomy` and `term`
+# Query vars `taxonomy`, `term` and `tax_query` clauses
 
-How native crates read `taxonomy` and `term` after fill-and-parse, and when
-they set the custom-taxonomy archive flag. Implemented by `crates/cms-query`
-(`contracts/entries/query-tax.toml`). Provenance:
-`wp-includes/class-wp-query.php` (`parse_tax_query`, `parse_query`) in the
-pinned reference (inventory names only). `tax_query` arrays, SQL, hooks and
+How native crates read `taxonomy`, `term` and first-order `tax_query`
+clauses after fill-and-parse, and when they set taxonomy-archive flags.
+Implemented by `crates/cms-query` (`contracts/entries/query-tax.toml`).
+Provenance: `wp-includes/class-wp-query.php` (`parse_tax_query`,
+`parse_query`) and `wp-includes/class-wp-tax-query.php` in the pinned
+reference (inventory names only). Nested groups, SQL, hooks and
 PHP-visible names are not bound yet.
 
-Each raw value is a string of bytes, or absent. These keys are not filled
+Each scalar is a string of bytes, or absent. These keys are not filled
 when missing; a missing key is treated as empty.
 
-The caller applies the flag only when no singular key claimed the query
+The caller applies the flags only when no singular key claimed the query
 (`contracts/query/singular.md`).
 
 ## Parse
 
-A scalar is stored as those bytes, with no trim. Missing bytes store empty.
-Slug sanitizing happens later in the tax-query bag and is not bound here.
+A scalar `taxonomy` / `term` is stored as those bytes, with no trim.
+Missing bytes store empty. Slug sanitizing happens later in the tax-query
+bag and is not bound here.
 
 `get_query_var` after this parse returns those stored bytes.
 
+A first-order clause has a taxonomy and an optional operator. A missing
+operator is `IN`. Nested groups and `relation` keys are not walked.
+
 ## Flags
 
-Both keys must be PHP-nonempty (`""` and `"0"` skip). Then:
+From `taxonomy`+`term`, both keys must be PHP-nonempty (`""` and `"0"`
+skip). Then:
 
 1. Stored `taxonomy` bytes `category` set `is_category` (not `is_tax`).
 2. Stored `taxonomy` bytes `post_tag` set `is_tag` (not `is_tax`).
@@ -30,8 +36,17 @@ Both keys must be PHP-nonempty (`""` and `"0"` skip). Then:
 
 The switch is byte-exact. `Category` is `is_tax`, not `is_category`.
 
+From each first-order clause, operator `NOT IN` (exact bytes) does not set
+a flag. Any other operator, including a missing operator, then:
+
+1. Taxonomy `category` sets `is_category`.
+2. Taxonomy `post_tag` sets `is_tag`.
+3. Any other taxonomy, including empty bytes, sets `is_tax`.
+
+These flags combine. A category clause and a tag clause can both be true.
+
 ## Not bound yet
 
-Non-scalar values, `tax_query` arrays, registered-taxonomy query vars,
-slug sanitizing, taxonomy SQL, and combining these keys with a singular
-query.
+Non-scalar `taxonomy` / `term`, nested `tax_query` groups, registered
+taxonomy query vars, slug sanitizing, taxonomy SQL, and combining these
+keys with a singular query.

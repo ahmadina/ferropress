@@ -133,6 +133,14 @@
 //! assert!(cms_query::TaxVar::parse(Some(b"genre"), Some(b"jazz")).is_tax());
 //! assert!(!cms_query::TaxVar::parse(Some(b"category"), Some(b"news")).is_tax());
 //! assert!(
+//!     cms_query::TaxVar::parse_query(
+//!         None,
+//!         None,
+//!         &[cms_query::TaxClause::new(b"category")],
+//!     )
+//!     .is_category()
+//! );
+//! assert!(
 //!     cms_query::NotFound::resolve(
 //!         &cms_query::ErrorVar::parse(Some(b"404")),
 //!         cms_query::PostVar::parse(None),
@@ -197,7 +205,7 @@ pub use search_var::SearchVar;
 pub use singular::Singular;
 pub use status_var::StatusVar;
 pub use tag_var::{TagLists, TagSlugLists, TagVar};
-pub use tax_var::{Tax, TaxVar};
+pub use tax_var::{Tax, TaxClause, TaxVar};
 pub use title_var::TitleVar;
 pub use type_var::TypeVar;
 pub use view_var::ViewVar;

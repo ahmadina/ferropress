@@ -1,6 +1,6 @@
-//! Parse `taxonomy` and `term` (`contracts/query/tax.md`).
+//! Parse `taxonomy`, `term` and `tax_query` clauses (`contracts/query/tax.md`).
 
-use cms_query::{Tax, TaxVar};
+use cms_query::{Tax, TaxClause, TaxVar};
 
 #[test]
 fn missing_empty_and_zero_are_not_tax() {
@@ -44,4 +44,42 @@ fn category_and_tag_are_not_tax() {
     assert!(tag.is_tag());
     assert!(!tag.is_tax());
     assert!(!tag.is_category());
+}
+
+#[test]
+fn in_and_and_clauses_set_flags() {
+    let category = TaxVar::parse_query(None, None, &[TaxClause::new(b"category")]);
+    assert!(category.is_category());
+    assert!(!category.is_tax());
+    let tag = TaxVar::parse_query(None, None, &[TaxClause::new(b"post_tag").operator(b"AND")]);
+    assert!(tag.is_tag());
+    let custom = TaxVar::parse_query(None, None, &[TaxClause::new(b"genre")]);
+    assert!(custom.is_tax());
+    assert!(TaxVar::parse_query(None, None, &[TaxClause::new(b"")]).is_tax());
+}
+
+#[test]
+fn not_in_clause_is_not_a_flag() {
+    let parsed = TaxVar::parse_query(
+        None,
+        None,
+        &[TaxClause::new(b"category").operator(b"NOT IN")],
+    );
+    assert!(!parsed.is_category());
+    assert!(!parsed.is_tax());
+    assert!(
+        TaxVar::parse_query(None, None, &[TaxClause::new(b"genre").operator(b"not in")],).is_tax()
+    );
+}
+
+#[test]
+fn clauses_combine() {
+    let parsed = TaxVar::parse_query(
+        None,
+        None,
+        &[TaxClause::new(b"category"), TaxClause::new(b"post_tag")],
+    );
+    assert!(parsed.is_category());
+    assert!(parsed.is_tag());
+    assert!(!parsed.is_tax());
 }

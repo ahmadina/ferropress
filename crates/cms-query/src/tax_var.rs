@@ -1,4 +1,4 @@
-//! The `taxonomy` and `term` query vars after `parse_tax_query`.
+//! The `taxonomy`, `term` and `tax_query` clause flags after `parse_tax_query`.
 
 /// Which taxonomy archive `taxonomy`+`term` claimed (`contracts/query/tax.md`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -14,22 +14,64 @@ pub enum Tax {
     Custom,
 }
 
+/// A first-order `tax_query` clause (`contracts/query/tax.md`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct TaxClause<'a> {
+    taxonomy: &'a [u8],
+    operator: Option<&'a [u8]>,
+}
+
+impl<'a> TaxClause<'a> {
+    /// A clause with no operator (defaults to `IN`).
+    #[must_use]
+    pub const fn new(taxonomy: &'a [u8]) -> Self {
+        Self {
+            taxonomy,
+            operator: None,
+        }
+    }
+
+    /// The clause operator bytes (`IN`, `NOT IN`, `AND`, …).
+    #[must_use]
+    pub const fn operator(mut self, operator: &'a [u8]) -> Self {
+        self.operator = Some(operator);
+        self
+    }
+}
+
+const FROM_CATEGORY: u8 = 1;
+const FROM_TAG: u8 = 1 << 1;
+const FROM_TAX: u8 = 1 << 2;
+
 /// The parsed taxonomy query vars (`contracts/query/tax.md`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TaxVar {
     taxonomy: Box<[u8]>,
     term: Box<[u8]>,
     kind: Tax,
+    from_query: u8,
 }
 
 impl TaxVar {
-    /// Parse optional raw bytes the way `parse_tax_query` reads the two keys.
-    ///
-    /// Missing bytes are empty. A scalar is stored as-is. Both keys must be
-    /// PHP-nonempty. Exact `category` / `post_tag` win; anything else is a
-    /// custom taxonomy archive.
+    /// Parse `taxonomy` and `term` with no extra clauses.
     #[must_use]
     pub fn parse(taxonomy: Option<&[u8]>, term: Option<&[u8]>) -> Self {
+        Self::parse_query(taxonomy, term, &[])
+    }
+
+    /// Parse optional raw bytes and first-order `tax_query` clauses.
+    ///
+    /// Missing pair bytes are empty. Both keys must be PHP-nonempty. Exact
+    /// `category` / `post_tag` win on the pair; anything else is a custom
+    /// taxonomy archive. A clause with operator `NOT IN` does not set a flag.
+    /// A missing operator is `IN`. Clauses may set category, tag and tax
+    /// together.
+    #[must_use]
+    pub fn parse_query(
+        taxonomy: Option<&[u8]>,
+        term: Option<&[u8]>,
+        clauses: &[TaxClause<'_>],
+    ) -> Self {
         let taxonomy = taxonomy.map(Box::from).unwrap_or_default();
         let term = term.map(Box::from).unwrap_or_default();
         let kind = if php_empty(&taxonomy) || php_empty(&term) {
@@ -45,6 +87,7 @@ impl TaxVar {
             taxonomy,
             term,
             kind,
+            from_query: clause_flags(clauses),
         }
     }
 
@@ -60,29 +103,48 @@ impl TaxVar {
         &self.term
     }
 
-    /// The winning taxonomy kind.
+    /// The winning taxonomy kind from `taxonomy`+`term` (not `tax_query`).
     #[must_use]
     pub const fn kind(&self) -> Tax {
         self.kind
     }
 
-    /// Whether this is a category archive from `taxonomy`=`category`.
+    /// Whether this is a category archive.
     #[must_use]
     pub const fn is_category(&self) -> bool {
-        matches!(self.kind, Tax::Category)
+        matches!(self.kind, Tax::Category) || self.from_query & FROM_CATEGORY != 0
     }
 
-    /// Whether this is a tag archive from `taxonomy`=`post_tag`.
+    /// Whether this is a tag archive.
     #[must_use]
     pub const fn is_tag(&self) -> bool {
-        matches!(self.kind, Tax::Tag)
+        matches!(self.kind, Tax::Tag) || self.from_query & FROM_TAG != 0
     }
 
     /// Whether this is a custom-taxonomy archive (`is_tax`).
     #[must_use]
     pub const fn is_tax(&self) -> bool {
-        matches!(self.kind, Tax::Custom)
+        matches!(self.kind, Tax::Custom) || self.from_query & FROM_TAX != 0
     }
+}
+
+fn clause_flags(clauses: &[TaxClause<'_>]) -> u8 {
+    let mut flags = 0;
+    for clause in clauses {
+        if !sets_flag(clause.operator) {
+            continue;
+        }
+        flags |= match clause.taxonomy {
+            b"category" => FROM_CATEGORY,
+            b"post_tag" => FROM_TAG,
+            _ => FROM_TAX,
+        };
+    }
+    flags
+}
+
+fn sets_flag(operator: Option<&[u8]>) -> bool {
+    operator != Some(&b"NOT IN"[..])
 }
 
 fn php_empty(bytes: &[u8]) -> bool {
@@ -91,7 +153,7 @@ fn php_empty(bytes: &[u8]) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{Tax, TaxVar};
+    use super::{Tax, TaxClause, TaxVar};
 
     #[test]
     fn missing_empty_and_one_key() {
@@ -122,5 +184,36 @@ mod tests {
         let tag = TaxVar::parse(Some(b"post_tag"), Some(b"news"));
         assert!(tag.is_tag());
         assert!(!tag.is_tax());
+    }
+
+    #[test]
+    fn clauses() {
+        let category = TaxVar::parse_query(None, None, &[TaxClause::new(b"category")]);
+        assert!(category.is_category());
+        assert!(!category.is_tax());
+        let not_in = TaxVar::parse_query(
+            None,
+            None,
+            &[TaxClause::new(b"category").operator(b"NOT IN")],
+        );
+        assert!(!not_in.is_category());
+        let and_tag =
+            TaxVar::parse_query(None, None, &[TaxClause::new(b"post_tag").operator(b"AND")]);
+        assert!(and_tag.is_tag());
+        let custom = TaxVar::parse_query(None, None, &[TaxClause::new(b"genre")]);
+        assert!(custom.is_tax());
+        let both = TaxVar::parse_query(
+            None,
+            None,
+            &[TaxClause::new(b"category"), TaxClause::new(b"post_tag")],
+        );
+        assert!(both.is_category());
+        assert!(both.is_tag());
+        assert!(!both.is_tax());
+        let empty_tax = TaxVar::parse_query(None, None, &[TaxClause::new(b"")]);
+        assert!(empty_tax.is_tax());
+        let not_in_spelling =
+            TaxVar::parse_query(None, None, &[TaxClause::new(b"genre").operator(b"not in")]);
+        assert!(not_in_spelling.is_tax());
     }
 }

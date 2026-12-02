@@ -1,10 +1,11 @@
 schema = 1
 id = "query-tax"
-title = "Parse taxonomy and term into a tax-archive flag"
+title = "Parse taxonomy, term and tax_query clauses into flags"
 summary = """
 taxonomy and term must both be PHP-nonempty. Exact bytes category set
-is_category, post_tag set is_tag, anything else sets is_tax. tax_query
-arrays and slug sanitizing are not bound.
+is_category, post_tag set is_tag, anything else sets is_tax. First-order
+tax_query clauses with operator other than NOT IN set the same flags and
+may combine. Nested groups are not bound.
 """
 upstream = [
     "wp-includes/class-wp-query.php",
@@ -19,7 +20,10 @@ tests = [
     "crates/cms-query/tests/tax.rs::one_key_is_not_tax",
     "crates/cms-query/tests/tax.rs::custom_pair_is_tax",
     "crates/cms-query/tests/tax.rs::category_and_tag_are_not_tax",
+    "crates/cms-query/tests/tax.rs::in_and_and_clauses_set_flags",
+    "crates/cms-query/tests/tax.rs::not_in_clause_is_not_a_flag",
+    "crates/cms-query/tests/tax.rs::clauses_combine",
 ]
 
 [covers]
-functions = ["is_tax"]
+functions = ["is_tax", "is_category", "is_tag"]

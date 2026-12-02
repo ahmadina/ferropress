@@ -2,7 +2,7 @@
 
 use cms_query::{
     Archive, AuthorVar, CategoryVar, DateFlags, DateParts, Home, ProbeVar, SearchVar, Singular,
-    TagVar, ViewVar,
+    TagVar, TaxVar, ViewVar,
 };
 
 #[derive(Clone, Copy)]
@@ -38,6 +38,7 @@ fn empty_archive() -> Archive {
         &AuthorVar::parse(None, None),
         &CategoryVar::parse(None, None),
         &TagVar::parse(None, None),
+        &TaxVar::parse(None, None),
     )
 }
 
@@ -81,6 +82,7 @@ fn archive_search_and_feed_are_not_home() {
         &AuthorVar::parse(None, None),
         &CategoryVar::parse(None, None),
         &TagVar::parse(None, None),
+        &TaxVar::parse(None, None),
     );
     assert!(
         !resolve(Keys {

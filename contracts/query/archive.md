@@ -1,11 +1,11 @@
 # Archive request flag
 
-How native crates set `is_archive` after the bound date, author, category
-and tag flags. Implemented by `crates/cms-query`
+How native crates set `is_archive` after the bound date, author, category,
+tag and taxonomy flags. Implemented by `crates/cms-query`
 (`contracts/entries/query-archive.toml`). Provenance:
 `wp-includes/class-wp-query.php` (`parse_query`) in the pinned reference
-(inventory names only). Post-type archives, `is_tax`, SQL, hooks and
-PHP-visible names are not bound yet.
+(inventory names only). Post-type archives, SQL, hooks and PHP-visible
+names are not bound yet.
 
 The caller applies this flag only when no singular key claimed the query
 (`contracts/query/singular.md`).
@@ -18,12 +18,16 @@ flags is true:
 1. Date (`is_date`, including time-only and week-only)
    (`contracts/query/date.md`, `contracts/query/time.md`).
 2. Author (`is_author`) (`contracts/query/author.md`).
-3. Category (`is_category`) (`contracts/query/category.md`).
-4. Tag (`is_tag`) (`contracts/query/tag.md`).
+3. Category (`is_category`) from `cat` / `category_name`
+   (`contracts/query/category.md`) or from `taxonomy`=`category`
+   (`contracts/query/tax.md`).
+4. Tag (`is_tag`) from `tag` / `tag_id` (`contracts/query/tag.md`) or from
+   `taxonomy`=`post_tag` (`contracts/query/tax.md`).
+5. Custom taxonomy (`is_tax`) (`contracts/query/tax.md`).
 
 A 404 from an invalid calendar does not by itself make an archive.
 
 ## Not bound yet
 
-`is_post_type_archive` (`get_post_type_object` / `has_archive`), `is_tax`
-from custom taxonomies, and combining archive with a singular query.
+`is_post_type_archive` (`get_post_type_object` / `has_archive`) and
+combining archive with a singular query.

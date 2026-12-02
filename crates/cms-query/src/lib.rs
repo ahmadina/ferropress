@@ -85,6 +85,7 @@
 //!     &cms_query::AuthorVar::parse(None, None),
 //!     &cms_query::CategoryVar::parse(None, None),
 //!     &cms_query::TagVar::parse(None, None),
+//!     &cms_query::TaxVar::parse(None, None),
 //! );
 //! assert!(archive.is_archive());
 //! let home = cms_query::Home::resolve(
@@ -94,6 +95,7 @@
 //!         &cms_query::AuthorVar::parse(None, None),
 //!         &cms_query::CategoryVar::parse(None, None),
 //!         &cms_query::TagVar::parse(None, None),
+//!         &cms_query::TaxVar::parse(None, None),
 //!     ),
 //!     &cms_query::SearchVar::parse(None),
 //!     &cms_query::ViewVar::parse(None, None, None, None, None),

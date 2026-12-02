@@ -20,7 +20,7 @@
 //! `contracts/query/privacy.md`, `contracts/query/non-scalar.md`,
 //! `contracts/query/page-limit.md`, `contracts/query/feed-limit.md`,
 //! `contracts/query/fields.md`, `contracts/query/found-rows.md`,
-//! `contracts/query/post-ids.md`. Filters,
+//! `contracts/query/post-ids.md`, `contracts/query/post-names.md`. Filters,
 //! hooks and PHP-visible names are
 //! not here.
 //!
@@ -232,6 +232,10 @@
 //!     cms_query::PostIds::parse(&[], &[b"10", b"2"]).not_in(),
 //!     b"10,2"
 //! );
+//! assert_eq!(
+//!     cms_query::PostNames::parse(&[b"zeta", b"alpha"]).as_bytes(),
+//!     b"alpha,zeta"
+//! );
 //! ```
 
 mod admin;
@@ -254,6 +258,7 @@ mod page_limit;
 mod page_name_var;
 mod page_var;
 mod post_ids;
+mod post_names;
 mod post_var;
 mod preview_var;
 mod probe_var;
@@ -287,6 +292,7 @@ pub use page_limit::PageLimit;
 pub use page_name_var::PageNameVar;
 pub use page_var::PageVar;
 pub use post_ids::PostIds;
+pub use post_names::PostNames;
 pub use post_var::PostVar;
 pub use preview_var::PreviewVar;
 pub use probe_var::{Probe, ProbeVar};

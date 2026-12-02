@@ -1,0 +1,21 @@
+schema = 1
+id = "query-post-names"
+title = "Parse post_name__in"
+summary = """
+post_name__in entries are stored as supplied bytes, unique and sorted.
+Empty stays empty. Slug sanitizing and WHERE SQL are not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+]
+evidence = [
+    "contracts/query/post-names.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/post_names.rs::empty_list_stays_empty",
+    "crates/cms-query/tests/post_names.rs::names_are_unique_and_sorted",
+]
+
+[covers]
+functions = ["get_query_var"]

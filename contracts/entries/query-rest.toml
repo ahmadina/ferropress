@@ -1,0 +1,24 @@
+schema = 1
+id = "query-rest"
+title = "Suppress home on an injected REST main query"
+summary = """
+An injected REST-serving mark together with a main-query mark blocks
+is_home. Either mark alone does not. Path inspection is not in this crate.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/rest-api.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/rest.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/rest.rs::serving_alone_does_not_block_home",
+    "crates/cms-query/tests/rest.rs::main_alone_does_not_block_home",
+    "crates/cms-query/tests/rest.rs::serving_main_blocks_home",
+]
+
+[covers]
+functions = ["is_home"]

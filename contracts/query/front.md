@@ -44,4 +44,4 @@ Title, slug and path matching inside `is_page( $id )` are not bound.
 ## Not bound yet
 
 `queried_object` from pagename, privacy-policy, `paged` copied onto
-`page`, REST, admin, and option-store I/O.
+`page`, and option-store I/O.

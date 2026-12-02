@@ -64,6 +64,7 @@ Each inventory item has four independent states:
 | `query-pagename` | Parse the pagename query var | 1 | yes | yes | no |
 | `query-preview` | Parse the preview query var into a preview flag | 1 | yes | yes | no |
 | `query-probe` | Parse robots, favicon and sitemap into exclusive flags | 3 | yes | yes | no |
+| `query-rest` | Suppress home on an injected REST main query | 1 | yes | yes | no |
 | `query-search` | Parse the s query var into a search flag | 1 | yes | yes | no |
 | `query-singular` | Resolve singular query flags | 1 | yes | yes | no |
 | `query-status` | Parse the post_status query var | 1 | yes | yes | no |

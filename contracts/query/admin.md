@@ -18,4 +18,4 @@ A true injected mark sets `is_admin`. A false mark does not.
 
 ## Not bound yet
 
-Admin screens, REST serving, and combining admin with a 404.
+Admin screens, and combining admin with a 404.

@@ -20,6 +20,7 @@ fn empty_home(admin: Admin) -> Home {
         &ViewVar::parse(None, None, None, None, None),
         &ProbeVar::parse(None, None, None),
         admin,
+        cms_query::RestMain::none(),
     )
 }
 

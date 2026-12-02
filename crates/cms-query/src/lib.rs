@@ -16,7 +16,7 @@
 //! `contracts/query/title.md`, `contracts/query/menu.md`,
 //! `contracts/query/status.md`, `contracts/query/type.md`,
 //! `contracts/query/type-archive.md`, `contracts/query/front.md`,
-//! `contracts/query/admin.md`. Filters,
+//! `contracts/query/admin.md`, `contracts/query/rest.md`. Filters,
 //! hooks and PHP-visible names are
 //! not here.
 //!
@@ -134,6 +134,7 @@
 //!     &cms_query::ViewVar::parse(None, None, None, None, None),
 //!     &cms_query::ProbeVar::parse(None, None, None),
 //!     cms_query::Admin::none(),
+//!     cms_query::RestMain::none(),
 //! );
 //! assert!(home.is_home());
 //! assert!(cms_query::TaxVar::parse(Some(b"genre"), Some(b"jazz")).is_tax());
@@ -209,6 +210,7 @@ mod page_var;
 mod post_var;
 mod preview_var;
 mod probe_var;
+mod rest;
 mod search_var;
 mod singular;
 mod status_var;
@@ -237,6 +239,7 @@ pub use page_var::PageVar;
 pub use post_var::PostVar;
 pub use preview_var::PreviewVar;
 pub use probe_var::{Probe, ProbeVar};
+pub use rest::RestMain;
 pub use search_var::SearchVar;
 pub use singular::Singular;
 pub use status_var::StatusVar;

@@ -1,6 +1,6 @@
 //! Combined home flag after `parse_query`.
 
-use crate::{Admin, Archive, ProbeVar, SearchVar, Singular, ViewVar};
+use crate::{Admin, Archive, ProbeVar, RestMain, SearchVar, Singular, ViewVar};
 
 /// The blog-index request after bound flags (`contracts/query/home.md`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -9,11 +9,11 @@ pub struct Home {
 }
 
 impl Home {
-    /// Combine already-bound singular, archive, search, view, probe and
-    /// injected admin flags.
+    /// Combine already-bound singular, archive, search, view, probe,
+    /// injected admin and injected REST-main flags.
     ///
-    /// REST and 404 are treated as unset. Paged, preview and embed do not
-    /// suppress home.
+    /// 404 is treated as unset. Paged, preview and embed do not suppress
+    /// home.
     #[must_use]
     pub fn resolve(
         singular: Singular,
@@ -22,6 +22,7 @@ impl Home {
         view: &ViewVar,
         probe: &ProbeVar,
         admin: Admin,
+        rest: RestMain,
     ) -> Self {
         let blocked = singular.is_singular()
             || archive.is_archive()
@@ -31,7 +32,8 @@ impl Home {
             || probe.is_robots()
             || probe.is_favicon()
             || probe.is_sitemap()
-            || admin.is_admin();
+            || admin.is_admin()
+            || rest.blocks_home();
         Self { home: !blocked }
     }
 
@@ -46,8 +48,8 @@ impl Home {
 mod tests {
     use super::Home;
     use crate::{
-        Admin, Archive, AuthorVar, CategoryVar, DateFlags, DateParts, ProbeVar, SearchVar,
-        Singular, TagVar, TaxVar, TypeArchive, ViewVar,
+        Admin, Archive, AuthorVar, CategoryVar, DateFlags, DateParts, ProbeVar, RestMain,
+        SearchVar, Singular, TagVar, TaxVar, TypeArchive, ViewVar,
     };
 
     fn empty_archive() -> Archive {
@@ -69,6 +71,7 @@ mod tests {
             &ViewVar::parse(None, None, None, None, None),
             &ProbeVar::parse(None, None, None),
             Admin::none(),
+            RestMain::none(),
         )
     }
 
@@ -83,6 +86,7 @@ mod tests {
                 &ViewVar::parse(None, None, None, Some(b"2"), None),
                 &ProbeVar::parse(None, None, None),
                 Admin::none(),
+                RestMain::none(),
             )
             .is_home()
         );
@@ -98,6 +102,7 @@ mod tests {
                 &ViewVar::parse(None, None, None, None, None),
                 &ProbeVar::parse(None, None, None),
                 Admin::none(),
+                RestMain::none(),
             )
             .is_home()
         );
@@ -117,6 +122,7 @@ mod tests {
                 &ViewVar::parse(None, None, None, None, None),
                 &ProbeVar::parse(None, None, None),
                 Admin::none(),
+                RestMain::none(),
             )
             .is_home()
         );
@@ -128,6 +134,7 @@ mod tests {
                 &ViewVar::parse(None, None, None, None, None),
                 &ProbeVar::parse(None, None, None),
                 Admin::none(),
+                RestMain::none(),
             )
             .is_home()
         );
@@ -139,6 +146,7 @@ mod tests {
                 &ViewVar::parse(Some(b"rss2"), None, None, None, None),
                 &ProbeVar::parse(None, None, None),
                 Admin::none(),
+                RestMain::none(),
             )
             .is_home()
         );
@@ -150,6 +158,7 @@ mod tests {
                 &ViewVar::parse(None, None, Some(b"1"), None, None),
                 &ProbeVar::parse(None, None, None),
                 Admin::none(),
+                RestMain::none(),
             )
             .is_home()
         );
@@ -161,6 +170,7 @@ mod tests {
                 &ViewVar::parse(None, None, None, None, None),
                 &ProbeVar::parse(Some(b"1"), None, None),
                 Admin::none(),
+                RestMain::none(),
             )
             .is_home()
         );

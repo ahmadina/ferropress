@@ -3,8 +3,8 @@ id = "query-home"
 title = "Resolve home from bound singular archive search and view flags"
 summary = """
 is_home is true when the query is not singular, archive, search, feed,
-trackback, robots, favicon, sitemap or admin. REST and 404 stay unbound.
-page_on_front is not bound.
+trackback, robots, favicon, sitemap, admin or a REST main query. 404
+stays unbound. page_on_front is not bound.
 """
 upstream = [
     "wp-includes/class-wp-query.php",

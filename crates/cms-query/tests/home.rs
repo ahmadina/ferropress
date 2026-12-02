@@ -51,6 +51,7 @@ fn resolve(keys: Keys<'_>) -> Home {
         &ViewVar::parse(keys.feed, None, keys.trackback, None, None),
         &ProbeVar::parse(keys.robots, keys.favicon, keys.sitemap),
         cms_query::Admin::none(),
+        cms_query::RestMain::none(),
     )
 }
 

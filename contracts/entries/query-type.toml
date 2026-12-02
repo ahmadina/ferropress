@@ -3,8 +3,8 @@ id = "query-type"
 title = "Parse the post_type query var"
 summary = """
 PHP-empty post_type is stored as-is. A nonempty scalar or list is
-sanitize_key (lists unique-sorted). This does not set a post-type archive
-flag. has_archive is not bound.
+sanitize_key (lists unique-sorted). Type-archive flags are a separate
+entry.
 """
 upstream = [
     "wp-includes/class-wp-query.php",

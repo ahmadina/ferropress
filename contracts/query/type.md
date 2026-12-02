@@ -4,12 +4,12 @@ How native crates read `post_type` after fill-and-parse. Implemented by
 `crates/cms-query` (`contracts/entries/query-type.toml`). Provenance:
 `wp-includes/class-wp-query.php` (`parse_query`) and
 `wp-includes/formatting.php` (`sanitize_key`) in the pinned reference
-(inventory names only). Post-type archives, SQL, hooks and PHP-visible
-names are not bound yet.
+(inventory names only). SQL, hooks and PHP-visible names are not bound
+yet.
 
 A scalar is a string of bytes, or absent. A list is a sequence of scalars.
-The key is not filled when missing. Sanitizing this key does not set
-`is_post_type_archive`.
+The key is not filled when missing. Type-archive flags are
+`contracts/query/type-archive.md`.
 
 ## Parse
 
@@ -28,5 +28,4 @@ bytes.
 
 ## Not bound yet
 
-`get_post_type_object` / `has_archive` (`is_post_type_archive`), and using
-the stored type as a posts-bag `WHERE`.
+Using the stored type as a posts-bag `WHERE`.

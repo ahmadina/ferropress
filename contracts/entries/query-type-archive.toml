@@ -1,0 +1,24 @@
+schema = 1
+id = "query-type-archive"
+title = "Resolve is_post_type_archive from post_type and injected has_archive"
+summary = """
+A nonempty scalar post_type plus injected nonempty has_archive sets
+is_post_type_archive. Arrays, PHP-empty type bytes, a missing type object
+and PHP-empty has_archive do not. Type-object lookup is not in this crate.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/type-archive.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/type_name.rs::scalar_with_archive_is_type_archive",
+    "crates/cms-query/tests/type_name.rs::empty_zero_and_missing_are_not_type_archive",
+    "crates/cms-query/tests/type_name.rs::list_is_not_type_archive",
+]
+
+[covers]
+functions = ["is_post_type_archive"]

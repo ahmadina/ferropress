@@ -15,7 +15,8 @@
 //! `contracts/query/not-found.md`, `contracts/query/embed.md`,
 //! `contracts/query/title.md`, `contracts/query/menu.md`,
 //! `contracts/query/status.md`, `contracts/query/type.md`,
-//! `contracts/query/front.md`. Filters, hooks and PHP-visible names are
+//! `contracts/query/type-archive.md`, `contracts/query/front.md`. Filters,
+//! hooks and PHP-visible names are
 //! not here.
 //!
 //! # Examples
@@ -157,6 +158,13 @@
 //! assert_eq!(cms_query::MenuVar::parse(Some(b"0")).value(), Some(0));
 //! assert_eq!(cms_query::StatusVar::parse(Some(b"publish")).as_bytes(), b"publish");
 //! assert_eq!(cms_query::TypeVar::parse(Some(b"Post")).as_bytes(), b"post");
+//! assert!(
+//!     cms_query::TypeArchive::resolve(
+//!         &cms_query::TypeVar::parse(Some(b"book")),
+//!         Some(b"1"),
+//!     )
+//!     .is_type_archive()
+//! );
 //! let front = cms_query::Front::resolve(
 //!     home,
 //!     cms_query::PageVar::parse(None),
@@ -220,5 +228,5 @@ pub use status_var::StatusVar;
 pub use tag_var::{TagLists, TagSlugLists, TagVar};
 pub use tax_var::{Tax, TaxClause, TaxVar};
 pub use title_var::TitleVar;
-pub use type_var::TypeVar;
+pub use type_var::{TypeArchive, TypeVar};
 pub use view_var::ViewVar;

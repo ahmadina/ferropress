@@ -13,7 +13,7 @@ Each inventory item has four independent states:
 
 | Section | Items | Documented | Implemented | Tested | Certified | Unknown |
 |---|---:|---:|---:|---:|---:|---:|
-| functions | 4353 | 67 (1.5%) | 66 (1.5%) | 66 (1.5%) | 3 (0.1%) | 4286 (98.5%) |
+| functions | 4353 | 68 (1.6%) | 67 (1.5%) | 67 (1.5%) | 3 (0.1%) | 4285 (98.4%) |
 | classes | 824 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 824 (100.0%) |
 | hooks | 2720 | 14 (0.5%) | 3 (0.1%) | 3 (0.1%) | 3 (0.1%) | 2706 (99.5%) |
 | constants | 694 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 694 (100.0%) |
@@ -21,7 +21,7 @@ Each inventory item has four independent states:
 | rest-routes | 133 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 133 (100.0%) |
 | options | 121 | 7 (5.8%) | 7 (5.8%) | 7 (5.8%) | 2 (1.7%) | 114 (94.2%) |
 | tables | 18 | 8 (44.4%) | 8 (44.4%) | 8 (44.4%) | 0 (0.0%) | 10 (55.6%) |
-| **total** | 9147 | 96 (1.0%) | 84 (0.9%) | 84 (0.9%) | 8 (0.1%) | 9051 (99.0%) |
+| **total** | 9147 | 97 (1.1%) | 85 (0.9%) | 85 (0.9%) | 8 (0.1%) | 9050 (98.9%) |
 
 ## Contract entries
 
@@ -70,6 +70,7 @@ Each inventory item has four independent states:
 | `query-tax` | Parse taxonomy, term and tax_query clauses into flags | 3 | yes | yes | no |
 | `query-time` | Parse m, w and time into archive-date flags | 1 | yes | yes | no |
 | `query-title` | Parse the title query var | 1 | yes | yes | no |
+| `query-type-archive` | Resolve is_post_type_archive from post_type and injected has_archive | 1 | yes | yes | no |
 | `query-type` | Parse the post_type query var | 1 | yes | yes | no |
 | `query-view` | Parse feed, embed, tb and paged into request flags | 4 | yes | yes | no |
 | `request-lifecycle` | Order of the request lifecycle | 15 | no | no | no |

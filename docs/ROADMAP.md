@@ -184,7 +184,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: set admin from an injected admin request
   - [x] `cms-query`: suppress home on an injected REST main query
   - [x] `cms-query`: privacy-policy from page_id and injected option
-  - [ ] `cms-query`: copy paged onto page for a static front page
+  - [x] `cms-query`: copy paged onto page for a static front page
   - [ ] `cms-query`: clear comment-feed on the posts page unless withcomments
   - [ ] `cms-query`: walk nested tax_query groups for flags
   - [ ] `cms-query`: hierarchical basename on category_name and registered query vars

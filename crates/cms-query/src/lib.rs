@@ -185,6 +185,7 @@
 //!     cms_query::PageVar::parse(None),
 //!     cms_query::FrontOptions::new().show_on_front(b"posts"),
 //!     &[],
+//!     cms_query::FrontPages::new(),
 //! );
 //! assert!(front.is_front_page());
 //! assert!(!front.is_privacy_policy());
@@ -230,7 +231,7 @@ pub use category_var::{CategoryLists, CategoryVar};
 pub use cms_content::Post;
 pub use date_var::{DateArchive, DateFlags, DateParts, StampVar, TimeParts, WeekVar};
 pub use error::Error;
-pub use front::{Front, FrontOptions};
+pub use front::{Front, FrontOptions, FrontPages};
 pub use home::Home;
 pub use load::Query;
 pub use menu_var::MenuVar;

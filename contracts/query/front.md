@@ -43,7 +43,17 @@ Title, slug and path matching inside `is_page( $id )` are not bound.
 
 Privacy-policy uses the corrected `page_id` (`contracts/query/privacy.md`).
 
+## Static-front paging
+
+When the static-front correction above runs and `paged` is a nonzero
+integer, that integer is copied onto `page` and `paged` is dropped
+(stored as 0). A `paged` of 1 is copied even though `is_paged` requires
+a value greater than 1 (`contracts/query/view.md`). `is_paged` itself is
+not recomputed here.
+
+When the static-front correction does not run, `page` and `paged` are
+kept as supplied.
+
 ## Not bound yet
 
-`queried_object` from pagename, `paged` copied onto `page`, and
-option-store I/O.
+`queried_object` from pagename and option-store I/O.

@@ -1,8 +1,8 @@
 //! Privacy-policy from `page_id` (`contracts/query/privacy.md`).
 
 use cms_query::{
-    Admin, Archive, AuthorVar, CategoryVar, DateFlags, DateParts, Front, FrontOptions, Home,
-    PageVar, ProbeVar, RestMain, SearchVar, Singular, TagVar, TaxVar, TypeArchive, ViewVar,
+    Admin, Archive, AuthorVar, CategoryVar, DateFlags, DateParts, Front, FrontOptions, FrontPages,
+    Home, PageVar, ProbeVar, RestMain, SearchVar, Singular, TagVar, TaxVar, TypeArchive, ViewVar,
 };
 
 fn home(singular: Singular) -> Home {
@@ -31,6 +31,7 @@ fn page_id_match_is_privacy() {
         PageVar::parse(Some(b"9")),
         FrontOptions::new().privacy_policy(b"9"),
         &[b"page_id"],
+        FrontPages::new(),
     );
     assert!(parsed.is_privacy_policy());
     assert_eq!(parsed.page_id(), 9);
@@ -44,6 +45,7 @@ fn mismatch_and_zero_are_not_privacy() {
             PageVar::parse(Some(b"9")),
             FrontOptions::new().privacy_policy(b"8"),
             &[b"page_id"],
+            FrontPages::new(),
         )
         .is_privacy_policy()
     );
@@ -53,6 +55,7 @@ fn mismatch_and_zero_are_not_privacy() {
             PageVar::parse(None),
             FrontOptions::new().privacy_policy(b"9"),
             &[],
+            FrontPages::new(),
         )
         .is_privacy_policy()
     );
@@ -62,6 +65,7 @@ fn mismatch_and_zero_are_not_privacy() {
             PageVar::parse(Some(b"9")),
             FrontOptions::new(),
             &[b"page_id"],
+            FrontPages::new(),
         )
         .is_privacy_policy()
     );
@@ -77,6 +81,7 @@ fn static_front_privacy_uses_corrected_id() {
             .page_on_front(b"9")
             .privacy_policy(b"9"),
         &[],
+        FrontPages::new(),
     );
     assert!(parsed.is_privacy_policy());
     assert!(parsed.is_page());

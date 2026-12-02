@@ -63,11 +63,42 @@ impl<'a> FrontOptions<'a> {
     }
 }
 
+/// The `page` and `paged` integers after `absint` (`contracts/query/front.md`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct FrontPages {
+    page: i64,
+    paged: i64,
+}
+
+impl FrontPages {
+    /// Both integers missing (stored as 0).
+    #[must_use]
+    pub const fn new() -> Self {
+        Self { page: 0, paged: 0 }
+    }
+
+    /// The `page` integer (content page of a static front page).
+    #[must_use]
+    pub const fn page(mut self, page: i64) -> Self {
+        self.page = page;
+        self
+    }
+
+    /// The `paged` integer (archive page number).
+    #[must_use]
+    pub const fn paged(mut self, paged: i64) -> Self {
+        self.paged = paged;
+        self
+    }
+}
+
 /// Home, page and posts-page flags after reading-settings corrections.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Front {
     flags: u8,
     page_id: i64,
+    page: i64,
+    paged: i64,
 }
 
 impl Front {
@@ -76,13 +107,22 @@ impl Front {
     ///
     /// `keys` are the original query keys after dropping empty `pagename` and
     /// `embed`. Allowed front-page keys are `preview`, `page`, `paged` and
-    /// `cpage`.
+    /// `cpage`. On a static front page, a nonempty `paged` is copied onto
+    /// `page` and then dropped.
     #[must_use]
-    pub fn resolve(home: Home, page: PageVar, options: FrontOptions<'_>, keys: &[&[u8]]) -> Self {
+    pub fn resolve(
+        home: Home,
+        page: PageVar,
+        options: FrontOptions<'_>,
+        keys: &[&[u8]],
+        paging: FrontPages,
+    ) -> Self {
         let mut is_page = page.is_page();
         let mut is_home = home.is_home();
         let mut posts_page = false;
         let mut page_id = page.value();
+        let mut page_num = paging.page;
+        let mut paged = paging.paged;
         if is_home
             && options.show_on_front == b"page"
             && !options.page_on_front.is_empty()
@@ -91,6 +131,10 @@ impl Front {
             is_page = true;
             is_home = false;
             page_id = absint(options.page_on_front);
+            if paged != 0 {
+                page_num = paged;
+                paged = 0;
+            }
         }
         if page_id != 0
             && options.show_on_front == b"page"
@@ -122,7 +166,12 @@ impl Front {
         if privacy {
             flags |= PRIVACY;
         }
-        Self { flags, page_id }
+        Self {
+            flags,
+            page_id,
+            page: page_num,
+            paged,
+        }
     }
 
     /// Whether this is a page request after corrections.
@@ -160,6 +209,18 @@ impl Front {
     pub const fn page_id(self) -> i64 {
         self.page_id
     }
+
+    /// The stored `page` integer after a static-front copy.
+    #[must_use]
+    pub const fn page(self) -> i64 {
+        self.page
+    }
+
+    /// The stored `paged` integer after a static-front drop.
+    #[must_use]
+    pub const fn paged(self) -> i64 {
+        self.paged
+    }
 }
 
 fn front_keys(keys: &[&[u8]]) -> bool {
@@ -186,7 +247,7 @@ fn php_int(bytes: &[u8]) -> i64 {
 
 #[cfg(test)]
 mod tests {
-    use super::{Front, FrontOptions};
+    use super::{Front, FrontOptions, FrontPages};
     use crate::{
         Archive, AuthorVar, CategoryVar, DateFlags, DateParts, Home, PageVar, ProbeVar, SearchVar,
         Singular, TagVar, TaxVar, TypeArchive, ViewVar,
@@ -222,6 +283,7 @@ mod tests {
             PageVar::parse(None),
             FrontOptions::new().show_on_front(b"posts"),
             &[],
+            FrontPages::new(),
         );
         assert!(posts.is_home());
         assert!(posts.is_front_page());
@@ -234,6 +296,7 @@ mod tests {
                 .show_on_front(b"page")
                 .page_on_front(b"4"),
             &[],
+            FrontPages::new(),
         );
         assert!(static_page.is_page());
         assert!(!static_page.is_home());
@@ -246,6 +309,7 @@ mod tests {
                 .show_on_front(b"page")
                 .page_on_front(b"4"),
             &[b"s"],
+            FrontPages::new(),
         );
         assert!(extra.is_home());
         assert!(!extra.is_page());
@@ -257,6 +321,7 @@ mod tests {
                 .show_on_front(b"page")
                 .page_on_front(b"4"),
             &[b"preview", b"paged"],
+            FrontPages::new(),
         );
         assert!(allowed.is_front_page());
         let posts_page = Front::resolve(
@@ -267,6 +332,7 @@ mod tests {
                 .page_on_front(b"4")
                 .page_for_posts(b"7"),
             &[b"page_id"],
+            FrontPages::new(),
         );
         assert!(posts_page.is_posts_page());
         assert!(posts_page.is_home());
@@ -282,6 +348,7 @@ mod tests {
             PageVar::parse(Some(b"9")),
             FrontOptions::new().privacy_policy(b"9"),
             &[b"page_id"],
+            FrontPages::new(),
         );
         assert!(matched.is_privacy_policy());
         assert!(
@@ -290,6 +357,7 @@ mod tests {
                 PageVar::parse(Some(b"9")),
                 FrontOptions::new().privacy_policy(b"8"),
                 &[b"page_id"],
+                FrontPages::new(),
             )
             .is_privacy_policy()
         );
@@ -299,6 +367,7 @@ mod tests {
                 PageVar::parse(None),
                 FrontOptions::new().privacy_policy(b"9"),
                 &[],
+                FrontPages::new(),
             )
             .is_privacy_policy()
         );
@@ -310,6 +379,7 @@ mod tests {
                 .page_on_front(b"9")
                 .privacy_policy(b"9"),
             &[],
+            FrontPages::new(),
         );
         assert!(static_privacy.is_privacy_policy());
         assert!(static_privacy.is_page());

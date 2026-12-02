@@ -5,8 +5,9 @@ summary = """
 Injected show_on_front, page_on_front and page_for_posts correct is_home
 and is_page when the original keys are only preview/page/paged/cpage.
 page_id matching page_for_posts is the posts page. is_front_page follows
-posts+home or page+page_on_front. Privacy-policy uses the corrected
-page_id. Option I/O is not in this crate.
+posts+home or page+page_on_front. A nonempty paged is copied onto page
+on a static front page. Privacy-policy uses the corrected page_id.
+Option I/O is not in this crate.
 """
 upstream = [
     "wp-includes/class-wp-query.php",
@@ -21,6 +22,7 @@ tests = [
     "crates/cms-query/tests/front.rs::static_front_page_from_empty_keys",
     "crates/cms-query/tests/front.rs::extra_keys_keep_home",
     "crates/cms-query/tests/front.rs::page_id_posts_page",
+    "crates/cms-query/tests/front.rs::static_front_copies_paged_onto_page",
 ]
 
 [covers]

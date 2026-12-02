@@ -1,8 +1,8 @@
 //! Front page and posts page (`contracts/query/front.md`).
 
 use cms_query::{
-    Archive, AuthorVar, CategoryVar, DateFlags, DateParts, Front, FrontOptions, Home, PageVar,
-    ProbeVar, SearchVar, Singular, TagVar, TaxVar, TypeArchive, ViewVar,
+    Archive, AuthorVar, CategoryVar, DateFlags, DateParts, Front, FrontOptions, FrontPages, Home,
+    PageVar, ProbeVar, SearchVar, Singular, TagVar, TaxVar, TypeArchive, ViewVar,
 };
 
 fn home(singular: Singular) -> Home {
@@ -35,6 +35,7 @@ fn posts_home_is_front_page() {
         PageVar::parse(None),
         FrontOptions::new().show_on_front(b"posts"),
         &[],
+        FrontPages::new(),
     );
     assert!(parsed.is_home());
     assert!(parsed.is_front_page());
@@ -51,6 +52,7 @@ fn static_front_page_from_empty_keys() {
             .show_on_front(b"page")
             .page_on_front(b"4"),
         &[],
+        FrontPages::new(),
     );
     assert!(parsed.is_page());
     assert!(!parsed.is_home());
@@ -63,6 +65,7 @@ fn static_front_page_from_empty_keys() {
             .show_on_front(b"page")
             .page_on_front(b"4"),
         &[b"preview", b"page", b"paged", b"cpage"],
+        FrontPages::new(),
     );
     assert!(allowed.is_front_page());
     assert!(
@@ -73,6 +76,7 @@ fn static_front_page_from_empty_keys() {
                 .show_on_front(b"page")
                 .page_on_front(b"0"),
             &[],
+            FrontPages::new(),
         )
         .is_page()
     );
@@ -87,6 +91,7 @@ fn extra_keys_keep_home() {
             .show_on_front(b"page")
             .page_on_front(b"4"),
         &[b"s"],
+        FrontPages::new(),
     );
     assert!(parsed.is_home());
     assert!(!parsed.is_page());
@@ -103,10 +108,60 @@ fn page_id_posts_page() {
             .page_on_front(b"4")
             .page_for_posts(b"7"),
         &[b"page_id"],
+        FrontPages::new(),
     );
     assert!(parsed.is_posts_page());
     assert!(parsed.is_home());
     assert!(!parsed.is_page());
     assert!(!parsed.is_front_page());
     assert_eq!(parsed.page_id(), 7);
+}
+
+#[test]
+fn static_front_copies_paged_onto_page() {
+    let copied = Front::resolve(
+        empty_home(),
+        PageVar::parse(None),
+        FrontOptions::new()
+            .show_on_front(b"page")
+            .page_on_front(b"4"),
+        &[b"paged"],
+        FrontPages::new().page(5).paged(2),
+    );
+    assert_eq!(copied.page(), 2);
+    assert_eq!(copied.paged(), 0);
+    assert!(copied.is_front_page());
+    let first = Front::resolve(
+        empty_home(),
+        PageVar::parse(None),
+        FrontOptions::new()
+            .show_on_front(b"page")
+            .page_on_front(b"4"),
+        &[b"paged"],
+        FrontPages::new().paged(1),
+    );
+    assert_eq!(first.page(), 1);
+    assert_eq!(first.paged(), 0);
+    let untouched = Front::resolve(
+        empty_home(),
+        PageVar::parse(None),
+        FrontOptions::new()
+            .show_on_front(b"page")
+            .page_on_front(b"4"),
+        &[b"s"],
+        FrontPages::new().page(5).paged(2),
+    );
+    assert_eq!(untouched.page(), 5);
+    assert_eq!(untouched.paged(), 2);
+    let zero = Front::resolve(
+        empty_home(),
+        PageVar::parse(None),
+        FrontOptions::new()
+            .show_on_front(b"page")
+            .page_on_front(b"4"),
+        &[],
+        FrontPages::new().page(5),
+    );
+    assert_eq!(zero.page(), 5);
+    assert_eq!(zero.paged(), 0);
 }

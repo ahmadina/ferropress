@@ -93,6 +93,15 @@
 //!     )
 //!     .is_tag()
 //! );
+//! assert!(
+//!     cms_query::TagVar::parse_slugs(
+//!         None,
+//!         None,
+//!         cms_query::TagLists::new(),
+//!         cms_query::TagSlugLists::new().in_slugs(&[b"news"]),
+//!     )
+//!     .is_tag()
+//! );
 //! let archive = cms_query::Archive::resolve(
 //!     cms_query::DateFlags::resolve(cms_query::DateParts::parse(
 //!         Some(b"2026"),
@@ -175,6 +184,6 @@ pub use preview_var::PreviewVar;
 pub use probe_var::{Probe, ProbeVar};
 pub use search_var::SearchVar;
 pub use singular::Singular;
-pub use tag_var::{TagLists, TagVar};
+pub use tag_var::{TagLists, TagSlugLists, TagVar};
 pub use tax_var::{Tax, TaxVar};
 pub use view_var::ViewVar;

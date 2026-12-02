@@ -45,6 +45,38 @@ impl<'a> TagLists<'a> {
     }
 }
 
+/// Extra tag slug lists after `parse_tax_query` (`contracts/query/tag.md`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct TagSlugLists<'a> {
+    in_slugs: &'a [&'a [u8]],
+    and_slugs: &'a [&'a [u8]],
+}
+
+impl<'a> TagSlugLists<'a> {
+    /// Empty lists (missing keys).
+    #[must_use]
+    pub const fn new() -> Self {
+        Self {
+            in_slugs: &[],
+            and_slugs: &[],
+        }
+    }
+
+    /// The `tag_slug__in` entries.
+    #[must_use]
+    pub const fn in_slugs(mut self, slugs: &'a [&'a [u8]]) -> Self {
+        self.in_slugs = slugs;
+        self
+    }
+
+    /// The `tag_slug__and` entries.
+    #[must_use]
+    pub const fn and_slugs(mut self, slugs: &'a [&'a [u8]]) -> Self {
+        self.and_slugs = slugs;
+        self
+    }
+}
+
 /// The parsed tag query vars (`contracts/query/tag.md`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TagVar {
@@ -53,6 +85,10 @@ pub struct TagVar {
     in_ids: Box<[u8]>,
     not_in: Box<[u8]>,
     and_ids: Box<[u8]>,
+    slug_in: Box<[u8]>,
+    slug_and: Box<[u8]>,
+    has_slug_in: bool,
+    has_slug_and: bool,
 }
 
 impl TagVar {
@@ -62,14 +98,26 @@ impl TagVar {
         Self::parse_lists(tag, tag_id, TagLists::new())
     }
 
+    /// Parse `tag`, `tag_id` and id lists with empty slug lists.
+    #[must_use]
+    pub fn parse_lists(tag: Option<&[u8]>, tag_id: Option<&[u8]>, lists: TagLists<'_>) -> Self {
+        Self::parse_slugs(tag, tag_id, lists, TagSlugLists::new())
+    }
+
     /// Parse optional raw bytes the way `parse_tax_query` reads the keys.
     ///
     /// `tag` is stored as-is. `tag_id` stays empty when PHP-empty, otherwise
-    /// `absint`. List ids are `absint`, unique and sorted. A nonempty slug, a
-    /// non-empty `tag_id`, or a nonempty `__in` / `__and` list is a tag
-    /// archive. `__not_in` is not. A one-element `__and` stays on `__and`.
+    /// `absint`. List ids are `absint`, unique and sorted. Slug lists are
+    /// unique and sorted as supplied bytes. A nonempty slug, a non-empty
+    /// `tag_id`, a nonempty id `__in` / `__and`, or a nonempty slug `__in` /
+    /// `__and` is a tag archive. `__not_in` is not.
     #[must_use]
-    pub fn parse_lists(tag: Option<&[u8]>, tag_id: Option<&[u8]>, lists: TagLists<'_>) -> Self {
+    pub fn parse_slugs(
+        tag: Option<&[u8]>,
+        tag_id: Option<&[u8]>,
+        lists: TagLists<'_>,
+        slugs: TagSlugLists<'_>,
+    ) -> Self {
         let slug = tag.map(Box::from).unwrap_or_default();
         let raw_id = tag_id.unwrap_or(&[]);
         let id = if php_empty(raw_id) {
@@ -80,12 +128,18 @@ impl TagVar {
         let in_ids = parse_ids(lists.in_ids);
         let not_in = parse_ids(lists.not_in);
         let and_ids = parse_ids(lists.and_ids);
+        let slug_in = unique_slugs(slugs.in_slugs);
+        let slug_and = unique_slugs(slugs.and_slugs);
         Self {
             slug,
             id,
             in_ids: join_ids(&in_ids),
             not_in: join_ids(&not_in),
             and_ids: join_ids(&and_ids),
+            has_slug_in: !slug_in.is_empty(),
+            has_slug_and: !slug_and.is_empty(),
+            slug_in: join_slugs(&slug_in),
+            slug_and: join_slugs(&slug_and),
         }
     }
 
@@ -119,6 +173,18 @@ impl TagVar {
         &self.and_ids
     }
 
+    /// The stored `tag_slug__in` bytes after unique sort.
+    #[must_use]
+    pub fn slug_in(&self) -> &[u8] {
+        &self.slug_in
+    }
+
+    /// The stored `tag_slug__and` bytes after unique sort.
+    #[must_use]
+    pub fn slug_and(&self) -> &[u8] {
+        &self.slug_and
+    }
+
     /// Whether this is a tag archive (`is_tag`).
     #[must_use]
     pub fn is_tag(&self) -> bool {
@@ -126,6 +192,8 @@ impl TagVar {
             || !self.id.is_empty()
             || !self.in_ids.is_empty()
             || !self.and_ids.is_empty()
+            || self.has_slug_in
+            || self.has_slug_and
     }
 }
 
@@ -148,6 +216,27 @@ fn join_ids(ids: &[i64]) -> Box<[u8]> {
         .into()
 }
 
+fn unique_slugs(items: &[&[u8]]) -> Vec<Box<[u8]>> {
+    if items.is_empty() {
+        return Vec::new();
+    }
+    let mut slugs: Vec<Box<[u8]>> = items.iter().copied().map(Box::from).collect();
+    slugs.sort_unstable();
+    slugs.dedup();
+    slugs
+}
+
+fn join_slugs(slugs: &[Box<[u8]>]) -> Box<[u8]> {
+    let mut out = Vec::new();
+    for (index, slug) in slugs.iter().enumerate() {
+        if index > 0 {
+            out.push(b',');
+        }
+        out.extend_from_slice(slug);
+    }
+    out.into()
+}
+
 fn php_empty(bytes: &[u8]) -> bool {
     bytes.is_empty() || bytes == b"0"
 }
@@ -164,7 +253,7 @@ fn php_int(bytes: &[u8]) -> i64 {
 
 #[cfg(test)]
 mod tests {
-    use super::{TagLists, TagVar};
+    use super::{TagLists, TagSlugLists, TagVar};
 
     #[test]
     fn missing_empty_and_zero_id() {
@@ -211,5 +300,29 @@ mod tests {
         assert_eq!(and_one.and_ids(), b"5");
         assert_eq!(and_one.in_ids(), b"");
         assert!(and_one.is_tag());
+        let slugs = TagVar::parse_slugs(
+            None,
+            None,
+            TagLists::new(),
+            TagSlugLists::new().in_slugs(&[b"news", b"news", b"art"]),
+        );
+        assert_eq!(slugs.slug_in(), b"art,news");
+        assert!(slugs.is_tag());
+        let and_slugs = TagVar::parse_slugs(
+            None,
+            None,
+            TagLists::new(),
+            TagSlugLists::new().and_slugs(&[b"b", b"a"]),
+        );
+        assert_eq!(and_slugs.slug_and(), b"a,b");
+        assert!(and_slugs.is_tag());
+        let empty_slug = TagVar::parse_slugs(
+            None,
+            None,
+            TagLists::new(),
+            TagSlugLists::new().in_slugs(&[b""]),
+        );
+        assert_eq!(empty_slug.slug_in(), b"");
+        assert!(empty_slug.is_tag());
     }
 }

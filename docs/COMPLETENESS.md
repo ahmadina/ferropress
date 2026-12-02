@@ -63,7 +63,7 @@ Each inventory item has four independent states:
 | `query-probe` | Parse robots, favicon and sitemap into exclusive flags | 3 | yes | yes | no |
 | `query-search` | Parse the s query var into a search flag | 1 | yes | yes | no |
 | `query-singular` | Resolve singular query flags | 1 | yes | yes | no |
-| `query-tag` | Parse tag, tag_id and tag id lists into a tag-archive flag | 1 | yes | yes | no |
+| `query-tag` | Parse tag, tag_id and tag lists into a tag-archive flag | 1 | yes | yes | no |
 | `query-tax` | Parse taxonomy and term into a tax-archive flag | 1 | yes | yes | no |
 | `query-time` | Parse m, w and time into archive-date flags | 1 | yes | yes | no |
 | `query-view` | Parse feed, embed, tb and paged into request flags | 4 | yes | yes | no |

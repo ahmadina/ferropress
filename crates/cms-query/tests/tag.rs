@@ -1,6 +1,6 @@
-//! Parse `tag`, `tag_id` and tag id lists (`contracts/query/tag.md`).
+//! Parse `tag`, `tag_id` and tag lists (`contracts/query/tag.md`).
 
-use cms_query::{TagLists, TagVar};
+use cms_query::{TagLists, TagSlugLists, TagVar};
 
 #[test]
 fn missing_empty_are_not_tag() {
@@ -64,4 +64,32 @@ fn single_and_stays_on_and() {
     assert_eq!(parsed.in_ids(), b"");
     assert_eq!(parsed.and_ids(), b"5");
     assert!(parsed.is_tag());
+}
+
+#[test]
+fn slug_in_and_and_are_tag() {
+    let inn = TagVar::parse_slugs(
+        None,
+        None,
+        TagLists::new(),
+        TagSlugLists::new().in_slugs(&[b"news", b"news", b"art"]),
+    );
+    assert_eq!(inn.slug_in(), b"art,news");
+    assert!(inn.is_tag());
+    let empty = TagVar::parse_slugs(
+        None,
+        None,
+        TagLists::new(),
+        TagSlugLists::new().in_slugs(&[b""]),
+    );
+    assert_eq!(empty.slug_in(), b"");
+    assert!(empty.is_tag());
+    let and_slugs = TagVar::parse_slugs(
+        None,
+        None,
+        TagLists::new(),
+        TagSlugLists::new().and_slugs(&[b"b", b"a"]),
+    );
+    assert_eq!(and_slugs.slug_and(), b"a,b");
+    assert!(and_slugs.is_tag());
 }

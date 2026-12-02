@@ -194,7 +194,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: posts_per_page, showposts, archive override, nopaging, clamp
   - [x] `cms-query`: feed posts_per_rss override and comments_per_page
   - [x] `cms-query`: fields ids, id=>parent and all
-  - [ ] `cms-query`: no_found_rows
+  - [x] `cms-query`: no_found_rows
   - [ ] `cms-query`: parse post__in and post__not_in
   - [ ] `cms-query`: parse post_name__in
   - [ ] `cms-query`: parse post_parent, post_parent__in and post_parent__not_in

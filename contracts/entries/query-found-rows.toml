@@ -1,0 +1,21 @@
+schema = 1
+id = "query-found-rows"
+title = "Parse no_found_rows"
+summary = """
+A missing no_found_rows is false. A present value is PHP (bool), so empty
+and 0 are false and any other scalar is true. Found-rows SQL is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+]
+evidence = [
+    "contracts/query/found-rows.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/found_rows.rs::missing_and_zero_count_rows",
+    "crates/cms-query/tests/found_rows.rs::truthy_skips_the_count",
+]
+
+[covers]
+functions = ["get_query_var"]

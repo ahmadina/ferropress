@@ -1,0 +1,25 @@
+schema = 1
+id = "query-tag"
+title = "Parse tag and tag_id into a tag-archive flag"
+summary = """
+tag is stored as-is; a nonempty string including 0 is is_tag. tag_id uses
+PHP empty then absint; 0 skips, 00 and abc still set is_tag. tag__not_in
+and slug sanitizing are not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/tag.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/tag.rs::missing_empty_are_not_tag",
+    "crates/cms-query/tests/tag.rs::zero_slug_is_tag",
+    "crates/cms-query/tests/tag.rs::empty_tag_id_is_not_tag",
+    "crates/cms-query/tests/tag.rs::nonzero_tag_id_is_tag",
+]
+
+[covers]
+functions = ["is_tag"]

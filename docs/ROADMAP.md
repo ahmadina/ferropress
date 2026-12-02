@@ -157,6 +157,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: rewrite comments- feeds into a comment-feed flag
   - [x] `cms-query`: parse robots, favicon and sitemap flags
   - [x] `cms-query`: parse cat into a category flag
+  - [x] `cms-query`: parse tag and tag_id into a tag flag
 
 ## Phase 6 — Rendering
 

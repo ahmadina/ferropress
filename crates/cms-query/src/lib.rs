@@ -9,8 +9,9 @@
 //! `contracts/query/time.md`, `contracts/query/search.md`,
 //! `contracts/query/author.md`, `contracts/query/view.md`,
 //! `contracts/query/preview.md`, `contracts/query/comment-feed.md`,
-//! `contracts/query/probe.md`, `contracts/query/category.md`. Status filters,
-//! hooks and PHP-visible names are not here.
+//! `contracts/query/probe.md`, `contracts/query/category.md`,
+//! `contracts/query/tag.md`. Status filters, hooks and PHP-visible names
+//! are not here.
 //!
 //! # Examples
 //!
@@ -70,6 +71,8 @@
 //! assert!(!probe.is_favicon());
 //! assert!(cms_query::CategoryVar::parse(Some(b"1,-2")).is_category());
 //! assert!(!cms_query::CategoryVar::parse(Some(b"-1")).is_category());
+//! assert!(cms_query::TagVar::parse(Some(b"0"), None).is_tag());
+//! assert!(!cms_query::TagVar::parse(None, Some(b"0")).is_tag());
 //! ```
 
 mod attachment_var;
@@ -87,6 +90,7 @@ mod preview_var;
 mod probe_var;
 mod search_var;
 mod singular;
+mod tag_var;
 mod view_var;
 
 pub use attachment_var::{AttachmentInput, AttachmentVar};
@@ -104,4 +108,5 @@ pub use preview_var::PreviewVar;
 pub use probe_var::{Probe, ProbeVar};
 pub use search_var::SearchVar;
 pub use singular::Singular;
+pub use tag_var::TagVar;
 pub use view_var::ViewVar;

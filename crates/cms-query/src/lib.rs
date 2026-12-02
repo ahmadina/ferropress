@@ -13,8 +13,8 @@
 //! `contracts/query/tag.md`, `contracts/query/archive.md`,
 //! `contracts/query/home.md`, `contracts/query/tax.md`,
 //! `contracts/query/not-found.md`, `contracts/query/embed.md`,
-//! `contracts/query/title.md`. Status filters, hooks and PHP-visible
-//! names are not here.
+//! `contracts/query/title.md`, `contracts/query/menu.md`. Status
+//! filters, hooks and PHP-visible names are not here.
 //!
 //! # Examples
 //!
@@ -144,6 +144,7 @@
 //! assert!(!embed.is_embed_for(false, false));
 //! assert!(embed.is_embed_for(true, false));
 //! assert_eq!(cms_query::TitleVar::parse(Some(b" Hello ")).as_bytes(), b"Hello");
+//! assert_eq!(cms_query::MenuVar::parse(Some(b"0")).value(), Some(0));
 //! ```
 
 mod archive;
@@ -155,6 +156,7 @@ mod date_var;
 mod error;
 mod home;
 mod load;
+mod menu_var;
 mod name_var;
 mod not_found;
 mod page_name_var;
@@ -178,6 +180,7 @@ pub use date_var::{DateArchive, DateFlags, DateParts, StampVar, TimeParts, WeekV
 pub use error::Error;
 pub use home::Home;
 pub use load::Query;
+pub use menu_var::MenuVar;
 pub use name_var::NameVar;
 pub use not_found::{ErrorVar, NotFound};
 pub use page_name_var::PageNameVar;

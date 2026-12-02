@@ -1,0 +1,22 @@
+schema = 1
+id = "query-menu"
+title = "Parse the menu_order query var"
+summary = """
+An empty menu_order stays empty. Any other scalar is absint, so 0 stores 0.
+The key does not set a request flag. Posts-bag SQL is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/menu.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/menu.rs::missing_and_empty_stay_empty",
+    "crates/cms-query/tests/menu.rs::nonempty_is_absint",
+]
+
+[covers]
+functions = ["get_query_var"]

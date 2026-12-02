@@ -168,6 +168,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: parse category id lists into a category flag
 - [x] `cms-query`: parse tag id lists into a tag flag
 - [x] `cms-query`: parse tag slug lists into a tag flag
+- [x] `cms-query`: parse the title query var
 
 ## Phase 6 — Rendering
 

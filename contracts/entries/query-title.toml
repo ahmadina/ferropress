@@ -1,0 +1,22 @@
+schema = 1
+id = "query-title"
+title = "Parse the title query var"
+summary = """
+An absent title is empty. A scalar is stored after PHP trim. The key does
+not set a request flag. Posts-bag SQL is not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/title.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/title.rs::missing_empty_and_whitespace",
+    "crates/cms-query/tests/title.rs::trimmed_and_zero",
+]
+
+[covers]
+functions = ["get_query_var"]

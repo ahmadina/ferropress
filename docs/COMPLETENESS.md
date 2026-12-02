@@ -66,6 +66,7 @@ Each inventory item has four independent states:
 | `query-tag` | Parse tag, tag_id and tag lists into a tag-archive flag | 1 | yes | yes | no |
 | `query-tax` | Parse taxonomy and term into a tax-archive flag | 1 | yes | yes | no |
 | `query-time` | Parse m, w and time into archive-date flags | 1 | yes | yes | no |
+| `query-title` | Parse the title query var | 1 | yes | yes | no |
 | `query-view` | Parse feed, embed, tb and paged into request flags | 4 | yes | yes | no |
 | `request-lifecycle` | Order of the request lifecycle | 15 | no | no | no |
 | `taxonomy-get` | Get one term row by id | 2 | yes | yes | no |

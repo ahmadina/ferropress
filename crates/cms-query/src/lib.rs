@@ -75,6 +75,14 @@
 //! assert!(!cms_query::CategoryVar::parse(Some(b"-1"), None).is_category());
 //! assert!(cms_query::CategoryVar::parse(None, Some(b"news")).is_category());
 //! assert!(!cms_query::CategoryVar::parse(None, Some(b"0")).is_category());
+//! assert!(
+//!     cms_query::CategoryVar::parse_lists(
+//!         None,
+//!         None,
+//!         cms_query::CategoryLists::new().in_ids(&[b"1"]),
+//!     )
+//!     .is_category()
+//! );
 //! assert!(cms_query::TagVar::parse(Some(b"0"), None).is_tag());
 //! assert!(!cms_query::TagVar::parse(None, Some(b"0")).is_tag());
 //! let archive = cms_query::Archive::resolve(
@@ -144,7 +152,7 @@ mod view_var;
 pub use archive::Archive;
 pub use attachment_var::{AttachmentInput, AttachmentVar};
 pub use author_var::AuthorVar;
-pub use category_var::CategoryVar;
+pub use category_var::{CategoryLists, CategoryVar};
 pub use cms_content::Post;
 pub use date_var::{DateArchive, DateFlags, DateParts, StampVar, TimeParts, WeekVar};
 pub use error::Error;

@@ -165,6 +165,7 @@ Status legend: `[x]` done · `[ ]` not started
   - [x] `cms-query`: include tax flags in archive
   - [x] `cms-query`: resolve 404 from error p and date marks
   - [x] `cms-query`: keep embed only when singular or 404
+  - [x] `cms-query`: parse category id lists into a category flag
 
 ## Phase 6 — Rendering
 

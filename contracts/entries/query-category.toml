@@ -1,11 +1,11 @@
 schema = 1
 id = "query-category"
-title = "Parse cat and category_name into a category-archive flag"
+title = "Parse cat, category_name and category id lists into a category flag"
 summary = """
-cat keeps digits, commas and minuses. A PHP-empty value is not a category
-archive from ids; otherwise ids are intval-sorted and any positive id is
-is_category. A PHP-nonempty category_name also sets is_category. NOT IN-only
-lists and slug sanitizing are not bound.
+cat and category_name behave as before. category__in and category__and
+set is_category when nonempty after absint unique sort. A one-element
+and list moves onto in. category__not_in is NOT IN and does not set the
+flag.
 """
 upstream = [
     "wp-includes/class-wp-query.php",
@@ -22,6 +22,9 @@ tests = [
     "crates/cms-query/tests/category.rs::mixed_list_sorts_and_is_category",
     "crates/cms-query/tests/category.rs::zero_name_is_not_category",
     "crates/cms-query/tests/category.rs::nonempty_name_is_category",
+    "crates/cms-query/tests/category.rs::in_and_and_are_category",
+    "crates/cms-query/tests/category.rs::not_in_is_not_category",
+    "crates/cms-query/tests/category.rs::single_and_moves_onto_in",
 ]
 
 [covers]

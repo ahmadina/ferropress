@@ -1,21 +1,23 @@
-# Query vars `cat` and `category_name`
+# Query vars `cat`, `category_name` and category id lists
 
-How native crates read `cat` and `category_name` after fill-and-parse, and
-when they set the category-archive flag. Implemented by `crates/cms-query`
+How native crates read `cat`, `category_name`, `category__in`,
+`category__not_in` and `category__and` after fill-and-parse, and when they
+set the category-archive flag. Implemented by `crates/cms-query`
 (`contracts/entries/query-category.toml`). Provenance:
 `wp-includes/class-wp-query.php` (`fill_query_vars`, `parse_query`,
-`parse_tax_query`) in the pinned reference (inventory names only).
-`category__in`, SQL, hooks and PHP-visible names are not bound yet.
+`parse_tax_query`) in the pinned reference (inventory names only). SQL,
+hooks and PHP-visible names are not bound yet.
 
-Each raw value is a string of bytes, or absent.
+Each scalar is a string of bytes, or absent. The three list keys are
+sequences of scalars (PHP arrays filled empty when missing).
 
 The caller applies the flag only when no singular key claimed the query
 (`contracts/query/singular.md`).
 
 ## Fill
 
-An absent key is filled as empty bytes. Empty bytes are then parsed as
-below.
+An absent scalar is filled as empty bytes. An absent list is filled as an
+empty list.
 
 ## Parse
 
@@ -31,6 +33,11 @@ joined by commas. A zero from `"00"` therefore stores `0`.
 bytes store empty. Hierarchical basename, comma-splitting and slug
 sanitizing happen later in the tax-query bag and are not bound here.
 
+Each list entry is `absint` (PHP `(int)`, then the absolute value).
+Duplicates are dropped and the ids are sorted. A one-element
+`category__and` is moved onto `category__in` and `category__and` is
+cleared. Stored list values are those integers joined by commas.
+
 `get_query_var` after this parse returns those stored bytes.
 
 ## Category flag
@@ -42,9 +49,14 @@ The request is a category archive (`is_category`) when:
    clauses do not set the flag).
 2. Or `category_name` is not PHP-empty (`""` and `"0"` skip; `"00"`,
    whitespace and other slugs count).
+3. Or `category__in` is a nonempty list (operator `IN`, including a lone
+   `0`).
+4. Or `category__and` is a nonempty list after the one-element remap
+   (operator `AND`).
+
+`category__not_in` is operator `NOT IN` and does not set the flag.
 
 ## Not bound yet
 
-Non-scalar `cat` or `category_name`, `category__in` / `category__not_in` /
-`category__and`, hierarchical basename, taxonomy SQL, and combining these
-keys with a singular query.
+Non-scalar `cat` or `category_name`, hierarchical basename, taxonomy SQL,
+and combining these keys with a singular query.

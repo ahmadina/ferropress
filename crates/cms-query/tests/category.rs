@@ -1,6 +1,6 @@
 //! Parse `cat` and `category_name` (`contracts/query/category.md`).
 
-use cms_query::CategoryVar;
+use cms_query::{CategoryLists, CategoryVar};
 
 #[test]
 fn missing_empty_and_zero_are_not_category() {
@@ -66,4 +66,33 @@ fn nonempty_name_is_category() {
     assert_eq!(mixed.as_bytes(), b"-1");
     assert_eq!(mixed.name(), b" news ");
     assert!(mixed.is_category());
+}
+
+#[test]
+fn in_and_and_are_category() {
+    let inn =
+        CategoryVar::parse_lists(None, None, CategoryLists::new().in_ids(&[b"3", b"1", b"1"]));
+    assert_eq!(inn.in_ids(), b"1,3");
+    assert!(inn.is_category());
+    assert!(
+        CategoryVar::parse_lists(None, None, CategoryLists::new().in_ids(&[b"0"])).is_category()
+    );
+    let and_two = CategoryVar::parse_lists(None, None, CategoryLists::new().and_ids(&[b"2", b"1"]));
+    assert_eq!(and_two.and_ids(), b"1,2");
+    assert!(and_two.is_category());
+}
+
+#[test]
+fn not_in_is_not_category() {
+    let parsed = CategoryVar::parse_lists(None, None, CategoryLists::new().not_in(&[b"2", b"2"]));
+    assert_eq!(parsed.not_in(), b"2");
+    assert!(!parsed.is_category());
+}
+
+#[test]
+fn single_and_moves_onto_in() {
+    let parsed = CategoryVar::parse_lists(None, None, CategoryLists::new().and_ids(&[b"-5"]));
+    assert_eq!(parsed.in_ids(), b"5");
+    assert_eq!(parsed.and_ids(), b"");
+    assert!(parsed.is_category());
 }

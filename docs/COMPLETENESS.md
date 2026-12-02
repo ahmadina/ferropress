@@ -46,7 +46,7 @@ Each inventory item has four independent states:
 | `query-archive` | Resolve archive from date, author, category, tag and tax flags | 1 | yes | yes | no |
 | `query-attachment` | Parse the attachment query vars | 1 | yes | yes | no |
 | `query-author` | Parse author and author_name into an author flag | 1 | yes | yes | no |
-| `query-category` | Parse cat and category_name into a category-archive flag | 1 | yes | yes | no |
+| `query-category` | Parse cat, category_name and category id lists into a category flag | 1 | yes | yes | no |
 | `query-comment-feed` | Rewrite comments- feed prefixes into a comment-feed flag | 1 | yes | yes | no |
 | `query-date` | Parse year, monthnum and day into archive-date flags | 4 | yes | yes | no |
 | `query-embed` | Keep embed only when the request is singular or 404 | 1 | yes | yes | no |

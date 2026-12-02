@@ -8,8 +8,9 @@
 //! `contracts/query/load-name.md`, `contracts/query/date.md`,
 //! `contracts/query/time.md`, `contracts/query/search.md`,
 //! `contracts/query/author.md`, `contracts/query/view.md`,
-//! `contracts/query/preview.md`, `contracts/query/comment-feed.md`. Status
-//! filters, hooks and PHP-visible names are not here.
+//! `contracts/query/preview.md`, `contracts/query/comment-feed.md`,
+//! `contracts/query/probe.md`. Status filters, hooks and PHP-visible names
+//! are not here.
 //!
 //! # Examples
 //!
@@ -64,6 +65,9 @@
 //! assert!(comments.is_comment_feed(None, false));
 //! assert!(cms_query::PreviewVar::parse(Some(b"true")).is_preview());
 //! assert!(!cms_query::PreviewVar::parse(None).is_preview());
+//! let probe = cms_query::ProbeVar::parse(Some(b"1"), Some(b"1"), None);
+//! assert!(probe.is_robots());
+//! assert!(!probe.is_favicon());
 //! ```
 
 mod attachment_var;
@@ -77,6 +81,7 @@ mod page_name_var;
 mod page_var;
 mod post_var;
 mod preview_var;
+mod probe_var;
 mod search_var;
 mod singular;
 mod view_var;
@@ -92,6 +97,7 @@ pub use page_name_var::PageNameVar;
 pub use page_var::PageVar;
 pub use post_var::PostVar;
 pub use preview_var::PreviewVar;
+pub use probe_var::{Probe, ProbeVar};
 pub use search_var::SearchVar;
 pub use singular::Singular;
 pub use view_var::ViewVar;

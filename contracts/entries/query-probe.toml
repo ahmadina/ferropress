@@ -1,0 +1,25 @@
+schema = 1
+id = "query-probe"
+title = "Parse robots, favicon and sitemap into exclusive flags"
+summary = """
+robots, favicon and sitemap are stored as-is. PHP empty treats missing,
+empty and 0 as empty. The first nonempty key wins: is_robots, else
+is_favicon, else is_sitemap. Output bodies are not bound.
+"""
+upstream = [
+    "wp-includes/class-wp-query.php",
+    "wp-includes/query.php",
+]
+evidence = [
+    "contracts/query/probe.md",
+]
+implemented_in = ["crates/cms-query"]
+tests = [
+    "crates/cms-query/tests/probe.rs::missing_empty_and_zero_are_not_a_probe",
+    "crates/cms-query/tests/probe.rs::robots_wins_over_later_keys",
+    "crates/cms-query/tests/probe.rs::favicon_wins_over_sitemap",
+    "crates/cms-query/tests/probe.rs::sitemap_when_earlier_keys_are_empty",
+]
+
+[covers]
+functions = ["is_robots", "is_favicon", "is_sitemap"]

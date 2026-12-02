@@ -13,7 +13,7 @@ Each inventory item has four independent states:
 
 | Section | Items | Documented | Implemented | Tested | Certified | Unknown |
 |---|---:|---:|---:|---:|---:|---:|
-| functions | 4353 | 56 (1.3%) | 55 (1.3%) | 55 (1.3%) | 3 (0.1%) | 4297 (98.7%) |
+| functions | 4353 | 59 (1.4%) | 58 (1.3%) | 58 (1.3%) | 3 (0.1%) | 4294 (98.6%) |
 | classes | 824 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 824 (100.0%) |
 | hooks | 2720 | 14 (0.5%) | 3 (0.1%) | 3 (0.1%) | 3 (0.1%) | 2706 (99.5%) |
 | constants | 694 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 694 (100.0%) |
@@ -21,7 +21,7 @@ Each inventory item has four independent states:
 | rest-routes | 133 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 133 (100.0%) |
 | options | 121 | 4 (3.3%) | 4 (3.3%) | 4 (3.3%) | 2 (1.7%) | 117 (96.7%) |
 | tables | 18 | 8 (44.4%) | 8 (44.4%) | 8 (44.4%) | 0 (0.0%) | 10 (55.6%) |
-| **total** | 9147 | 82 (0.9%) | 70 (0.8%) | 70 (0.8%) | 8 (0.1%) | 9065 (99.1%) |
+| **total** | 9147 | 85 (0.9%) | 73 (0.8%) | 73 (0.8%) | 8 (0.1%) | 9062 (99.1%) |
 
 ## Contract entries
 
@@ -55,6 +55,7 @@ Each inventory item has four independent states:
 | `query-page-id` | Parse the page_id query var | 1 | yes | yes | no |
 | `query-pagename` | Parse the pagename query var | 1 | yes | yes | no |
 | `query-preview` | Parse the preview query var into a preview flag | 1 | yes | yes | no |
+| `query-probe` | Parse robots, favicon and sitemap into exclusive flags | 3 | yes | yes | no |
 | `query-search` | Parse the s query var into a search flag | 1 | yes | yes | no |
 | `query-singular` | Resolve singular query flags | 1 | yes | yes | no |
 | `query-time` | Parse m, w and time into archive-date flags | 1 | yes | yes | no |
